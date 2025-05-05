@@ -10,4 +10,5 @@ public enum Status {
     HOSTILE_TO_ENEMY,
     EPHEMERAL,
     WANDERABLE,
+    CURSED,
 }

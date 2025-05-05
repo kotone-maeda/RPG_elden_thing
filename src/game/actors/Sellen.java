@@ -2,16 +2,18 @@ package game.actors;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.CureAction;
 import game.behaviours.WanderBehaviour;
 
-public class Sellen extends NPC{
+public class Sellen extends NPC implements Attackable {
 
     /**
      * Constructor for NPCs without stamina
@@ -40,8 +42,15 @@ public class Sellen extends NPC{
             actions.add(new AttackAction(this, direction));
         }
 
-        
-
         return actions;
+    }
+
+    @Override
+    public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {
+        String result = weapon.attack(attacker, this, map);
+        if (getAttribute(BaseActorAttributes.HEALTH) <= 0) {
+            result += "\n" + unconscious(attacker, map);
+        }
+        return result;
     }
 }

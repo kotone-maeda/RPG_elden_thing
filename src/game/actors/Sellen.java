@@ -1,5 +1,14 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.Ability;
+import game.Status;
+import game.actions.AttackAction;
+import game.actions.CureAction;
 import game.behaviours.WanderBehaviour;
 
 public class Sellen extends NPC{
@@ -16,5 +25,23 @@ public class Sellen extends NPC{
         behaviours.put(999, new WanderBehaviour());
     }
 
+    /**
+     * Returns a collection of actions that can be performed on the Spirit Goat.
+     * @param otherActor the Actor that might be performing an action
+     * @param direction String representing the direction of the other Actor
+     * @param map current GameMap
+     * @return A collection of Actions
+     */
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
 
+        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
+            actions.add(new AttackAction(this, direction));
+        }
+
+        
+
+        return actions;
+    }
 }

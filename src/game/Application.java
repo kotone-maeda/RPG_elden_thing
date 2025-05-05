@@ -1,30 +1,35 @@
 package game;
 
-import java.util.Arrays;
-import java.util.List;
-
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.OmenSheep;
 import game.actors.Player;
-import game.actors.npcs.creatures.OmenSheep;
-import game.actors.npcs.creatures.SpiritGoat;
+import game.actors.SpiritGoat;
 import game.grounds.Blight;
 import game.grounds.Floor;
 import game.grounds.Soil;
 import game.grounds.Wall;
+import game.items.BloodroseSeed;
+import game.items.InheritreeSeed;
 import game.items.Talisman;
-import game.items.plants.BloodroseSeed;
-import game.items.plants.InheritreeSeed;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * The main class to setup and run the game.
  * @author Adrian Kristanto
- * Modified by: Maeda Kotone
  */
 public class Application {
 
+    /**
+     * The main method that initializes and runs the game.
+     * Creates the game world, sets up the map with various ground types,
+     * and initializes the game environment.
+     * @param args command line arguments (not used)
+     */
     public static void main(String[] args) {
 
         World world = new World(new Display());
@@ -64,14 +69,28 @@ public class Application {
 
         Player player = new Player("Farmer", '@', 100, 200);
         world.addPlayer(player, gameMap.at(23, 10));
+        player.addItemToInventory(new InheritreeSeed());
+        player.addItemToInventory(new BloodroseSeed());
+
+        SpiritGoat spiritGoat = new SpiritGoat();
+        gameMap.at(21, 14).addActor(spiritGoat);
+
+        OmenSheep omenSheep = new OmenSheep();
+        gameMap.at(25, 14).addActor(omenSheep);
 
         // game setup
-        player.addItemToInventory(new BloodroseSeed());
-        player.addItemToInventory(new InheritreeSeed());
         gameMap.at(24, 11).addItem(new Talisman());
-        gameMap.at(21, 13).addActor(new OmenSheep());
-        gameMap.at(22, 14).addActor(new SpiritGoat());
 
         world.run();
+
+        // Display You Died message
+        for (String line : FancyMessage.YOU_DIED.split("\n")) {
+            new Display().println(line);
+            try {
+                Thread.sleep(200);
+            } catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
     }
 }

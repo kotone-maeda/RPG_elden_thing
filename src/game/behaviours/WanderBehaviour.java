@@ -1,4 +1,4 @@
-package game.actions;
+package game.behaviours;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -11,9 +11,11 @@ import java.util.ArrayList;
 import java.util.Random;
 
 /**
- * Copied from src.edu.monash.fit2099.demo.huntsman.WanderBehaviour.
+ * Code from huntsman game in the demo folder created by the FIT2099 team.
+ *
+ * Created by:
  * @author Riordan D. Alfredo
- * Modified by: Maeda Kotone
+ * Modified by:
  *
  */
 public class WanderBehaviour implements Behaviour {
@@ -47,3 +49,4 @@ public class WanderBehaviour implements Behaviour {
         }
     }
 }
+

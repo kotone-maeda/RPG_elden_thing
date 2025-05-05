@@ -7,6 +7,9 @@ import edu.monash.fit2099.engine.positions.Ground;
  * @author Riordan D. Alfredo
  */
 public class Floor extends Ground {
+    /**
+     * Constructor for a floor tile.
+     */
     public Floor() {
         super('_', "Floor");
     }

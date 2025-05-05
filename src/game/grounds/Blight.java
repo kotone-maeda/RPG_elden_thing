@@ -2,44 +2,76 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.status.Ability;
-import game.Curable;
-import game.actions.UseTalismanAction;
-import game.status.Status;
+import game.Ability;
+import game.actions.Curable;
+import game.actions.CureAction;
 
 /**
  * A class representing a blight covering the ground of the valley.
  * @author Adrian Kristanto
- * Modified by: Maeda Kotone
+ * @author Brian Wu
+ * Edited by Brian Wu to add curing logic.
  */
 public class Blight extends Ground implements Curable {
+    /** The stamina cost to cure this blight */
+    private static final int CURE_STAMINA_COST = 50;
+
+    /**
+     * Constructor for the Blight ground type.
+     * Initializes the blight with its display character and name.
+     * Adds the CURABLE capability.
+     */
     public Blight() {
         super('x', "Blight");
-        this.addCapability(Status.CURSED);
-    }
-
-    @Override
-    public void cure(Actor actor, Location currentLocation) {
-        currentLocation.setGround(new Soil());
+        this.addCapability(Ability.CURABLE);
     }
 
     /**
-     * Returns an empty Action list.
-     *
-     * @param actor     the Actor acting
-     * @param location  the current Location
-     * @param direction the direction of the Ground from the Actor
-     * @return a new, empty collection of Actions
+     * Cures the blight, replacing it with Soil.
+     * Consumes stamina from the actor if they have the stamina attribute.
+     * @param map the GameMap where the blight is located
+     * @param location the Location of the blight
+     * @param actor the Actor performing the cure action
+     * @return a string describing the result of the cure action
+     */
+    @Override
+    public String cure(GameMap map, Location location, Actor actor) {
+        if (actor != null && actor.hasAttribute(BaseActorAttributes.STAMINA)) {
+            // Consume stamina
+            actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.DECREASE, CURE_STAMINA_COST);
+        }
+        location.setGround(new Soil());
+        return String.format("The %s has been cured and replaced with Soil", this);
+    }
+
+    /**
+     * Returns a collection of actions that can be performed on the blight.
+     * Adds a cure action if the actor has an item with CAN_CURE capability and enough stamina.
+     * @param actor the Actor that might be performing an action
+     * @param location the Location of the blight
+     * @param direction String representing the direction of the actor
+     * @return A collection of Actions
      */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
-        ActionList actions = new ActionList();
-        if(actor.hasCapability(Ability.CURE))
-        {
-            actions.add(new UseTalismanAction(this, location, direction, 50));
+        ActionList actions = super.allowableActions(actor, location, direction);
+        
+        // Add cure action if the actor has an item with CAN_CURE capability and enough stamina
+        if (actor != null && actor.hasAttribute(BaseActorAttributes.STAMINA) && 
+            actor.getAttribute(BaseActorAttributes.STAMINA) >= CURE_STAMINA_COST) {
+            for (Item item : actor.getItemInventory()) {
+                if (item.hasCapability(Ability.CAN_CURE)) {
+                    actions.add(new CureAction(this, direction, location));
+                }
+            }
         }
+        
         return actions;
     }
 }

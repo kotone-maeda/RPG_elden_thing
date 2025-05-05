@@ -6,52 +6,48 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.items.plants.Seed;
+import game.items.Seed;
 
 /**
- * Class representing an action to plant plants.
- * @author Maeda Kotone
+ * An Action to plant a seed in the ground.
+ * Planting a seed consumes stamina from the actor and places the seed in the ground.
  */
-public class PlantAction extends Action implements StaminaConsuming{
-    /**
-     * The seed to be planted
-     */
-    private Seed seed;
+public class PlantAction extends Action {
+    private final Seed seed;
 
     /**
-     * The location to be planted on.
+     * Constructor for the PlantAction.
+     * @param seed the seed to be planted
      */
-    private Location location;
-
-    /**
-     * Constructor.
-     *
-     * @param seed  The seed to be planted
-     * @param location  The seed to be planted
-     */
-    public PlantAction(Seed seed, Location location){
+    public PlantAction(Seed seed) {
         this.seed = seed;
-        this.location = location;
     }
 
+    /**
+     * Executes the plant action, consuming stamina and planting the seed.
+     * @param actor the Actor performing the action
+     * @param map the GameMap containing the Actor
+     * @return a string describing the result of the action
+     */
     @Override
     public String execute(Actor actor, GameMap map) {
-        location.removeItem(seed);
-        location.addItem(seed.getPlant(actor, location));
-        damageActor(actor, seed.getDamagePointWhenPlanted());
+        // Consume stamina
+        actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.DECREASE, seed.getStaminaCost());
+
+        Location currentLocation = map.locationOf(actor);
+        actor.removeItemFromInventory(seed);
+        seed.plant(currentLocation);
+        seed.bloom(currentLocation);
         return menuDescription(actor);
     }
 
+    /**
+     * Returns a description of the plant action for the menu.
+     * @param actor the Actor performing the action
+     * @return a string describing the action
+     */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " plants " + seed;
-    }
-
-    @Override
-    public void damageActor(Actor actor, int stamina) {
-        if(actor.hasAttribute(BaseActorAttributes.STAMINA))
-        {
-            actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.DECREASE, stamina);
-        }
+        return String.format("%s plants the %s (consumes %s stamina)", actor, seed, seed.getStaminaCost());
     }
 }

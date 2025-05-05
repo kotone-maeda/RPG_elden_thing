@@ -1,4 +1,4 @@
-package game;
+package game.weapons;
 
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
 
@@ -9,6 +9,10 @@ import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
  * @author Adrian Kristanto
  */
 public class BareFist extends IntrinsicWeapon {
+    /**
+     * Constructor for the BareFist.
+     * Initializes the weapon with 25 damage, "punches" as the verb, and 50% hit rate.
+     */
     public BareFist() {
         super(25, "punches", 50);
     }

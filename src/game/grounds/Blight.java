@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.status.Ability;
 import game.Curable;
 import game.actions.UseTalismanAction;
+import game.status.Status;
 
 /**
  * A class representing a blight covering the ground of the valley.
@@ -16,6 +17,7 @@ import game.actions.UseTalismanAction;
 public class Blight extends Ground implements Curable {
     public Blight() {
         super('x', "Blight");
+        this.addCapability(Status.CURSED);
     }
 
     @Override

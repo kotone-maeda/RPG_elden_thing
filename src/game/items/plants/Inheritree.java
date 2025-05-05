@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
 import game.grounds.Soil;
 import game.status.HealingEffect;
+import game.status.Status;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -69,7 +70,7 @@ public class Inheritree extends Plant{
         for (Exit exit: currentLocation.getExits())
         {
             Location destination = exit.getDestination();
-            if(destination.getGround().getDisplayChar() == 'x')
+            if(destination.getGround().hasCapability(Status.CURSED))
             {
                 destination.setGround(new Soil());
             }

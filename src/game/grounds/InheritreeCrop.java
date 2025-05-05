@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
+import game.Status;
 
 /**
  * A crop that grows into an Inheritree.
@@ -22,6 +23,7 @@ public class InheritreeCrop extends Crop {
      */
     public InheritreeCrop() {
         super('t', "Inheritree Crop");
+        this.addCapability(Status.BLESSED);
     }
 
     /**

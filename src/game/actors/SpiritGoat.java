@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
@@ -21,16 +22,18 @@ import game.effects.RotEffect;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Random;
 
 /**
  * A creature that can be cured by the Talisman, causing Inheritrees to grow around it.
  * The Spirit Goat has a rot timer that counts down each turn, and when it reaches zero,
  * the goat will rot and be removed from the map.
  */
-public class SpiritGoat extends NPC implements Curable, Attackable {
+public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
     private static final int ROT_TURNS = 10;
     private static final int HIT_POINTS = 50;
     private static final char DISPLAY_CHAR = 'y';
+    private final Random random = new Random();
     /** The rot effect that manages the goat's rotting state */
     private final RotEffect rotEffect;
     /** Map of behaviors for this goat, keyed by priority */
@@ -134,5 +137,39 @@ public class SpiritGoat extends NPC implements Curable, Attackable {
             result += "\n" + unconscious(attacker, map);
         }
         return result;
+    }
+
+    @Override
+    public boolean canProduce(GameMap map) {
+        boolean canProduce = false;
+        Location myLocation = map.locationOf(this);
+        if(myLocation.getGround().hasCapability(Status.BLESSED))
+        {
+            canProduce = true;
+        }
+        for(Exit exit: myLocation.getExits())
+        {
+            Location destination = exit.getDestination();
+            if(destination.getGround().hasCapability(Status.BLESSED))
+            {
+                canProduce = true;
+            }
+            if(map.isAnActorAt(destination))
+            {
+                if(map.getActorAt(destination).hasAttribute(Status.BLESSED))
+                {
+                    canProduce = true;
+                }
+            }
+        }
+        return canProduce;
+    }
+
+    @Override
+    public void produce(GameMap map) {
+        Location myLocation = map.locationOf(this);
+        int babyLocationNum = random.nextInt(myLocation.getExits().size());
+        Location babyLocation = myLocation.getExits().get(babyLocationNum).getDestination();
+        babyLocation.addActor(new SpiritGoat());
     }
 }

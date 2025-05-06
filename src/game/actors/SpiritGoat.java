@@ -23,6 +23,7 @@ import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.effects.RotEffect;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -161,7 +162,7 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
             }
             if(map.isAnActorAt(destination))
             {
-                if(map.getActorAt(destination).hasAttribute(Status.BLESSED))
+                if(map.getActorAt(destination).hasCapability(Status.BLESSED))
                 {
                     canProduce = true;
                 }
@@ -173,8 +174,19 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
     @Override
     public GameEntity produce(GameMap map) {
         Location myLocation = map.locationOf(this);
-        int babyLocationNum = random.nextInt(myLocation.getExits().size());
-        Location babyLocation = myLocation.getExits().get(babyLocationNum).getDestination();
+        System.out.println("exit size = " + myLocation.getExits().size());
+        ArrayList<Location> babyLocations = new ArrayList<>();
+        for (Exit exit: myLocation.getExits())
+        {
+            if(exit.getDestination().canActorEnter(this))
+            {
+                babyLocations.add(exit.getDestination());
+            }
+        }
+        if(babyLocations.isEmpty()){
+            return null;
+        }
+        Location babyLocation = babyLocations.get(random.nextInt(babyLocations.size()));
         SpiritGoat baby = new SpiritGoat();
         babyLocation.addActor(baby);
         return baby;

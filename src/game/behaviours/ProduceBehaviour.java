@@ -17,7 +17,7 @@ public class ProduceBehaviour implements Behaviour {
 
     @Override
     public Action getAction(Actor actor, GameMap map) {
-        if(producer.canProduce(map))
+        if(!producer.canProduce(map))
         {
             return null;
         }

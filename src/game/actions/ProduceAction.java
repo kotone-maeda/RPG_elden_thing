@@ -17,11 +17,15 @@ public class ProduceAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         GameEntity baby = producer.produce(map);
+        if(baby == null)
+        {
+            return actor + " could not produce.";
+        }
         return actor + " produced " + baby;
     }
 
     @Override
     public String menuDescription(Actor actor) {
-        return "";
+        return actor + " produces its production.";
     }
 }

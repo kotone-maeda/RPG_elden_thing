@@ -7,6 +7,9 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ProduceAction;
 import game.actors.Producible;
 
+/**
+ *
+ */
 public class ProduceBehaviour implements Behaviour {
     Producible producer;
 
@@ -15,6 +18,14 @@ public class ProduceBehaviour implements Behaviour {
         this.producer = producer;
     }
 
+    /**
+     * Returns a MoveAction to wander to a random location, if possible.
+     * If no movement is possible, returns null.
+     *
+     * @param actor the Actor enacting the behaviour
+     * @param map the map that actor is currently on
+     * @return an ProduceAction, or null if producer cannot produce.
+     */
     @Override
     public Action getAction(Actor actor, GameMap map) {
         if(!producer.canProduce(map))

@@ -23,6 +23,7 @@ public class InheritreeCrop extends Crop {
      */
     public InheritreeCrop() {
         super('t', "Inheritree Crop");
+
         this.addCapability(Status.BLESSED);
     }
 

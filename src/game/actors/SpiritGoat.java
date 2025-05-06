@@ -145,6 +145,11 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
         return result;
     }
 
+    /**
+     * Returns true if this spirit goat can produce, false otherwise.
+     * @param map   the map the entity is on
+     * @return  True if this spirit goat can produce, false otherwise
+     */
     @Override
     public boolean canProduce(GameMap map) {
         boolean canProduce = false;
@@ -171,11 +176,16 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
         return canProduce;
     }
 
+    /**
+     * Called when this spirit goat produce its baby.
+     * @param map   the map the entity is on
+     * @return  The baby produced from this. null if this did not produce any babies.
+     */
     @Override
     public GameEntity produce(GameMap map) {
         Location myLocation = map.locationOf(this);
-        System.out.println("exit size = " + myLocation.getExits().size());
         ArrayList<Location> babyLocations = new ArrayList<>();
+
         for (Exit exit: myLocation.getExits())
         {
             if(exit.getDestination().canActorEnter(this))
@@ -183,6 +193,7 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
                 babyLocations.add(exit.getDestination());
             }
         }
+
         if(babyLocations.isEmpty()){
             return null;
         }

@@ -1,5 +1,6 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
@@ -17,6 +18,8 @@ import game.Status;
 import game.actions.AttackAction;
 import game.actions.Curable;
 import game.actions.CureAction;
+import game.actions.ProduceAction;
+import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.effects.RotEffect;
 
@@ -52,6 +55,8 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
         this.addStatusEffect(rotEffect);
         this.addCapability(Ability.CURABLE);
         behaviours.put(999, new WanderBehaviour());
+
+        behaviours.put(998, new ProduceBehaviour(this));
     }
 
     /**
@@ -166,10 +171,12 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
     }
 
     @Override
-    public void produce(GameMap map) {
+    public GameEntity produce(GameMap map) {
         Location myLocation = map.locationOf(this);
         int babyLocationNum = random.nextInt(myLocation.getExits().size());
         Location babyLocation = myLocation.getExits().get(babyLocationNum).getDestination();
-        babyLocation.addActor(new SpiritGoat());
+        SpiritGoat baby = new SpiritGoat();
+        babyLocation.addActor(baby);
+        return baby;
     }
 }

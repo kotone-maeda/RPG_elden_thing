@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.items.Item;
@@ -19,11 +18,12 @@ import game.weapons.BareFist;
 
 /**
  * Class representing the Player (“Farmer”).
+ * <p>
+ * The Farmer no longer loses stamina automatically each turn.
+ * Stamina changes only via specific actions (e.g., eating an egg).
+ * </p>
  */
 public class Player extends Actor implements Attackable {
-
-    /** True until after the very first turn’s playTurn call */
-    private boolean isFirstTurn = true;
 
     /**
      * Constructor.
@@ -43,10 +43,10 @@ public class Player extends Actor implements Attackable {
 
     /**
      * Determines what action the Player should take on its turn.
-     * - Skips drain on the very first turn.
-     * - Drains 1 stamina at the start of each subsequent turn.
-     * - Handles multi-turn actions.
-     * - Shows the menu for player input.
+     * <ul>
+     *   <li>Handles any multi-turn actions,</li>
+     *   <li>Then shows the menu for player input.</li>
+     * </ul>
      *
      * @param actions    collection of possible Actions for this Actor
      * @param lastAction The Action this Actor took last turn
@@ -56,23 +56,11 @@ public class Player extends Actor implements Attackable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        // 1) Skip drain on the very first turn, then drain 1 per turn
-        if (isFirstTurn) {
-            isFirstTurn = false;
-        } else {
-            this.modifyAttribute(
-                    BaseActorAttributes.STAMINA,
-                    ActorAttributeOperations.DECREASE,
-                    1
-            );
-        }
-
-        // 2) Handle any multi-turn Actions
+        // Handle multi-turn actions
         if (lastAction != null && lastAction.getNextAction() != null) {
             return lastAction.getNextAction();
         }
-
-        // 3) Show the console menu for this turn
+        // Show the menu for this turn
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
     }
@@ -84,7 +72,6 @@ public class Player extends Actor implements Attackable {
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
-
         for (Item item : this.getItemInventory()) {
             if (item.hasCapability(Ability.CAN_CURE)) {
                 Location currentLocation = map.locationOf(this);
@@ -104,7 +91,6 @@ public class Player extends Actor implements Attackable {
                 }
             }
         }
-
         return actions;
     }
 

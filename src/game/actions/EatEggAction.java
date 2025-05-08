@@ -59,8 +59,8 @@ public class EatEggAction extends Action {
         int current = actor.getAttribute(BaseActorAttributes.STAMINA);
         int max     = actor.getAttributeMaximum(BaseActorAttributes.STAMINA);
 
-        // 3) Compute heal amount: up to 11 but capped by max-current
-        int healAmount = Math.min(11, max - current);
+        // 3) Compute heal amount: up to 10 but capped by max-current
+        int healAmount = Math.min(10, max - current);
 
         // 4) Apply the heal if any
         if (healAmount > 0) {

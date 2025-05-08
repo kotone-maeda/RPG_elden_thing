@@ -10,7 +10,8 @@ import game.items.OmenSheepEgg;
 
 /**
  * Action that lets the player eat an Omen Sheep Egg:
- * increases maximum health by 10 and restores current health by 10.
+ *  - does NOT change the max stamina (remains at 200)
+ *  - restores 11 current stamina (net +10 relative to start of turn)
  */
 public class EatEggAction extends Action {
 
@@ -22,14 +23,36 @@ public class EatEggAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
+        // 1) Remove the egg from inventory
         actor.removeItemFromInventory(egg);
-        actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 10);
-        actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 10);
+
+        // 2) Read current and max stamina
+        int current = actor.getAttribute(BaseActorAttributes.STAMINA);
+        int max     = actor.getAttributeMaximum(BaseActorAttributes.STAMINA);
+
+        // 3) Compute heal amount: 11 or whatever fits under max
+        int healAmount = Math.min(11, max - current);
+
+        // 4) Apply the heal
+        if (healAmount > 0) {
+            actor.modifyAttribute(
+                    BaseActorAttributes.STAMINA,
+                    ActorAttributeOperations.INCREASE,
+                    healAmount
+            );
+        }
+
         return menuDescription(actor);
     }
 
     @Override
     public String menuDescription(Actor actor) {
-        return String.format("%s eats the Omen Sheep Egg, increasing max health by 10.", actor);
+        return String.format(
+                "%s eats the Omen Sheep Egg.",
+                actor,
+                Math.min(11,
+                        actor.getAttributeMaximum(BaseActorAttributes.STAMINA)
+                                - actor.getAttribute(BaseActorAttributes.STAMINA))
+        );
     }
 }

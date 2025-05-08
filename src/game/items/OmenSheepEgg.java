@@ -10,20 +10,44 @@ import game.actions.EatEggAction;
 import edu.monash.fit2099.engine.actions.ActionList;
 
 /**
- * Omen Sheep Egg: hatches into a new Omen Sheep after 3 turns on the ground.
- * If picked up, it no longer hatches but can be eaten by the player.
+ * Represents an Omen Sheep Egg in the game world.
+ * <p>
+ * An Omen Sheep Egg will hatch into a new {@link OmenSheep} after
+ * it remains on the ground for three turns. If the egg is picked up
+ * by an {@link Actor}, it will not hatch and instead can be eaten
+ * via {@link EatEggAction}, restoring the player's stamina.
+ * </p>
+ *
+ * @author Jun Li
  */
 public class OmenSheepEgg extends Item {
 
+    /** Number of turns the egg has spent on the ground. */
     private int groundTurns = 0;
 
+    /**
+     * Creates a new Omen Sheep Egg item.
+     * The egg is portable (can be picked up).
+     */
     public OmenSheepEgg() {
         super("Omen Sheep Egg", '0', true);
     }
 
     /**
-     * Called each turn when the egg remains on the ground.
-     * After 3 turns, attempts to hatch into an adjacent tile.
+     * Called each turn when this item is on the ground.
+     * <ol>
+     *   <li>Increments the ground turn counter.</li>
+     *   <li>If the counter reaches 3, attempts to hatch:
+     *     <ul>
+     *       <li>Removes this egg from the location.</li>
+     *       <li>Spawns a new {@link OmenSheep} in the first adjacent
+     *           empty cell, if one is available.</li>
+     *       <li>If no adjacent cell is free, the egg simply disappears.</li>
+     *     </ul>
+     *   </li>
+     * </ol>
+     *
+     * @param currentLocation the {@link Location} where this egg is placed
      */
     @Override
     public void tick(Location currentLocation) {
@@ -46,14 +70,14 @@ public class OmenSheepEgg extends Item {
         }
 
         // 3. No free adjacent space found: egg simply disappears.
-        //    (Alternatively, you could reset groundTurns and put the egg back:
-        //     currentLocation.addItem(this);
-        //     groundTurns = 0;
-        //    )
     }
 
     /**
-     * When on the ground, retains the default pick-up actions.
+     * Returns the list of actions available when this egg is on the ground.
+     * By default, this will include the standard pick-up action.
+     *
+     * @param location the {@link Location} of this egg on the ground
+     * @return an {@link ActionList} of allowed ground actions
      */
     @Override
     public ActionList allowableActions(Location location) {
@@ -61,7 +85,12 @@ public class OmenSheepEgg extends Item {
     }
 
     /**
-     * When in an actor's inventory, add an EatEggAction to the menu.
+     * Returns the list of actions available when this egg is in an actor's inventory.
+     * Adds {@link EatEggAction} so the actor may choose to eat the egg.
+     *
+     * @param actor the {@link Actor} who has this item
+     * @param map   the current {@link GameMap}
+     * @return an {@link ActionList} including the eat-egg action
      */
     @Override
     public ActionList allowableActions(Actor actor, GameMap map) {

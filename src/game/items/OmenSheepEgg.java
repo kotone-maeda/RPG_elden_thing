@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actors.OmenSheep;
-import game.actions.EatEggAction;
+import game.actions.ConsumeAction;
 import edu.monash.fit2099.engine.actions.ActionList;
 
 /**
@@ -15,7 +15,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
  * An Omen Sheep Egg will hatch into a new {@link OmenSheep} after
  * it remains on the ground for three turns. If the egg is picked up
  * by an {@link Actor}, it will not hatch and instead can be eaten
- * via {@link EatEggAction}, restoring the player's stamina.
+ * via {@link ConsumeAction}, restoring the player's stamina.
  * </p>
  *
  * @author Jun Li
@@ -86,7 +86,7 @@ public class OmenSheepEgg extends Item {
 
     /**
      * Returns the list of actions available when this egg is in an actor's inventory.
-     * Adds {@link EatEggAction} so the actor may choose to eat the egg.
+     * Adds {@link ConsumeAction} so the actor may choose to eat the egg.
      *
      * @param actor the {@link Actor} who has this item
      * @param map   the current {@link GameMap}
@@ -95,7 +95,7 @@ public class OmenSheepEgg extends Item {
     @Override
     public ActionList allowableActions(Actor actor, GameMap map) {
         ActionList actions = super.allowableActions(actor, map);
-        actions.add(new EatEggAction(this));
+        actions.add(new ConsumeAction(this));
         return actions;
     }
 }

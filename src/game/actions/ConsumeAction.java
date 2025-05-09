@@ -19,20 +19,20 @@ import game.items.OmenSheepEgg;
  *
  * @author Jun Li
  */
-public class EatEggAction extends Action {
+public class ConsumeAction extends Action {
 
     /**
      * The egg item being consumed.
      */
-    private final OmenSheepEgg egg;
+    private final Consumable consumable;
 
     /**
      * Constructs an EatEggAction for the given Omen Sheep Egg.
      *
-     * @param egg the {@link OmenSheepEgg} to be eaten
+     * @param consumable
      */
-    public EatEggAction(OmenSheepEgg egg) {
-        this.egg = egg;
+    public ConsumeAction(Consumable consumable) {
+        this.consumable = consumable;
     }
 
     /**

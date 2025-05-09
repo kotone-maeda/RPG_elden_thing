@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import game.items.OmenSheepEgg;
 
 /**
  * An {@link Action} that allows the player to eat an Omen Sheep Egg.
@@ -52,25 +51,7 @@ public class ConsumeAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        // 1) Remove the egg from inventory
-        actor.removeItemFromInventory(egg);
-
-        // 2) Read current and max stamina
-        int current = actor.getAttribute(BaseActorAttributes.STAMINA);
-        int max     = actor.getAttributeMaximum(BaseActorAttributes.STAMINA);
-
-        // 3) Compute heal amount: up to 10 but capped by max-current
-        int healAmount = Math.min(10, max - current);
-
-        // 4) Apply the heal if any
-        if (healAmount > 0) {
-            actor.modifyAttribute(
-                    BaseActorAttributes.STAMINA,
-                    ActorAttributeOperations.INCREASE,
-                    healAmount
-            );
-        }
-
+        consumable.beConsumed(actor);
         return menuDescription(actor);
     }
 
@@ -84,7 +65,7 @@ public class ConsumeAction extends Action {
     public String menuDescription(Actor actor) {
         int current = actor.getAttribute(BaseActorAttributes.STAMINA);
         int max     = actor.getAttributeMaximum(BaseActorAttributes.STAMINA);
-        int restored = Math.min(11, max - current);
+        int restored = Math.min(10, max - current);
         return String.format(
                 "%s eats the Omen Sheep Egg (restores %d stamina).",
                 actor, restored

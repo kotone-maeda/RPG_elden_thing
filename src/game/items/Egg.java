@@ -1,10 +1,13 @@
 package game.items;
 
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.actions.Consumable;
 import game.actors.OmenSheep;
 import game.actions.ConsumeAction;
 import edu.monash.fit2099.engine.actions.ActionList;
@@ -20,17 +23,17 @@ import edu.monash.fit2099.engine.actions.ActionList;
  *
  * @author Jun Li
  */
-public class OmenSheepEgg extends Item {
+public class Egg extends Item implements Consumable {
 
     /** Number of turns the egg has spent on the ground. */
     private int groundTurns = 0;
 
     /**
-     * Creates a new Omen Sheep Egg item.
+     * Creates a new Egg item.
      * The egg is portable (can be picked up).
      */
-    public OmenSheepEgg() {
-        super("Omen Sheep Egg", '0', true);
+    public Egg() {
+        super("Egg", '0', true);
     }
 
     /**
@@ -97,5 +100,28 @@ public class OmenSheepEgg extends Item {
         ActionList actions = super.allowableActions(actor, map);
         actions.add(new ConsumeAction(this));
         return actions;
+    }
+
+    @Override
+    public boolean beConsumed(Actor eater) {
+        // 1) Remove the egg from inventory
+        eater.removeItemFromInventory(this);
+
+        // 2) Read current and max stamina
+        int current = eater.getAttribute(BaseActorAttributes.STAMINA);
+        int max     = eater.getAttributeMaximum(BaseActorAttributes.STAMINA);
+
+        // 3) Compute heal amount: up to 10 but capped by max-current
+        int healAmount = Math.min(10, max - current);
+
+        // 4) Apply the heal if any
+        if (healAmount > 0) {
+            eater.modifyAttribute(
+                    BaseActorAttributes.STAMINA,
+                    ActorAttributeOperations.INCREASE,
+                    healAmount
+            );
+        }
+        return true;
     }
 }

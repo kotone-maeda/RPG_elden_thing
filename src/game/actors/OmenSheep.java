@@ -18,7 +18,7 @@ import game.actions.CureAction;
 import game.behaviours.WanderBehaviour;
 import game.effects.RotEffect;
 import game.grounds.InheritreeCrop;
-import game.items.OmenSheepEgg;
+import game.items.Egg;
 
 /**
  * Represents an Omen Sheep in the game.
@@ -94,7 +94,7 @@ public class OmenSheep extends NPC implements Curable, Attackable {
         eggCounter++;
         if (eggCounter % 7 == 0) {
             Location here = map.locationOf(this);
-            here.addItem(new OmenSheepEgg());
+            here.addItem(new Egg());
         }
         return super.playTurn(actions, lastAction, map, display);
     }

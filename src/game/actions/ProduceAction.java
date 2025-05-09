@@ -4,7 +4,6 @@ import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.actors.Producible;
 
 public class ProduceAction extends Action {
     private Producible producer;

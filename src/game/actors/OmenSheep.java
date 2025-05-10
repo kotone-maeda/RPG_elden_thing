@@ -1,4 +1,3 @@
-// File: src/game/actors/OmenSheep.java
 package game.actors;
 
 import edu.monash.fit2099.engine.GameEntity;
@@ -124,11 +123,11 @@ public class OmenSheep extends NPC
      * @param location    where the egg sits
      * @param groundTurns how many turns the egg has been on the ground
      */
-    public void hatchIfReady(Location location, int groundTurns) {
+    public void hatchIfReady (Location location, int groundTurns) {
         if (groundTurns != 3) {
             return;
         }
-        // (your existing adjacent-tile logic to addActor(new OmenSheep()))
+
         for (Exit exit : location.getExits()) {
             Location dest = exit.getDestination();
             if (!dest.containsAnActor() && dest.getGround().canActorEnter(this)) {

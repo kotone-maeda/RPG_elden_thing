@@ -1,4 +1,3 @@
-// File: src/game/actions/EggSpawnable.java
 package game.actions;
 
 import edu.monash.fit2099.engine.positions.Location;

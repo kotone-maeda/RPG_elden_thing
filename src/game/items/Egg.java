@@ -1,4 +1,3 @@
-// File: src/game/items/Egg.java
 package game.items;
 
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
@@ -44,10 +43,10 @@ public class Egg extends Item implements Consumable {
             return;
         }
 
-        // Third full turn has passed; remove and hatch now.
+
         location.removeItem(this);
 
-        // Try each adjacent exit for an empty spot.
+
         for (Exit exit : location.getExits()) {
             Location dest = exit.getDestination();
             if (!dest.containsAnActor() && dest.getGround().canActorEnter(new OmenSheep())) {
@@ -55,7 +54,7 @@ public class Egg extends Item implements Consumable {
                 return;
             }
         }
-        // If no adjacent spot free, hatch right here (if possible).
+
         if (!location.containsAnActor() && location.getGround().canActorEnter(new OmenSheep())) {
             location.addActor(new OmenSheep());
         }

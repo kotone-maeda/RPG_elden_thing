@@ -1,74 +1,33 @@
+// File: game/actions/ConsumeAction.java
 package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 
 /**
- * An {@link Action} that allows the player to eat an Omen Sheep Egg.
- * <p>
- * When executed, this action:
- * <ul>
- *   <li>Removes the egg item from the actor's inventory,</li>
- *   <li>Restores up to 11 points of current stamina (net +10 relative to start of turn),</li>
- *   <li>Does not modify the actor's maximum stamina.</li>
- * </ul>
+ * Generic action for consuming any {@link Consumable} item.
  *
  * @author Jun Li
  */
 public class ConsumeAction extends Action {
 
-    /**
-     * The egg item being consumed.
-     */
     private final Consumable consumable;
 
     /**
-     * Constructs an EatEggAction for the given Omen Sheep Egg.
-     *
-     * @param consumable
+     * @param consumable the item that will be consumed
      */
     public ConsumeAction(Consumable consumable) {
         this.consumable = consumable;
     }
 
-    /**
-     * Performs the action of eating the egg.
-     * <p>
-     * Steps:
-     * <ol>
-     *   <li>Remove the egg from the actor's inventory.</li>
-     *   <li>Compute the amount of stamina to restore, which is up to 11 points
-     *       but never exceeding the actor's current maximum.</li>
-     *   <li>Apply the restoration to the actor's current stamina.</li>
-     * </ol>
-     *
-     * @param actor the {@link Actor} performing this action
-     * @param map   the {@link GameMap} in which the actor is located (unused)
-     * @return a description string for the game menu
-     */
     @Override
     public String execute(Actor actor, GameMap map) {
-        consumable.beConsumed(actor);
-        return menuDescription(actor);
+        return consumable.consume(actor, map);
     }
 
-    /**
-     * Returns the menu description for this action.
-     *
-     * @param actor the {@link Actor} who could select this action
-     * @return a formatted string describing the action
-     */
     @Override
     public String menuDescription(Actor actor) {
-        int current = actor.getAttribute(BaseActorAttributes.STAMINA);
-        int max     = actor.getAttributeMaximum(BaseActorAttributes.STAMINA);
-        int restored = Math.min(10, max - current);
-        return String.format(
-                "%s eats the Omen Sheep Egg (restores %d stamina).",
-                actor, restored
-        );
+        return String.format("%s consumes %s", actor, consumable);
     }
 }

@@ -7,80 +7,73 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.actions.Consumable;
-import game.actors.OmenSheep;
-import game.actions.ConsumeAction;
 import edu.monash.fit2099.engine.actions.ActionList;
+import game.actions.ConsumeAction;
+import game.actions.Consumable;
+import game.actions.Hatchable;
+import game.actors.OmenSheep;
 
 /**
- * Represents an Omen Sheep Egg in the game world.
- * <p>
- * An Omen Sheep Egg will hatch into a new {@link OmenSheep} after
- * it remains on the ground for three turns. If the egg is picked up
- * by an {@link Actor}, it will not hatch and instead can be eaten
- * via {@link ConsumeAction}, restoring the player's stamina.
- * </p>
+ * Represents an Omen Sheep Egg.
+ * <ul>
+ *   <li>Implements {@link Hatchable}: hatches into an {@link OmenSheep} after
+ *       three turns on the ground.</li>
+ *   <li>Implements {@link Consumable}: can be eaten from an inventory to
+ *       restore stamina.</li>
+ * </ul>
  *
  * @author Jun Li
  */
-public class Egg extends Item implements Consumable {
+public class Egg extends Item implements Hatchable, Consumable {
 
-    /** Number of turns the egg has spent on the ground. */
+    /** Number of turns spent on the ground so far. */
     private int groundTurns = 0;
 
     /**
-     * Creates a new Egg item.
+     * Constructor.
      * The egg is portable (can be picked up).
      */
     public Egg() {
-        super("Egg", '0', true);
+        super("Omen Sheep Egg", '0', true);
     }
 
     /**
-     * Called each turn when this item is on the ground.
-     * <ol>
-     *   <li>Increments the ground turn counter.</li>
-     *   <li>If the counter reaches 3, attempts to hatch:
-     *     <ul>
-     *       <li>Removes this egg from the location.</li>
-     *       <li>Spawns a new {@link OmenSheep} in the first adjacent
-     *           empty cell, if one is available.</li>
-     *       <li>If no adjacent cell is free, the egg simply disappears.</li>
-     *     </ul>
-     *   </li>
-     * </ol>
-     *
-     * @param currentLocation the {@link Location} where this egg is placed
+     * Every turn when this item is on the ground, we delegate to
+     * {@link #hatchIfReady(Location)} so that hatching logic is centralized.
      */
     @Override
     public void tick(Location currentLocation) {
-        groundTurns++;
-        if (groundTurns < 3) {
-            return;  // not yet ready to hatch
-        }
-
-        // 1. Remove the egg so it can't be picked up or tick again
-        currentLocation.removeItem(this);
-
-        // 2. Try each neighbouring location for an empty spot
-        for (Exit exit : currentLocation.getExits()) {
-            Location dest = exit.getDestination();
-            // only hatch if there's no actor there already
-            if (!dest.containsAnActor()) {
-                dest.addActor(new OmenSheep());
-                return;  // done hatching
-            }
-        }
-
-        // 3. No free adjacent space found: egg simply disappears.
+        hatchIfReady(currentLocation);
     }
 
     /**
-     * Returns the list of actions available when this egg is on the ground.
-     * By default, this will include the standard pick-up action.
+     * Checks whether the egg has been on the ground for 3 turns,
+     * and if so, removes it and spawns a new Omen Sheep in the
+     * first adjacent empty cell.
      *
-     * @param location the {@link Location} of this egg on the ground
-     * @return an {@link ActionList} of allowed ground actions
+     * @param location the {@link Location} containing this egg
+     */
+    @Override
+    public void hatchIfReady(Location location) {
+        groundTurns++;
+        if (groundTurns < 3) {
+            return;
+        }
+        // remove the egg so it can no longer be picked up or hatch again
+        location.removeItem(this);
+        // try each neighbour for an empty spot
+        for (Exit exit : location.getExits()) {
+            Location dest = exit.getDestination();
+            if (!dest.containsAnActor()) {
+                dest.addActor(new OmenSheep());
+                return;
+            }
+        }
+        // if no spot was free, the egg simply vanishes
+    }
+
+    /**
+     * When on the ground, retains the default pick-up action(s).
      */
     @Override
     public ActionList allowableActions(Location location) {
@@ -88,12 +81,8 @@ public class Egg extends Item implements Consumable {
     }
 
     /**
-     * Returns the list of actions available when this egg is in an actor's inventory.
-     * Adds {@link ConsumeAction} so the actor may choose to eat the egg.
-     *
-     * @param actor the {@link Actor} who has this item
-     * @param map   the current {@link GameMap}
-     * @return an {@link ActionList} including the eat-egg action
+     * When carried in an Actor’s inventory, adds {@link ConsumeAction}
+     * so the Actor can choose to eat this egg.
      */
     @Override
     public ActionList allowableActions(Actor actor, GameMap map) {
@@ -102,26 +91,30 @@ public class Egg extends Item implements Consumable {
         return actions;
     }
 
+    /**
+     * When consumed, removes the egg from the actor’s inventory and
+     * restores up to 10 stamina (but never exceeding the actor’s max).
+     *
+     * @param actor the {@link Actor} eating the egg
+     * @param map   the {@link GameMap} (unused here)
+     * @return a description for display in the menu
+     */
     @Override
-    public boolean beConsumed(Actor eater) {
-        // 1) Remove the egg from inventory
-        eater.removeItemFromInventory(this);
-
-        // 2) Read current and max stamina
-        int current = eater.getAttribute(BaseActorAttributes.STAMINA);
-        int max     = eater.getAttributeMaximum(BaseActorAttributes.STAMINA);
-
-        // 3) Compute heal amount: up to 10 but capped by max-current
-        int healAmount = Math.min(10, max - current);
-
-        // 4) Apply the heal if any
-        if (healAmount > 0) {
-            eater.modifyAttribute(
+    public String consume(Actor actor, GameMap map) {
+        actor.removeItemFromInventory(this);
+        int current = actor.getAttribute(BaseActorAttributes.STAMINA);
+        int max     = actor.getAttributeMaximum(BaseActorAttributes.STAMINA);
+        int restore = Math.min(10, max - current);
+        if (restore > 0) {
+            actor.modifyAttribute(
                     BaseActorAttributes.STAMINA,
                     ActorAttributeOperations.INCREASE,
-                    healAmount
+                    restore
             );
         }
-        return true;
+        return String.format(
+                "%s eats the Omen Sheep Egg, restoring %d stamina.",
+                actor, restore
+        );
     }
 }

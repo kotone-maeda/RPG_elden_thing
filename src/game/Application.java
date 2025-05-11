@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.OmenSheep;
 import game.actors.Player;
+import game.actors.Sellen;
 import game.actors.SpiritGoat;
 import game.grounds.Blight;
 import game.grounds.Floor;
@@ -77,6 +78,9 @@ public class Application {
 
         OmenSheep omenSheep = new OmenSheep();
         gameMap.at(25, 14).addActor(omenSheep);
+
+        Sellen sellen = new Sellen("Sellen", 's', 150);
+        gameMap.at(26, 14).addActor(sellen);
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());

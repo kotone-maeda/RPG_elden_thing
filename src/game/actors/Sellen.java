@@ -11,6 +11,7 @@ import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.CureAction;
+import game.actions.ListenAction;
 import game.behaviours.WanderBehaviour;
 
 import java.util.Arrays;
@@ -52,6 +53,7 @@ public class Sellen extends NPC implements Attackable, Listenable{
         if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
             actions.add(new AttackAction(this, direction));
         }
+        actions.add(new ListenAction(this));
 
         return actions;
     }
@@ -66,7 +68,7 @@ public class Sellen extends NPC implements Attackable, Listenable{
     }
 
     @Override
-    public String sayMonologue(Player player) {
+    public String sayMonologue(Actor actor) {
         return monologues.get(randomMonologue.nextInt(monologues.size()));
     }
 }

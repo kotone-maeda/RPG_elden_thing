@@ -1,90 +1,72 @@
 package game.items;
 
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
-import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.actors.OmenSheep;
+import game.actions.EatEggAction;
+import edu.monash.fit2099.engine.actions.ActionList;
 
 /**
- * Class representing a egg for omen sheep.
- *
- * @author Maeda Kotone
+ * Omen Sheep Egg: hatches into a new Omen Sheep after 3 turns on the ground.
+ * If picked up, it no longer hatches but can be eaten by the player.
  */
-public class OmenSheepEgg extends Egg{
-    private int turnsOnGround;
-    /** How much stamina is restored when eaten. */
-    private final int staminaRestored = 10;
+public class OmenSheepEgg extends Item {
 
-    /**
-     * Constructor.
-     */
+    private int groundTurns = 0;
+
     public OmenSheepEgg() {
-        super("Omen Sheep Egg");
+        super("Omen Sheep Egg", '0', true);
     }
 
     /**
-     * This is called when this is consumed.
-     * @param actor The actor who is consuming it.
-     * @param map   The map (in case you need to drop/spawn something).
-     * @return  A description for display.
+     * Called each turn when the egg remains on the ground.
+     * After 3 turns, attempts to hatch into an adjacent tile.
      */
     @Override
-    public String consume(Actor actor, GameMap map){
-        actor.removeItemFromInventory(this);
-        int current = actor.getAttribute(BaseActorAttributes.STAMINA);
-        int max     = actor.getAttributeMaximum(BaseActorAttributes.STAMINA);
-        int restore = Math.min(staminaRestored, max - current);
-        if (restore > 0) {
-            actor.modifyAttribute(
-                    BaseActorAttributes.STAMINA,
-                    ActorAttributeOperations.INCREASE,
-                    restore
-            );
+    public void tick(Location currentLocation) {
+        groundTurns++;
+        if (groundTurns < 3) {
+            return;  // not yet ready to hatch
         }
-        return String.format("%s eats the %s and restores %d stamina.",
-                actor, this, restore);
-    }
 
-    /**
-     * Reset the turns on ground when this is in the actor's inventory.
-     *
-     * @param currentLocation The location of the actor carrying this Item.
-     * @param actor The actor carrying this Item.
-     */
-    @Override
-    public void tick(Location currentLocation, Actor actor) {
-        turnsOnGround = 0;
-    }
+        // 1. Remove the egg so it can't be picked up or tick again
+        currentLocation.removeItem(this);
 
-    /**
-     * Called each turn this egg remains on the ground.
-     * Only on the *third* map‐tick does it remove itself and call hatch.
-     */
-    @Override
-    public void tick(Location location) {
-        turnsOnGround++;
-        if (turnsOnGround > 3) {
-            OmenSheep baby = new OmenSheep();
-            if(location.canActorEnter(baby)){
-                location.removeItem(this);
-                location.addActor(baby);
-            }
-            else
-            {
-                for(Exit exit: location.getExits())
-                {
-                    Location destination = exit.getDestination();
-                    if(destination.canActorEnter(baby))
-                    {
-                        destination.removeItem(this);
-                        destination.addActor(baby);
-                        break;
-                    }
-                }
+        // 2. Try each neighbouring location for an empty spot
+        for (Exit exit : currentLocation.getExits()) {
+            Location dest = exit.getDestination();
+            // only hatch if there's no actor there already
+            if (!dest.containsAnActor()) {
+                dest.addActor(new OmenSheep());
+                return;  // done hatching
             }
         }
+
+        // 3. No free adjacent space found: egg simply disappears.
+        //    (Alternatively, you could reset groundTurns and put the egg back:
+        //     currentLocation.addItem(this);
+        //     groundTurns = 0;
+        //    )
+    }
+
+    /**
+     * When on the ground, retains the default pick-up actions.
+     */
+    @Override
+    public ActionList allowableActions(Location location) {
+        return super.allowableActions(location);
+    }
+
+    /**
+     * When in an actor's inventory, add an EatEggAction to the menu.
+     */
+    @Override
+    public ActionList allowableActions(Actor actor, GameMap map) {
+        ActionList actions = super.allowableActions(actor, map);
+        actions.add(new EatEggAction(this));
+        return actions;
     }
 }

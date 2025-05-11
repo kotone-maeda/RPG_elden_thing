@@ -1,6 +1,5 @@
 package game.actors;
 
-import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -16,38 +15,31 @@ import game.Status;
 import game.actions.AttackAction;
 import game.actions.Curable;
 import game.actions.CureAction;
-import game.actions.Producible;
-import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.effects.RotEffect;
 import game.grounds.InheritreeCrop;
-import game.items.Egg;
 import game.items.OmenSheepEgg;
 
 /**
- * An Omen Sheep that:
- *  1. Rots away after a fixed number of turns,
- *  2. Can be cured to grow Inheritrees,
- *  3. Lays an {@link Egg} every seven turns,
+ * Omen Sheep: can be cured by the Talisman to grow Inheritrees around it,
+ * has a rot timer after which it is removed, and now also lays eggs every 7 turns.
  */
-public class OmenSheep extends NPC
-        implements Curable, Attackable, Producible{
+public class OmenSheep extends NPC implements Curable, Attackable {
 
-    private static final int ROT_TURNS     = 15;
-    private static final int HIT_POINTS    = 75;
+    private static final int ROT_TURNS = 15;
+    private static final int HIT_POINTS = 75;
     private static final char DISPLAY_CHAR = 'm';
-
     private final RotEffect rotEffect;
-    private int turnCounter = 0;
+
+    /** Counter for egg production: lays an egg every 7 turns */
+    private int eggCounter = 0;
 
     public OmenSheep() {
         super("Omen Sheep", DISPLAY_CHAR, HIT_POINTS);
-        rotEffect = new RotEffect(ROT_TURNS, this);
-        addCapability(Status.ROTTING);
-        addStatusEffect(rotEffect);
-        addCapability(Ability.CURABLE);
-
-        behaviours.put(998, new ProduceBehaviour(this));
+        this.rotEffect = new RotEffect(ROT_TURNS, this);
+        this.addCapability(Status.ROTTING);
+        this.addStatusEffect(rotEffect);
+        this.addCapability(Ability.CURABLE);
         behaviours.put(999, new WanderBehaviour());
     }
 
@@ -63,54 +55,50 @@ public class OmenSheep extends NPC
         );
     }
 
+    /**
+     * Each turn, lay an egg if it's the 7th turn, then perform normal behaviors.
+     */
     @Override
-    public Action playTurn(ActionList actions, Action lastAction,
-                           GameMap map, Display display) {
-        turnCounter++;
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        // 1) lay an egg every 7 turns
+        eggCounter++;
+        if (eggCounter % 7 == 0) {
+            Location here = map.locationOf(this);
+            here.addItem(new OmenSheepEgg());
+        }
+        // 2) delegate to NPC’s playTurn (which returns an Action)
         return super.playTurn(actions, lastAction, map, display);
     }
 
+
     @Override
-    public ActionList allowableActions(Actor otherActor,
-                                       String direction,
-                                       GameMap map) {
-        ActionList list = super.allowableActions(otherActor, direction, map);
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+
         if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
-            list.add(new AttackAction(this, direction));
+            actions.add(new AttackAction(this, direction));
         }
+
         for (Item item : otherActor.getItemInventory()) {
             if (item.hasCapability(Ability.CAN_CURE)) {
-                list.add(new CureAction(this, direction, map.locationOf(this)));
+                Location targetLocation = map.locationOf(this);
+                actions.add(new CureAction(this, direction, targetLocation));
             }
         }
-        return list;
+
+        return actions;
     }
 
     @Override
     public String cure(GameMap map, Location location, Actor actor) {
         for (Exit exit : location.getExits()) {
-            Location dest = exit.getDestination();
-            if (dest.getGround().canActorEnter(this)) {
-                dest.setGround(new InheritreeCrop());
+            Location adjacent = exit.getDestination();
+            if (adjacent.getGround().canActorEnter(this)) {
+                adjacent.setGround(new InheritreeCrop());
             }
         }
-        return String.format("%s cures %s, causing Inheritrees to grow!", actor, this);
+        return String.format("%s cures %s, causing Inheritrees to grow around it!", actor, this);
     }
-
-    /** Producible: ready exactly once every 7 turns. */
-    @Override
-    public boolean canProduce(GameMap map) {
-        return (turnCounter % 7) == 0;
-    }
-
-    /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
-    @Override
-    public GameEntity produce(GameMap map) {
-        OmenSheepEgg egg = new OmenSheepEgg();
-        map.locationOf(this).addItem(egg);
-        return egg;
-    }
-
 
     @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {

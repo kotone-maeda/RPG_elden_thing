@@ -79,7 +79,7 @@ public class Application {
         OmenSheep omenSheep = new OmenSheep();
         gameMap.at(25, 14).addActor(omenSheep);
 
-        Sellen sellen = new Sellen("Sellen", 's', 150);
+        Sellen sellen = new Sellen();
         gameMap.at(26, 14).addActor(sellen);
 
         // game setup

@@ -15,7 +15,7 @@ public class ListenAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        return target.sayMonologue(actor);
+        return target.sayMonologue(actor, map.locationOf(actor));
     }
 
     @Override

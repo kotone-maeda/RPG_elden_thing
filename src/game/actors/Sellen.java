@@ -30,12 +30,9 @@ public class Sellen extends NPC implements Attackable, Listenable{
     /**
      * Constructor for NPCs without stamina
      *
-     * @param name        Name to call the NPC in the UI
-     * @param displayChar Character to represent the NPC in the UI
-     * @param hitPoints   NPC's starting number of hitpoints
      */
-    public Sellen(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, 150);
+    public Sellen() {
+        super("Sellen", 's', 150);
         behaviours.put(999, new WanderBehaviour());
     }
 
@@ -68,7 +65,7 @@ public class Sellen extends NPC implements Attackable, Listenable{
     }
 
     @Override
-    public String sayMonologue(Actor actor) {
+    public String sayMonologue(Actor actor, Location location) {
         return monologues.get(randomMonologue.nextInt(monologues.size()));
     }
 }

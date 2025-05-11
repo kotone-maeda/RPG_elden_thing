@@ -1,5 +1,5 @@
 package game.actors;
 
 public interface Listenable {
-    void sayMonologue();
+    String sayMonologue(Player player);
 }

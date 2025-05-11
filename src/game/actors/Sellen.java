@@ -13,7 +13,18 @@ import game.actions.AttackAction;
 import game.actions.CureAction;
 import game.behaviours.WanderBehaviour;
 
-public class Sellen extends NPC implements Attackable {
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
+
+public class Sellen extends NPC implements Attackable, Listenable{
+
+    private static final List<String> monologues = Arrays.asList(
+            "The academy casts out those it fears. Yet knowledge, like the stars, cannot be bound forever.",
+            "You sense it too, don’t you? The Glintstone hums, even now."
+    );
+
+    private Random randomMonologue = new Random();
 
     /**
      * Constructor for NPCs without stamina
@@ -52,5 +63,10 @@ public class Sellen extends NPC implements Attackable {
             result += "\n" + unconscious(attacker, map);
         }
         return result;
+    }
+
+    @Override
+    public String sayMonologue(Player player) {
+        return monologues.get(randomMonologue.nextInt(monologues.size()));
     }
 }

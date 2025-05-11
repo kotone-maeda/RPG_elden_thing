@@ -29,12 +29,7 @@ import game.items.Egg;
  *  1. Rots away after a fixed number of turns,
  *  2. Can be cured to grow Inheritrees,
  *  3. Lays an {@link Egg} every seven turns,
- *  4. Implements {@link EggSpawnable} so eggs hatch exactly on turn 3.
- *
- * Egg-laying is driven by {@link Producible} + {@link ProduceBehaviour}.
- * Hatching is driven by {@link Egg} calling this class’s {@code hatchIfReady(...)}.
- *
- * @author Jun Li
+ *  4. Implements {@link EggSpawnable} so eggs hatch exactly on the third turn.
  */
 public class OmenSheep extends NPC
         implements Curable, Attackable, Producible, EggSpawnable {
@@ -53,7 +48,6 @@ public class OmenSheep extends NPC
         addStatusEffect(rotEffect);
         addCapability(Ability.CURABLE);
 
-        // Priority 998: egg-laying, 999: wandering
         behaviours.put(998, new ProduceBehaviour(this));
         behaviours.put(999, new WanderBehaviour());
     }
@@ -65,7 +59,8 @@ public class OmenSheep extends NPC
                 name,
                 getAttribute(BaseActorAttributes.HEALTH),
                 getAttributeMaximum(BaseActorAttributes.HEALTH),
-                rotEffect.getTurnsRemaining(), ROT_TURNS
+                rotEffect.getTurnsRemaining(),
+                ROT_TURNS
         );
     }
 
@@ -108,22 +103,25 @@ public class OmenSheep extends NPC
         return (++turnCounter % 7) == 0;
     }
 
-    /** Producible: actually lays the Egg on this tile. */
+    /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
     @Override
     public GameEntity produce(GameMap map) {
-        Egg egg = new Egg();
+        Egg egg = new Egg(
+                "Omen Sheep Egg",
+                '0',
+                this,
+                10
+        );
         map.locationOf(this).addItem(egg);
         return egg;
     }
 
     /**
-     * EggSpawnable: called by an Egg each ground-tick.
+     * EggSpawnable: called by an Egg each ground‐tick.
      * Only when groundTurns == 3 do we actually spawn a new sheep.
-     *
-     * @param location    where the egg sits
-     * @param groundTurns how many turns the egg has been on the ground
      */
-    public void hatchIfReady (Location location, int groundTurns) {
+    @Override
+    public void hatchIfReady(Location location, int groundTurns) {
         if (groundTurns != 3) {
             return;
         }
@@ -135,6 +133,7 @@ public class OmenSheep extends NPC
                 return;
             }
         }
+
         if (!location.containsAnActor() && location.getGround().canActorEnter(this)) {
             location.addActor(new OmenSheep());
         }

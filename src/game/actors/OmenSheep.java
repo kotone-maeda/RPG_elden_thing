@@ -16,23 +16,22 @@ import game.Status;
 import game.actions.AttackAction;
 import game.actions.Curable;
 import game.actions.CureAction;
-import game.actions.EggSpawnable;
 import game.actions.Producible;
 import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.effects.RotEffect;
 import game.grounds.InheritreeCrop;
 import game.items.Egg;
+import game.items.OmenSheepEgg;
 
 /**
  * An Omen Sheep that:
  *  1. Rots away after a fixed number of turns,
  *  2. Can be cured to grow Inheritrees,
  *  3. Lays an {@link Egg} every seven turns,
- *  4. Implements {@link EggSpawnable} so eggs hatch exactly on the third turn.
  */
 public class OmenSheep extends NPC
-        implements Curable, Attackable, Producible, EggSpawnable {
+        implements Curable, Attackable, Producible{
 
     private static final int ROT_TURNS     = 15;
     private static final int HIT_POINTS    = 75;
@@ -67,6 +66,7 @@ public class OmenSheep extends NPC
     @Override
     public Action playTurn(ActionList actions, Action lastAction,
                            GameMap map, Display display) {
+        turnCounter++;
         return super.playTurn(actions, lastAction, map, display);
     }
 
@@ -100,44 +100,18 @@ public class OmenSheep extends NPC
     /** Producible: ready exactly once every 7 turns. */
     @Override
     public boolean canProduce(GameMap map) {
-        return (++turnCounter % 7) == 0;
+        System.out.println("turnCounter = " + turnCounter);
+        return (turnCounter % 7) == 0;
     }
 
     /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
     @Override
     public GameEntity produce(GameMap map) {
-        Egg egg = new Egg(
-                "Omen Sheep Egg",
-                '0',
-                this,
-                10
-        );
+        OmenSheepEgg egg = new OmenSheepEgg();
         map.locationOf(this).addItem(egg);
         return egg;
     }
 
-    /**
-     * EggSpawnable: called by an Egg each ground‐tick.
-     * Only when groundTurns == 3 do we actually spawn a new sheep.
-     */
-    @Override
-    public void hatchIfReady(Location location, int groundTurns) {
-        if (groundTurns != 3) {
-            return;
-        }
-
-        for (Exit exit : location.getExits()) {
-            Location dest = exit.getDestination();
-            if (!dest.containsAnActor() && dest.getGround().canActorEnter(this)) {
-                dest.addActor(new OmenSheep());
-                return;
-            }
-        }
-
-        if (!location.containsAnActor() && location.getGround().canActorEnter(this)) {
-            location.addActor(new OmenSheep());
-        }
-    }
 
     @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {

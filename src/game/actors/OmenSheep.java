@@ -100,7 +100,6 @@ public class OmenSheep extends NPC
     /** Producible: ready exactly once every 7 turns. */
     @Override
     public boolean canProduce(GameMap map) {
-        System.out.println("turnCounter = " + turnCounter);
         return (turnCounter % 7) == 0;
     }
 

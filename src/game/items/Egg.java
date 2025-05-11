@@ -9,6 +9,12 @@ import game.actions.Consumable;
 import game.actions.ConsumeAction;
 
 
+/**
+ * Class representing Egg.
+ *
+ * @author Jun Li
+ * Modified By: Maeda Kotone
+ */
 public abstract class Egg extends Item implements Consumable {
 
     /**

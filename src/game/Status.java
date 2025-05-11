@@ -8,5 +8,6 @@ package game;
 public enum Status {
     HOSTILE_TO_ENEMY,
     ROTTING,
-    ALIVE
+    ALIVE,
+    BLESSED,
 }

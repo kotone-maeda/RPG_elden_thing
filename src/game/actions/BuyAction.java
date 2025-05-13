@@ -3,19 +3,23 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.effects.instants.InstantEffect;
 
 /**
  * Action for buying items from a vendor.
  */
 public class BuyAction extends Action {
     private final Buyable buyable;
+    private final InstantEffect instantEffect;
 
     /**
      * Constructor.
      * @param buyable the item to be bought
      */
-    public BuyAction(Buyable buyable) {
+    public BuyAction(Buyable buyable, InstantEffect instantEffect) {
         this.buyable = buyable;
+        this.instantEffect = instantEffect;
     }
 
     /**
@@ -27,6 +31,8 @@ public class BuyAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
+        Location actorLocation = map.locationOf(actor);
+        instantEffect.apply(map, actorLocation, actor);
         return buyable.buy(actor);
     }
 

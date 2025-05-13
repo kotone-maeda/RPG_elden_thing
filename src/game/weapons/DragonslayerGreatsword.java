@@ -25,7 +25,7 @@ public class DragonslayerGreatsword extends WeaponItem implements Buyable {
      * Initializes the weapon with its name, display character, damage, verb, and hit rate.
      */
     public DragonslayerGreatsword(int price) {
-        super("DragonslayerGreatsword", 'D', DAMAGE, VERB, HIT_RATE);
+        super("Dragonslayer Greatsword", 'D', DAMAGE, VERB, HIT_RATE);
         this.price = price;
     }
 

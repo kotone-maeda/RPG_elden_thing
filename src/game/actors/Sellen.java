@@ -7,10 +7,10 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.actions.BuyAction;
 import game.effects.instants.MaxHealthEffect;
-import game.effects.instants.MaxStaminaEffect;
 import game.effects.instants.SpawnBeetleEffect;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
+import java.util.List;
 
 public class Sellen extends NPC implements Attackable {
     private static final int BROADSWORD_PRICE = 100;
@@ -31,10 +31,10 @@ public class Sellen extends NPC implements Attackable {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
         if (otherActor.getBalance() >= BROADSWORD_PRICE) {
-            actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE), new MaxHealthEffect(20)));
+            actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE), List.of(new MaxHealthEffect(20))));
         }
         if (otherActor.getBalance() >= DRAGONSLAYER_PRICE) {
-            actions.add(new BuyAction(new DragonslayerGreatsword(DRAGONSLAYER_PRICE), new SpawnBeetleEffect()));
+            actions.add(new BuyAction(new DragonslayerGreatsword(DRAGONSLAYER_PRICE), List.of(new SpawnBeetleEffect())));
         }
         return actions;
     }

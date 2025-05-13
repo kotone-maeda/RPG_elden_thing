@@ -10,6 +10,7 @@ import game.effects.instants.IncreaseStaminaEffect;
 import game.effects.instants.MaxStaminaEffect;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
+import java.util.List;
 
 public class MerchantKale extends NPC implements Attackable {
     private static final int BROADSWORD_PRICE = 150;
@@ -30,10 +31,10 @@ public class MerchantKale extends NPC implements Attackable {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
         if (otherActor.getBalance() >= BROADSWORD_PRICE) {
-            actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE), new MaxStaminaEffect(30)));
+            actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE), List.of(new MaxStaminaEffect(30))));
         }
         if (otherActor.getBalance() >= DRAGONSLAYER_PRICE) {
-            actions.add(new BuyAction(new DragonslayerGreatsword(DRAGONSLAYER_PRICE), new IncreaseStaminaEffect(20)));
+            actions.add(new BuyAction(new DragonslayerGreatsword(DRAGONSLAYER_PRICE), List.of(new IncreaseStaminaEffect(20))));
         }
         return actions;
     }

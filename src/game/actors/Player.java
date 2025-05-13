@@ -98,11 +98,12 @@ public class Player extends Actor implements Attackable {
      */
     @Override
     public String toString() {
-        return String.format("%s (HP: %s/%s, Stamina: %s/%s)", name,
+        return String.format("%s (HP: %s/%s, Stamina: %s/%s, Runes: %s)", name,
                 getAttribute(BaseActorAttributes.HEALTH),
                 getAttributeMaximum(BaseActorAttributes.HEALTH),
                 getAttribute(BaseActorAttributes.STAMINA),
-                getAttributeMaximum(BaseActorAttributes.STAMINA));
+                getAttributeMaximum(BaseActorAttributes.STAMINA),
+                this.getBalance());
     }
 
     /**

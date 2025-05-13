@@ -8,14 +8,14 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * Action for buying items from a vendor.
  */
 public class BuyAction extends Action {
-    private final Buyable item;
+    private final Buyable buyable;
 
     /**
      * Constructor.
-     * @param item the item to be bought
+     * @param buyable the item to be bought
      */
-    public BuyAction(Buyable item) {
-        this.item = item;
+    public BuyAction(Buyable buyable) {
+        this.buyable = buyable;
     }
 
     /**
@@ -27,10 +27,7 @@ public class BuyAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        int price = item.getPrice();
-        
-        actor.deductBalance(price);
-        return item.buy(actor);
+        return buyable.buy(actor);
     }
 
     /**
@@ -40,6 +37,6 @@ public class BuyAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " buys " + item + " for " + item.getPrice() + " Runes";
+        return actor + " buys " + buyable + " for " + buyable.getPrice() + " Runes";
     }
 }

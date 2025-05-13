@@ -7,8 +7,12 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.actions.BuyAction;
 import game.weapons.Broadsword;
+import game.weapons.DragonslayerGreatsword;
 
 public class Sellen extends NPC implements Attackable {
+    private static final int BROADSWORD_PRICE = 100;
+    private static final int DRAGONSLAYER_PRICE = 1500;
+
     public Sellen() { super("Sellen", 's', 150); };
 
     @Override
@@ -23,7 +27,12 @@ public class Sellen extends NPC implements Attackable {
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
-        actions.add(new BuyAction(new Broadsword(100)));
+        if (otherActor.getBalance() >= BROADSWORD_PRICE) {
+            actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE)));
+        }
+        if (otherActor.getBalance() >= DRAGONSLAYER_PRICE) {
+            actions.add(new BuyAction(new DragonslayerGreatsword(DRAGONSLAYER_PRICE)));
+        }
         return actions;
     }
 }

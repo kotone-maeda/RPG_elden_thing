@@ -45,7 +45,6 @@ public class Broadsword extends WeaponItem implements Buyable {
     public String buy(Actor actor) {
         actor.addItemToInventory(this);
         actor.deductBalance(price);
-        actor.heal(10);
         return actor + " bought a " + this;
     }
 

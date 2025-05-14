@@ -6,9 +6,9 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
-public class IncreaseStaminaEffect implements InstantEffect {
+public class AddStaminaEffect implements InstantEffect {
     private final int stamina;
-    public IncreaseStaminaEffect(int stamina) {
+    public AddStaminaEffect(int stamina) {
         this.stamina = stamina;
     };
 

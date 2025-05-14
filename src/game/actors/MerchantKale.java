@@ -6,7 +6,9 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.actions.BuyAction;
-import game.effects.instants.IncreaseStaminaEffect;
+import game.effects.instants.AddHealthEffect;
+import game.effects.instants.AddStaminaEffect;
+import game.effects.instants.MaxHealthEffect;
 import game.effects.instants.MaxStaminaEffect;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
@@ -31,10 +33,10 @@ public class MerchantKale extends NPC implements Attackable {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
         if (otherActor.getBalance() >= BROADSWORD_PRICE) {
-            actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE), List.of(new MaxStaminaEffect(30))));
+            actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE), List.of(new AddHealthEffect(10), new MaxStaminaEffect(30))));
         }
         if (otherActor.getBalance() >= DRAGONSLAYER_PRICE) {
-            actions.add(new BuyAction(new DragonslayerGreatsword(DRAGONSLAYER_PRICE), List.of(new IncreaseStaminaEffect(20))));
+            actions.add(new BuyAction(new DragonslayerGreatsword(DRAGONSLAYER_PRICE), List.of(new MaxHealthEffect(15), new AddStaminaEffect(20))));
         }
         return actions;
     }

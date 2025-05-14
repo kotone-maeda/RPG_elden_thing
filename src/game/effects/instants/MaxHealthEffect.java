@@ -14,6 +14,12 @@ public class MaxHealthEffect implements InstantEffect {
 
     @Override
     public void apply(GameMap map, Location location, Actor actor) {
+        // Get current health
+        int currentHealth = actor.getAttribute(BaseActorAttributes.HEALTH);
+
         actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, health);
+
+        // Restore current health to what it was before
+        actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.UPDATE, currentHealth);
     };
 }

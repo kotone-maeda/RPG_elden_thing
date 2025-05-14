@@ -14,6 +14,12 @@ public class MaxStaminaEffect implements InstantEffect {
 
     @Override
     public void apply(GameMap map, Location location, Actor actor) {
+        // Get current stamina
+        int currentStamina = actor.getAttribute(BaseActorAttributes.STAMINA);
+
         actor.modifyAttributeMaximum(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, stamina);
+
+        // Restore current health to what it was before
+        actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.UPDATE, currentStamina);
     };
 }

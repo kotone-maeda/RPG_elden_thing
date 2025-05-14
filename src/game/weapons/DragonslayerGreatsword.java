@@ -47,7 +47,6 @@ public class DragonslayerGreatsword extends WeaponItem implements Buyable {
     public String buy(Actor actor) {
         actor.addItemToInventory(this);
         actor.deductBalance(price);
-        actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 15);
         return actor + " bought a " + this;
     }
 

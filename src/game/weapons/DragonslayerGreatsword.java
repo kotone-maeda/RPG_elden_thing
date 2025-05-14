@@ -2,10 +2,10 @@ package game.weapons;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.Buyable;
+import game.effects.instants.MaxHealthEffect;
 
 /**
  * A class representing a DragonslayerGreatsword weapon.
@@ -44,9 +44,10 @@ public class DragonslayerGreatsword extends WeaponItem implements Buyable {
      * @return a description of what happened
      */
     @Override
-    public String buy(Actor actor) {
+    public String buy(Actor actor, GameMap map, Location location) {
         actor.addItemToInventory(this);
         actor.deductBalance(price);
+        new MaxHealthEffect(15).apply(map, location, actor);
         return actor + " bought a " + this;
     }
 

@@ -38,7 +38,7 @@ public class BuyAction extends Action {
         for (InstantEffect effect : instantEffects) {
             effect.apply(map, actorLocation, actor);
         }
-        return buyable.buy(actor);
+        return buyable.buy(actor, map, actorLocation);
     }
 
     /**

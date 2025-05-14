@@ -9,7 +9,6 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Ability;
 import game.actions.AttackAction;
-
 import java.util.Random;
 
 /**

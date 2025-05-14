@@ -2,9 +2,7 @@ package game.actors;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
@@ -19,9 +17,6 @@ import game.actions.CureAction;
 import game.behaviours.WanderBehaviour;
 import game.effects.RotEffect;
 
-import java.util.HashMap;
-import java.util.Map;
-
 /**
  * A creature that can be cured by the Talisman, causing Inheritrees to grow around it.
  * The Spirit Goat has a rot timer that counts down each turn, and when it reaches zero,
@@ -33,8 +28,6 @@ public class SpiritGoat extends NPC implements Curable, Attackable {
     private static final char DISPLAY_CHAR = 'y';
     /** The rot effect that manages the goat's rotting state */
     private final RotEffect rotEffect;
-    /** Map of behaviors for this goat, keyed by priority */
-    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
 
     /**
      * Constructor for the Spirit Goat.
@@ -48,6 +41,7 @@ public class SpiritGoat extends NPC implements Curable, Attackable {
         this.addCapability(Status.ROTTING);
         this.addStatusEffect(rotEffect);
         this.addCapability(Ability.CURABLE);
+        this.addCapability(Ability.ATTACKABLE);
         behaviours.put(999, new WanderBehaviour());
     }
 

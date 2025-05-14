@@ -43,6 +43,7 @@ public class OmenSheep extends NPC implements Curable, Attackable {
         this.addCapability(Status.ROTTING);
         this.addStatusEffect(rotEffect);
         this.addCapability(Ability.CURABLE);
+        this.addCapability(Ability.ATTACKABLE);
         behaviours.put(999, new WanderBehaviour());
     }
 

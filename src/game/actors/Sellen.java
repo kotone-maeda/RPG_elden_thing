@@ -3,9 +3,15 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.Ability;
+import game.Status;
+import game.actions.AttackAction;
 import game.actions.BuyAction;
+import game.actions.CureAction;
 import game.effects.instants.*;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
@@ -17,7 +23,10 @@ public class Sellen extends NPC implements Attackable {
     private static final int DRAGONSLAYER_PRICE = 1500;
     private static final int KATANA_PRICE = 500;
 
-    public Sellen() { super("Sellen", 's', 150); };
+    public Sellen() { 
+        super("Sellen", 's', 150);
+        this.addCapability(Ability.ATTACKABLE);
+    };
 
     @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {
@@ -31,6 +40,11 @@ public class Sellen extends NPC implements Attackable {
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
+
+        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
+            actions.add(new AttackAction(this, direction));
+        }
+
         if (otherActor.getBalance() >= BROADSWORD_PRICE) {
             actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE), List.of(new MaxHealthEffect(20))));
         }

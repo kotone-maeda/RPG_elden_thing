@@ -1,9 +1,14 @@
 package game.weapons;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.Ability;
+import game.actions.AttackAction;
 
 import java.util.Random;
 
@@ -54,5 +59,24 @@ public abstract class WeaponItem extends Item implements Weapon {
         target.hurt(Math.round(damage * damageMultiplier));
 
         return String.format("%s %s %s for %d damage", attacker, verb, target, damage);
+    }
+
+    @Override
+    public ActionList allowableActions(Actor owner, GameMap map) {
+        ActionList actions = super.allowableActions(owner, map);
+        Location here = map.locationOf(owner);
+
+        // Check all exits (adjacent locations) for attackable actors
+        for (Exit exit : here.getExits()) {
+            Location destination = exit.getDestination();
+            Actor actor = destination.getActor();
+
+            // If there's an actor, and they are attackable, add AttackAction
+            if (actor != null && actor.hasCapability(Ability.ATTACKABLE)) {
+                actions.add(new AttackAction(actor, exit.getName(), this));
+            }
+        }
+
+        return actions;
     }
 }

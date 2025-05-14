@@ -5,6 +5,9 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.Ability;
+import game.Status;
+import game.actions.AttackAction;
 import game.actions.BuyAction;
 import game.effects.instants.AddStaminaEffect;
 import game.effects.instants.MaxStaminaEffect;
@@ -16,7 +19,10 @@ public class MerchantKale extends NPC implements Attackable {
     private static final int BROADSWORD_PRICE = 150;
     private static final int DRAGONSLAYER_PRICE = 1700;
 
-    public MerchantKale() { super("MerchantKale", 'k', 200); };
+    public MerchantKale() { 
+        super("Merchant Kale", 'k', 200);
+        this.addCapability(Ability.ATTACKABLE);
+    };
 
     @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {
@@ -30,6 +36,11 @@ public class MerchantKale extends NPC implements Attackable {
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
+
+        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
+            actions.add(new AttackAction(this, direction));
+        }
+
         if (otherActor.getBalance() >= BROADSWORD_PRICE) {
             actions.add(new BuyAction(new Broadsword(BROADSWORD_PRICE), List.of(new MaxStaminaEffect(30))));
         }

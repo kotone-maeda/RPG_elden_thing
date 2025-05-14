@@ -4,7 +4,6 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
-import game.actors.Attackable;
 
 /**
  * Code from huntsman game in the demo folder created by the FIT2099 team.
@@ -15,14 +14,13 @@ import game.actors.Attackable;
  * Otherwise, the execute method will throw an error.
  * @author Adrian Kristanto
  * @author Brian Wu
- * Edited to use Attackable interface
  */
 public class AttackAction extends Action {
 
     /**
      * The Actor that is to be attacked
      */
-    private Attackable target;
+    private Actor target;
 
     /**
      * The direction of incoming attack.
@@ -40,7 +38,7 @@ public class AttackAction extends Action {
      * @param target the Actor to attack
      * @param direction the direction where the attack should be performed (only used for display purposes)
      */
-    public AttackAction(Attackable target, String direction, Weapon weapon) {
+    public AttackAction(Actor target, String direction, Weapon weapon) {
         this.target = target;
         this.direction = direction;
         this.weapon = weapon;
@@ -52,7 +50,7 @@ public class AttackAction extends Action {
      * @param target the actor to attack
      * @param direction the direction where the attack should be performed (only used for display purposes)
      */
-    public AttackAction(Attackable target, String direction) {
+    public AttackAction(Actor target, String direction) {
         this.target = target;
         this.direction = direction;
     }
@@ -68,7 +66,13 @@ public class AttackAction extends Action {
         if (weapon == null) {
             weapon = actor.getIntrinsicWeapon();
         }
-        return target.onAttacked(actor, weapon, map);
+
+        String result = weapon.attack(actor, target, map);
+        if (!target.isConscious()) {
+            result += "\n" + target.unconscious(actor, map);
+        }
+
+        return result;
     }
 
     /**
@@ -78,6 +82,9 @@ public class AttackAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
+        if (weapon != null) {
+            return String.format("%s attacks %s at %s with %s", actor, target, direction, weapon);
+        }
         return String.format("%s attacks %s at %s", actor, target, direction);
     }
 }

@@ -12,6 +12,7 @@ import game.actions.AttackAction;
 import game.actions.ListenAction;
 import game.behaviours.BeserkBehaviour;
 import game.behaviours.WanderBehaviour;
+import game.weapons.BareFist;
 
 import java.util.Arrays;
 import java.util.List;
@@ -35,6 +36,7 @@ public class Guts extends NPC implements Attackable, Listenable{
             this.addCapability(Status.HOSTILE_TO_ENEMY);
             behaviours.put(999, new WanderBehaviour());
             behaviours.put(1, new BeserkBehaviour());
+            this.setIntrinsicWeapon(new BareFist());
         }
 
         /**

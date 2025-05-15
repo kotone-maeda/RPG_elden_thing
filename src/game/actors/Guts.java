@@ -17,7 +17,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-    public class Guts extends NPC implements Attackable, Listenable{
+public class Guts extends NPC implements Attackable, Listenable{
 
         private static List<String> monologues = Arrays.asList(
                 "RAAAAGH!",
@@ -73,4 +73,4 @@ import java.util.Random;
             return monologues.get(randomMonologue.nextInt(monologues.size()));
         }
     }
-}
+

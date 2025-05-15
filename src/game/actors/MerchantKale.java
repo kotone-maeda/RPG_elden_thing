@@ -24,7 +24,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-public class MerchantKale extends NPC implements Attackable {
+public class MerchantKale extends NPC implements Attackable, Listenable {
     private static final int BROADSWORD_PRICE = 150;
     private static final int DRAGONSLAYER_PRICE = 1700;
 
@@ -33,25 +33,6 @@ public class MerchantKale extends NPC implements Attackable {
         this.addCapability(Ability.ATTACKABLE);
         behaviours.put(999, new WanderBehaviour());
     };
-
-    /**
-     * Returns a collection of actions that can be performed on the Spirit Goat.
-     * @param otherActor the Actor that might be performing an action
-     * @param direction String representing the direction of the other Actor
-     * @param map current GameMap
-     * @return A collection of Actions
-     */
-    @Override
-    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = super.allowableActions(otherActor, direction, map);
-
-        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
-            actions.add(new AttackAction(this, direction));
-        }
-        actions.add(new ListenAction(this));
-
-        return actions;
-    }
 
     @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {
@@ -65,6 +46,7 @@ public class MerchantKale extends NPC implements Attackable {
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
+        actions.add(new ListenAction(this));
 
         if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
             actions.add(new AttackAction(this, direction));

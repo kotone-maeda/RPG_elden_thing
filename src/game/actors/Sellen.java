@@ -47,26 +47,6 @@ public class Sellen extends NPC implements Attackable, Listenable{
         behaviours.put(999, new WanderBehaviour());
     }
 
-    /**
-     * Returns a collection of actions that can be performed on the Spirit Goat.
-     * @param otherActor the Actor that might be performing an action
-     * @param direction String representing the direction of the other Actor
-     * @param map current GameMap
-     * @return A collection of Actions
-     */
-    @Override
-    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = super.allowableActions(otherActor, direction, map);
-
-        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
-            actions.add(new AttackAction(this, direction));
-        }
-        actions.add(new ListenAction(this));
-
-        return actions;
-    }
-
-
     @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {
         String result = weapon.attack(attacker, this, map);
@@ -79,6 +59,7 @@ public class Sellen extends NPC implements Attackable, Listenable{
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
+        actions.add(new ListenAction(this));
 
         if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
             actions.add(new AttackAction(this, direction));
@@ -93,6 +74,7 @@ public class Sellen extends NPC implements Attackable, Listenable{
         if (otherActor.getBalance() >= KATANA_PRICE) {
             actions.add(new BuyAction(new Katana(KATANA_PRICE), List.of(new SpawnNpcEffect(new OmenSheep()), new AddHealthEffect(10), new MaxStaminaEffect(20))));
         }
+
         return actions;
     }
     public String sayMonologue(Actor actor, Location location) {

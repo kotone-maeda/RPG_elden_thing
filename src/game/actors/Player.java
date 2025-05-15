@@ -40,6 +40,7 @@ public class Player extends Actor implements Attackable {
         // Seed the STAMINA attribute at exactly the passed-in value (e.g. 200)
         this.addAttribute(BaseActorAttributes.STAMINA, new BaseActorAttribute(stamina));
         this.addCapability(Status.HOSTILE_TO_ENEMY);
+        this.addCapability(Ability.ATTACKABLE);
         this.setIntrinsicWeapon(new BareFist());
     }
 
@@ -101,14 +102,12 @@ public class Player extends Actor implements Attackable {
      */
     @Override
     public String toString() {
-        return String.format(
-                "%s (HP: %d/%d, Stamina: %d/%d)",
-                name,
+        return String.format("%s (HP: %s/%s, Stamina: %s/%s, Runes: %s)", name,
                 getAttribute(BaseActorAttributes.HEALTH),
                 getAttributeMaximum(BaseActorAttributes.HEALTH),
                 getAttribute(BaseActorAttributes.STAMINA),
-                getAttributeMaximum(BaseActorAttributes.STAMINA)
-        );
+                getAttributeMaximum(BaseActorAttributes.STAMINA),
+                this.getBalance());
     }
 
     /**

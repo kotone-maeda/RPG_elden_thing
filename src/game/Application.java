@@ -4,10 +4,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.actors.OmenSheep;
-import game.actors.Player;
-import game.actors.Sellen;
-import game.actors.SpiritGoat;
+import game.actors.*;
 import game.grounds.Blight;
 import game.grounds.Floor;
 import game.grounds.Soil;
@@ -72,6 +69,7 @@ public class Application {
         world.addPlayer(player, gameMap.at(23, 10));
         player.addItemToInventory(new InheritreeSeed());
         player.addItemToInventory(new BloodroseSeed());
+        player.addBalance(2000);
 
         SpiritGoat spiritGoat = new SpiritGoat();
         gameMap.at(21, 14).addActor(spiritGoat);
@@ -79,8 +77,9 @@ public class Application {
         OmenSheep omenSheep = new OmenSheep();
         gameMap.at(25, 14).addActor(omenSheep);
 
-        Sellen sellen = new Sellen();
-        gameMap.at(26, 14).addActor(sellen);
+        gameMap.at(25, 13).addActor(new Sellen());
+
+        gameMap.at(21, 13).addActor(new MerchantKale());
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());

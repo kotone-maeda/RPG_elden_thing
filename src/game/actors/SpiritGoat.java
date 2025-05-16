@@ -3,9 +3,7 @@ package game.actors;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
@@ -37,8 +35,6 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
     private final Random random = new Random();
     /** The rot effect that manages the goat's rotting state */
     private final RotEffect rotEffect;
-    /** Map of behaviors for this goat, keyed by priority */
-    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
 
     /**
      * Constructor for the Spirit Goat.
@@ -52,6 +48,7 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
         this.addCapability(Status.ROTTING);
         this.addStatusEffect(rotEffect);
         this.addCapability(Ability.CURABLE);
+        this.addCapability(Ability.ATTACKABLE);
         behaviours.put(999, new WanderBehaviour());
 
         behaviours.put(998, new ProduceBehaviour(this));

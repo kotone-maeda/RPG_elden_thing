@@ -41,10 +41,11 @@ public class OmenSheep extends NPC
 
     public OmenSheep() {
         super("Omen Sheep", DISPLAY_CHAR, HIT_POINTS);
-        rotEffect = new RotEffect(ROT_TURNS, this);
-        addCapability(Status.ROTTING);
-        addStatusEffect(rotEffect);
-        addCapability(Ability.CURABLE);
+        this.rotEffect = new RotEffect(ROT_TURNS, this);
+        this.addCapability(Status.ROTTING);
+        this.addStatusEffect(rotEffect);
+        this.addCapability(Ability.CURABLE);
+        this.addCapability(Ability.ATTACKABLE);
 
         behaviours.put(998, new ProduceBehaviour(this));
         behaviours.put(999, new WanderBehaviour());

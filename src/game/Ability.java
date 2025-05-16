@@ -7,5 +7,6 @@ package game;
 public enum Ability {
     PLANTABLE,
     CURABLE,
-    CAN_CURE
+    CAN_CURE,
+    ATTACKABLE
 }

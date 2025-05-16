@@ -1,4 +1,3 @@
-// File: game/actions/EatEggAction.java
 package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
@@ -6,18 +5,22 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import game.items.OmenSheepEgg;
+import game.items.Egg;
 
 /**
- * Action that lets the player eat an Omen Sheep Egg:
- *  - does NOT change the max stamina (remains at 200)
- *  - restores 11 current stamina (net +10 relative to start of turn)
+ * Action that lets the player eat an Egg:
+ *  - increases the actor’s maximum HEALTH by 10;
+ *  - does not change current HEALTH (but you could adjust that here if desired).
  */
 public class EatEggAction extends Action {
 
-    private final OmenSheepEgg egg;
+    private final Egg egg;
+    private static final int HEALTH_BONUS = 10;
 
-    public EatEggAction(OmenSheepEgg egg) {
+    /**
+     * @param egg the Egg to eat
+     */
+    public EatEggAction(Egg egg) {
         this.egg = egg;
     }
 
@@ -26,21 +29,11 @@ public class EatEggAction extends Action {
         // 1) Remove the egg from inventory
         actor.removeItemFromInventory(egg);
 
-        // 2) Read current and max stamina
-        int current = actor.getAttribute(BaseActorAttributes.STAMINA);
-        int max     = actor.getAttributeMaximum(BaseActorAttributes.STAMINA);
-
-        // 3) Compute heal amount: 11 or whatever fits under max
-        int healAmount = Math.min(11, max - current);
-
-        // 4) Apply the heal
-        if (healAmount > 0) {
-            actor.modifyAttribute(
-                    BaseActorAttributes.STAMINA,
-                    ActorAttributeOperations.INCREASE,
-                    healAmount
-            );
-        }
+        actor.modifyAttributeMaximum(
+                BaseActorAttributes.HEALTH,
+                ActorAttributeOperations.INCREASE,
+                HEALTH_BONUS
+        );
 
         return menuDescription(actor);
     }
@@ -48,11 +41,10 @@ public class EatEggAction extends Action {
     @Override
     public String menuDescription(Actor actor) {
         return String.format(
-                "%s eats the Omen Sheep Egg.",
+                "%s eats the %s, increasing max health by %d",
                 actor,
-                Math.min(11,
-                        actor.getAttributeMaximum(BaseActorAttributes.STAMINA)
-                                - actor.getAttribute(BaseActorAttributes.STAMINA))
+                egg,
+                HEALTH_BONUS
         );
     }
 }

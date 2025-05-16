@@ -99,7 +99,7 @@ public class OmenSheep extends NPC
                 "Omen Sheep Egg",
                 '0',
                 new OmenSheep(),
-                new TurnHatchCondition(20),
+                new TurnHatchCondition(3),
                 10
         );
         map.locationOf(this).addItem(egg);

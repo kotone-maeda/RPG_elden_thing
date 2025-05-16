@@ -68,7 +68,7 @@ public class Egg extends Item implements Consumable {
                 return;
             }
         }
-        // fallback: hatch right here
+
         if (!location.containsAnActor() && location.getGround().canActorEnter(baby)) {
             location.addActor(baby);
         }

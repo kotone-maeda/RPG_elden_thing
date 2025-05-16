@@ -1,7 +1,6 @@
 package game.actors;
 
 import java.util.function.Supplier;
-
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;

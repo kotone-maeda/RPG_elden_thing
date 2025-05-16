@@ -12,6 +12,8 @@ import game.actions.AttackAction;
 import game.actions.ListenAction;
 import game.behaviours.BeserkBehaviour;
 import game.behaviours.WanderBehaviour;
+import game.behaviours.conditions.Compare;
+import game.behaviours.conditions.HPcondition;
 import game.weapons.BareFist;
 
 import java.util.Arrays;
@@ -34,8 +36,8 @@ public class Guts extends NPC implements Attackable, Listenable{
         public Guts() {
             super("Guts", 'g', 500);
             this.addCapability(Status.HOSTILE_TO_ENEMY);
-            behaviours.put(999, new WanderBehaviour());
-            behaviours.put(1, new BeserkBehaviour());
+//            behaviours.put(999, new WanderBehaviour());
+            behaviours.put(1, new BeserkBehaviour(new HPcondition(50, Compare.LESS_THAN)));
             this.setIntrinsicWeapon(new BareFist());
         }
 

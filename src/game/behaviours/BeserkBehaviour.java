@@ -9,8 +9,14 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
+import game.behaviours.conditions.Condition;
 
 public class BeserkBehaviour implements Behaviour {
+    private Condition condition;
+
+    public BeserkBehaviour(Condition condition) {
+        this.condition = condition;
+    }
 
     @Override
     public Action getAction(Actor actor, GameMap map) {
@@ -20,7 +26,7 @@ public class BeserkBehaviour implements Behaviour {
             Location adjacent = exit.getDestination();
             if (adjacent.containsAnActor()) {
                 Actor target = adjacent.getActor();
-                if (target != null && target != actor && target.getAttribute(BaseActorAttributes.HEALTH) > 50) {
+                if (target != null && target != actor && condition.isValid(target)) {
                     return new AttackAction(target, exit.getName());
                 }
             }

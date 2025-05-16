@@ -31,7 +31,7 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
     public MerchantKale() { 
         super("Merchant Kale", 'k', 200);
         this.addCapability(Ability.ATTACKABLE);
-        behaviours.put(999, new WanderBehaviour());
+//        behaviours.put(999, new WanderBehaviour());
     };
 
     @Override

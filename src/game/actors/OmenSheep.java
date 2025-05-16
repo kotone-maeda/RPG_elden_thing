@@ -19,6 +19,7 @@ import game.actions.CureAction;
 import game.actions.Producible;
 import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
+import game.behaviours.conditions.TurnHatchCondition;
 import game.effects.RotEffect;
 import game.grounds.InheritreeCrop;
 import game.items.Egg;
@@ -106,10 +107,17 @@ public class OmenSheep extends NPC
     /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
     @Override
     public GameEntity produce(GameMap map) {
-        Egg egg = new Egg("Egg");
+        Egg egg = new Egg(
+                "Omen Sheep Egg",
+                '0',
+                OmenSheep::new,
+                new TurnHatchCondition(3),
+                10
+        );
         map.locationOf(this).addItem(egg);
         return egg;
     }
+
 
 
     @Override

@@ -1,53 +1,80 @@
+// File: src/game/items/Egg.java
 package game.items;
 
-import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import java.util.function.Supplier;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Location;
+import edu.monash.fit2099.engine.positions.Exit;
+import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+
+import game.behaviours.conditions.HatchCondition;
 import game.actions.Consumable;
 import game.actions.ConsumeAction;
-import game.actors.EggBased;
-import game.actors.OmenSheep;
-
-import java.util.HashMap;
-import java.util.Map;
-
 
 /**
- * Class representing Egg.
- *
- * @author Jun Li
- * Modified By: Maeda Kotone
+ * A generic Egg that:
+ * 1) waits until hatchCondition.isValid(groundTurns) is true, then hatches via spawner.get();
+ * 2) when in inventory, offers ConsumeAction to restore stamina.
  */
 public class Egg extends Item implements Consumable {
-    private int turnsOnGround;
-    private final int staminaRestored = 10;
-    /**
-     *
-     */
-    protected Map<Integer, EggBased> babies = new HashMap<>();
+
+    private int groundTurns = 0;
+    private final Supplier<? extends Actor> spawner;
+    private final HatchCondition hatchCondition;
+    private final int staminaRestored;
 
     /**
-     * @param name             display name (e.g. "Omen Sheep Egg")
+     * @param name             eg "Omen Sheep Egg"
+     * @param displayChar      eg '0'
+     * @param spawner          Supplier that makes the baby Actor
+     * @param hatchCondition   when to hatch (eg new TurnHatchCondition(3))
+     * @param staminaRestored  how much stamina eating restores
      */
-    public Egg(String name) {
-        super(name, '0', true);
-
-        // add possible babies
-        babies.put(999, new OmenSheep());
+    public Egg(String name,
+               char displayChar,
+               Supplier<? extends Actor> spawner,
+               HatchCondition hatchCondition,
+               int staminaRestored) {
+        super(name, displayChar, true);
+        this.spawner         = spawner;
+        this.hatchCondition  = hatchCondition;
+        this.staminaRestored = staminaRestored;
     }
 
-    /** Keep the default PickUpAction on the ground. */
+    @Override
+    public void tick(Location location) {
+        groundTurns++;
+
+        if (!hatchCondition.isValid(groundTurns)) {
+            return;
+        }
+
+        location.removeItem(this);
+        Actor baby = spawner.get();
+        for (Exit exit : location.getExits()) {
+            Location dest = exit.getDestination();
+            if (!dest.containsAnActor() && dest.getGround().canActorEnter(baby)) {
+                dest.addActor(baby);
+                return;
+            }
+        }
+
+        if (!location.containsAnActor() && location.getGround().canActorEnter(baby)) {
+            location.addActor(baby);
+        }
+    }
+
+    /** Keep default pick-up when on the ground. */
     @Override
     public ActionList allowableActions(Location location) {
         return super.allowableActions(location);
     }
 
-    /** In inventory, add the eat‐egg action. */
+    /** In inventory, add the generic ConsumeAction. */
     @Override
     public ActionList allowableActions(Actor actor, GameMap map) {
         ActionList actions = super.allowableActions(actor, map);
@@ -55,10 +82,6 @@ public class Egg extends Item implements Consumable {
         return actions;
     }
 
-    /**
-     * Eat the egg, removing it and restoring up to {@code staminaRestored}.
-     * It doesn't matter who lays this eggs.
-     */
     @Override
     public String consume(Actor actor, GameMap map) {
         actor.removeItemFromInventory(this);
@@ -74,34 +97,5 @@ public class Egg extends Item implements Consumable {
         }
         return String.format("%s eats the %s and restores %d stamina.",
                 actor, this, restore);
-    }
-
-    @Override
-    public void tick(Location currentLocation, Actor actor) {
-        turnsOnGround = 0;
-        for(EggBased baby: babies.values()){
-            if(baby.canHatch(currentLocation, turnsOnGround))
-            {
-                if(baby.hatch(currentLocation))
-                {
-                    currentLocation.removeItem(this);
-                    break;
-                }
-            }
-        }
-    }
-
-    @Override
-    public void tick(Location currentLocation) {
-        turnsOnGround++;
-        for(EggBased baby: babies.values()){
-            if(baby.canHatch(currentLocation, turnsOnGround))
-            {
-                if(baby.hatch(currentLocation))
-                {
-                    break;
-                }
-            }
-        }
     }
 }

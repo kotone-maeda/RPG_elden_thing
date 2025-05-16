@@ -22,7 +22,6 @@ import game.behaviours.WanderBehaviour;
 import game.effects.RotEffect;
 import game.grounds.InheritreeCrop;
 import game.items.Egg;
-import game.items.OmenSheepEgg;
 
 /**
  * An Omen Sheep that:
@@ -31,7 +30,7 @@ import game.items.OmenSheepEgg;
  *  3. Lays an {@link Egg} every seven turns,
  */
 public class OmenSheep extends NPC
-        implements Curable, Attackable, Producible{
+        implements Curable, Attackable, Producible, EggBased{
 
     private static final int ROT_TURNS     = 15;
     private static final int HIT_POINTS    = 75;
@@ -106,7 +105,7 @@ public class OmenSheep extends NPC
     /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
     @Override
     public GameEntity produce(GameMap map) {
-        OmenSheepEgg egg = new OmenSheepEgg();
+        Egg egg = new Egg("Egg");
         map.locationOf(this).addItem(egg);
         return egg;
     }
@@ -119,5 +118,33 @@ public class OmenSheep extends NPC
             result += "\n" + unconscious(attacker, map);
         }
         return result;
+    }
+
+    @Override
+    public boolean canHatch(Location location, int turnsOnGround) {
+        return turnsOnGround > 3;
+    }
+
+    @Override
+    public boolean hatch(Location location) {
+        boolean canHatch = false;
+        if(location.canActorEnter(this)){
+            location.addActor(this);
+            canHatch = true;
+        }
+        else
+        {
+            for(Exit exit: location.getExits())
+            {
+                Location destination = exit.getDestination();
+                if(destination.canActorEnter(this))
+                {
+                    destination.addActor(this);
+                    canHatch = true;
+                    break;
+                }
+            }
+        }
+        return canHatch;
     }
 }

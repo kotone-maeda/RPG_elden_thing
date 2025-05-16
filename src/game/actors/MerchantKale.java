@@ -15,7 +15,11 @@ import game.effects.instants.AddStaminaEffect;
 import game.effects.instants.MaxStaminaEffect;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
+
+import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
+
 import game.actions.ListenAction;
 
 
@@ -23,6 +27,12 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
     private static final int BROADSWORD_PRICE = 150;
     private static final int DRAGONSLAYER_PRICE = 1700;
     private static final int WANDER_BEHAVIOUR_PRIORITY = 999;
+
+    private static final List<String> monologues = Arrays.asList(
+            "A merchant’s life is a lonely one. But the roads… they whisper secrets to those who listen."
+    );
+
+    private Random randomMonologue = new Random();
 
     public MerchantKale() { 
         super("Merchant Kale", 'k', 200);
@@ -58,14 +68,14 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
     }
     public String sayMonologue(Actor actor, Location location) {
         if (actor.getBalance() < 500) {
-            return "Ah, hard times, I see. Keep your head low and your blade sharp.";
+            monologues.add("Ah, hard times, I see. Keep your head low and your blade sharp.");
         }
         else if (actor.getItemInventory().isEmpty()){
-            return "Not a scrap to your name? Even a farmer should carry a trinket or two.";
+            monologues.add("Not a scrap to your name? Even a farmer should carry a trinket or two.");
         } else if (location.getGround().hasCapability(Ability.CURABLE)){
-            return "Rest by the flame when you can, friend. These lands will wear you thin.";
-        } else{
-            return "A merchant’s life is a lonely one. But the roads… they whisper secrets to those who listen.";
+            monologues.add("Rest by the flame when you can, friend. These lands will wear you thin.");
         }
+        return monologues.get(randomMonologue.nextInt(monologues.size()));
+
     }
 }

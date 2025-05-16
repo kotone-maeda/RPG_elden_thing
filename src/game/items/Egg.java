@@ -1,4 +1,3 @@
-// File: src/game/items/Egg.java
 package game.items;
 
 import java.util.function.Supplier;
@@ -17,8 +16,9 @@ import game.actions.ConsumeAction;
 
 /**
  * A generic Egg that:
- * 1) waits until hatchCondition.isValid(groundTurns) is true, then hatches via spawner.get();
- * 2) when in inventory, offers ConsumeAction to restore stamina.
+ * 1) waits until hatchCondition.isValid(groundTurns)==true, then hatches via spawner.get();
+ * 2) when carried, offers ConsumeAction to restore stamina;
+ * 3) may gain other per‐tick logic in future via super.tick().
  */
 public class Egg extends Item implements Consumable {
 
@@ -27,13 +27,6 @@ public class Egg extends Item implements Consumable {
     private final HatchCondition hatchCondition;
     private final int staminaRestored;
 
-    /**
-     * @param name             eg "Omen Sheep Egg"
-     * @param displayChar      eg '0'
-     * @param spawner          Supplier that makes the baby Actor
-     * @param hatchCondition   when to hatch (eg new TurnHatchCondition(3))
-     * @param staminaRestored  how much stamina eating restores
-     */
     public Egg(String name,
                char displayChar,
                Supplier<? extends Actor> spawner,
@@ -47,34 +40,46 @@ public class Egg extends Item implements Consumable {
 
     @Override
     public void tick(Location location) {
+
+        super.tick(location);
+
         groundTurns++;
+
 
         if (!hatchCondition.isValid(groundTurns)) {
             return;
         }
 
-        location.removeItem(this);
+
         Actor baby = spawner.get();
+        boolean hatched = false;
         for (Exit exit : location.getExits()) {
             Location dest = exit.getDestination();
-            if (!dest.containsAnActor() && dest.getGround().canActorEnter(baby)) {
+            if (!dest.containsAnActor() &&
+                    dest.getGround().canActorEnter(baby)) {
                 dest.addActor(baby);
-                return;
+                hatched = true;
+                break;
             }
         }
-
-        if (!location.containsAnActor() && location.getGround().canActorEnter(baby)) {
+        if (!hatched
+                && !location.containsAnActor()
+                && location.getGround().canActorEnter(baby)) {
             location.addActor(baby);
+            hatched = true;
+        }
+
+
+        if (hatched) {
+            location.removeItem(this);
         }
     }
 
-    /** Keep default pick-up when on the ground. */
     @Override
     public ActionList allowableActions(Location location) {
         return super.allowableActions(location);
     }
 
-    /** In inventory, add the generic ConsumeAction. */
     @Override
     public ActionList allowableActions(Actor actor, GameMap map) {
         ActionList actions = super.allowableActions(actor, map);

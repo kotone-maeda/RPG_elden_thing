@@ -11,6 +11,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+
 import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
@@ -28,10 +29,10 @@ import game.items.Egg;
  * An Omen Sheep that:
  *  1. Rots away after a fixed number of turns,
  *  2. Can be cured to grow Inheritrees,
- *  3. Lays an {@link Egg} every seven turns,
+ *  3. Lays an {@link Egg} every seven turns.
  */
 public class OmenSheep extends NPC
-        implements Curable, Attackable, Producible, EggBased{
+        implements Curable, Attackable, Producible {
 
     private static final int ROT_TURNS     = 15;
     private static final int HIT_POINTS    = 75;
@@ -43,25 +44,12 @@ public class OmenSheep extends NPC
     public OmenSheep() {
         super("Omen Sheep", DISPLAY_CHAR, HIT_POINTS);
         this.rotEffect = new RotEffect(ROT_TURNS, this);
-        this.addCapability(Status.ROTTING);
-        this.addStatusEffect(rotEffect);
-        this.addCapability(Ability.CURABLE);
-        this.addCapability(Ability.ATTACKABLE);
+        addCapability(Status.ROTTING);
+        addStatusEffect(rotEffect);
+        addCapability(Ability.CURABLE);
 
         behaviours.put(998, new ProduceBehaviour(this));
         behaviours.put(999, new WanderBehaviour());
-    }
-
-    @Override
-    public String toString() {
-        return String.format(
-                "%s (%d/%d HP) (Rotting: %d/%d turns)",
-                name,
-                getAttribute(BaseActorAttributes.HEALTH),
-                getAttributeMaximum(BaseActorAttributes.HEALTH),
-                rotEffect.getTurnsRemaining(),
-                ROT_TURNS
-        );
     }
 
     @Override
@@ -101,10 +89,10 @@ public class OmenSheep extends NPC
     /** Producible: ready exactly once every 7 turns. */
     @Override
     public boolean canProduce(GameMap map) {
-        return (turnCounter % 7) == 0;
+        return turnCounter % 7 == 0;
     }
 
-    /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
+    /** Producible: lay a new Egg here that hatches on its 3rd ground-tick. */
     @Override
     public GameEntity produce(GameMap map) {
         Egg egg = new Egg(
@@ -118,8 +106,6 @@ public class OmenSheep extends NPC
         return egg;
     }
 
-
-
     @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {
         String result = weapon.attack(attacker, this, map);
@@ -127,33 +113,5 @@ public class OmenSheep extends NPC
             result += "\n" + unconscious(attacker, map);
         }
         return result;
-    }
-
-    @Override
-    public boolean canHatch(Location location, int turnsOnGround) {
-        return turnsOnGround > 3;
-    }
-
-    @Override
-    public boolean hatch(Location location) {
-        boolean canHatch = false;
-        if(location.canActorEnter(this)){
-            location.addActor(this);
-            canHatch = true;
-        }
-        else
-        {
-            for(Exit exit: location.getExits())
-            {
-                Location destination = exit.getDestination();
-                if(destination.canActorEnter(this))
-                {
-                    destination.addActor(this);
-                    canHatch = true;
-                    break;
-                }
-            }
-        }
-        return canHatch;
     }
 }

@@ -98,8 +98,8 @@ public class OmenSheep extends NPC
         Egg egg = new Egg(
                 "Omen Sheep Egg",
                 '0',
-                OmenSheep::new,
-                new TurnHatchCondition(3),
+                new OmenSheep(),
+                new TurnHatchCondition(20),
                 10
         );
         map.locationOf(this).addItem(egg);

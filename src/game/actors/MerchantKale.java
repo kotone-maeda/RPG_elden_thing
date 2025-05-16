@@ -3,7 +3,6 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
@@ -11,18 +10,14 @@ import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.BuyAction;
+import game.behaviours.WanderBehaviour;
 import game.effects.instants.AddStaminaEffect;
 import game.effects.instants.MaxStaminaEffect;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
 import java.util.List;
-import game.actions.CureAction;
 import game.actions.ListenAction;
-import game.behaviours.WanderBehaviour;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
 
 public class MerchantKale extends NPC implements Attackable, Listenable {
     private static final int BROADSWORD_PRICE = 150;
@@ -31,7 +26,7 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
     public MerchantKale() { 
         super("Merchant Kale", 'k', 200);
         this.addCapability(Ability.ATTACKABLE);
-//        behaviours.put(999, new WanderBehaviour());
+        behaviours.put(999, new WanderBehaviour());
     };
 
     @Override

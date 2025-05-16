@@ -11,7 +11,6 @@ import game.Status;
 import game.actions.AttackAction;
 import game.actions.ListenAction;
 import game.behaviours.BeserkBehaviour;
-import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.Compare;
 import game.behaviours.conditions.HPcondition;
 import game.weapons.BareFist;

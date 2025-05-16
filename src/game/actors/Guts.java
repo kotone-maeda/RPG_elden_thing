@@ -37,7 +37,7 @@ public class Guts extends NPC implements Attackable, Listenable{
             super("Guts", 'g', 500);
             this.addCapability(Status.HOSTILE_TO_ENEMY);
 //            behaviours.put(999, new WanderBehaviour());
-            behaviours.put(1, new BeserkBehaviour(new HPcondition(50, Compare.LESS_THAN)));
+            behaviours.put(1, new BeserkBehaviour(new HPcondition(50, Compare.MORE_THAN)));
             this.setIntrinsicWeapon(new BareFist());
         }
 

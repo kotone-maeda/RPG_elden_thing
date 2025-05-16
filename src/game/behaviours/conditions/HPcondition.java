@@ -17,8 +17,8 @@ public class HPcondition implements Condition {
 
     @Override
     public boolean isValid(Actor otherActor) {
-        if (compare.equals(Compare.LESS_THAN)){
-            return otherActor.getAttribute(BaseActorAttributes.HEALTH) < number;
+        if (compare.equals(Compare.MORE_THAN)){
+            return otherActor.getAttribute(BaseActorAttributes.HEALTH) > number;
         }
         return false;
     }

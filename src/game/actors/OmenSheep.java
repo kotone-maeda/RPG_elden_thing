@@ -1,7 +1,5 @@
 package game.actors;
 
-import java.util.function.Supplier;
-
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
@@ -13,15 +11,11 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
-
 import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
-import game.actions.Condition;
 import game.actions.Curable;
 import game.actions.CureAction;
-import game.actions.EqualCondition;
-import game.actions.ModCondition;
 import game.actions.Producible;
 import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
@@ -33,11 +27,10 @@ import game.items.Egg;
  * An Omen Sheep that:
  *  1. Rots away after a fixed number of turns,
  *  2. Can be cured to grow Inheritrees,
- *  3. Lays a generic {@link Egg} every seven turns,
- *     which hatches on its third ground‐tick.
+ *  3. Lays an {@link Egg} every seven turns,
  */
 public class OmenSheep extends NPC
-        implements Curable, Attackable, Producible {
+        implements Curable, Attackable, Producible, EggBased{
 
     private static final int ROT_TURNS     = 15;
     private static final int HIT_POINTS    = 75;
@@ -46,65 +39,33 @@ public class OmenSheep extends NPC
     private final RotEffect rotEffect;
     private int turnCounter = 0;
 
-    /** Lay only when turnCounter % 7 == 0 */
-    private final Condition layCondition = new ModCondition(7);
-
     public OmenSheep() {
         super("Omen Sheep", DISPLAY_CHAR, HIT_POINTS);
-        rotEffect = new RotEffect(ROT_TURNS, this);
-        addCapability(Status.ROTTING);
-        addStatusEffect(rotEffect);
-        addCapability(Ability.CURABLE);
+        this.rotEffect = new RotEffect(ROT_TURNS, this);
+        this.addCapability(Status.ROTTING);
+        this.addStatusEffect(rotEffect);
+        this.addCapability(Ability.CURABLE);
+        this.addCapability(Ability.ATTACKABLE);
 
-        // Priority 998 = egg-laying; 999 = wandering
         behaviours.put(998, new ProduceBehaviour(this));
         behaviours.put(999, new WanderBehaviour());
     }
 
-    /**
-     * Curable: sprout Inheritrees around this sheep.
-     */
     @Override
-    public String cure(GameMap map, Location location, Actor actor) {
-        for (Exit exit : location.getExits()) {
-            Location dest = exit.getDestination();
-            if (dest.getGround().canActorEnter(this)) {
-                dest.setGround(new InheritreeCrop());
-            }
-        }
-        return String.format("%s cures %s, causing Inheritrees to grow!", actor, this);
-    }
-
-    /**
-     * Producible: only ready when layCondition is true.
-     */
-    @Override
-    public boolean canProduce(GameMap map) {
-        return layCondition.test(turnCounter);
-    }
-
-    /**
-     * Producible: lay a new, generic Egg on this tile
-     * that hatches on its 3rd ground-turn and restores 10 stamina.
-     */
-    @Override
-    public GameEntity produce(GameMap map) {
-        Supplier<? extends Actor> spawner = OmenSheep::new;
-        Egg egg = new Egg(
-                "Omen Sheep Egg",
-                '0',
-                spawner,
-                new EqualCondition(3),
-                10
+    public String toString() {
+        return String.format(
+                "%s (%d/%d HP) (Rotting: %d/%d turns)",
+                name,
+                getAttribute(BaseActorAttributes.HEALTH),
+                getAttributeMaximum(BaseActorAttributes.HEALTH),
+                rotEffect.getTurnsRemaining(),
+                ROT_TURNS
         );
-        map.locationOf(this).addItem(egg);
-        return egg;
     }
 
     @Override
     public Action playTurn(ActionList actions, Action lastAction,
                            GameMap map, Display display) {
-
         turnCounter++;
         return super.playTurn(actions, lastAction, map, display);
     }
@@ -126,11 +87,65 @@ public class OmenSheep extends NPC
     }
 
     @Override
+    public String cure(GameMap map, Location location, Actor actor) {
+        for (Exit exit : location.getExits()) {
+            Location dest = exit.getDestination();
+            if (dest.getGround().canActorEnter(this)) {
+                dest.setGround(new InheritreeCrop());
+            }
+        }
+        return String.format("%s cures %s, causing Inheritrees to grow!", actor, this);
+    }
+
+    /** Producible: ready exactly once every 7 turns. */
+    @Override
+    public boolean canProduce(GameMap map) {
+        return (turnCounter % 7) == 0;
+    }
+
+    /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
+    @Override
+    public GameEntity produce(GameMap map) {
+        Egg egg = new Egg("Egg");
+        map.locationOf(this).addItem(egg);
+        return egg;
+    }
+
+
+    @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {
         String result = weapon.attack(attacker, this, map);
         if (getAttribute(BaseActorAttributes.HEALTH) <= 0) {
             result += "\n" + unconscious(attacker, map);
         }
         return result;
+    }
+
+    @Override
+    public boolean canHatch(Location location, int turnsOnGround) {
+        return turnsOnGround > 3;
+    }
+
+    @Override
+    public boolean hatch(Location location) {
+        boolean canHatch = false;
+        if(location.canActorEnter(this)){
+            location.addActor(this);
+            canHatch = true;
+        }
+        else
+        {
+            for(Exit exit: location.getExits())
+            {
+                Location destination = exit.getDestination();
+                if(destination.canActorEnter(this))
+                {
+                    destination.addActor(this);
+                    canHatch = true;
+                    break;
+                }
+            }
+        }
+        return canHatch;
     }
 }

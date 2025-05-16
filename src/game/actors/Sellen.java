@@ -3,7 +3,6 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
@@ -11,18 +10,15 @@ import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.BuyAction;
-import game.actions.CureAction;
 import game.effects.instants.*;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
 import game.weapons.Katana;
 import java.util.List;
-import game.actions.CureAction;
 import game.actions.ListenAction;
 import game.behaviours.WanderBehaviour;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Random;
 
 public class Sellen extends NPC implements Attackable, Listenable{
@@ -37,6 +33,8 @@ public class Sellen extends NPC implements Attackable, Listenable{
 
     private Random randomMonologue = new Random();
 
+    private static final int WANDER_BEHAVIOUR_PRIORITY = 999;
+
     /**
      * Constructor for NPCs without stamina
      *
@@ -44,7 +42,7 @@ public class Sellen extends NPC implements Attackable, Listenable{
     public Sellen() {
         super("Sellen", 's', 150);
         this.addCapability(Ability.ATTACKABLE); 
-//        behaviours.put(999, new WanderBehaviour());
+        behaviours.put(WANDER_BEHAVIOUR_PRIORITY, new WanderBehaviour());
     }
 
     @Override

@@ -22,11 +22,12 @@ import game.actions.ListenAction;
 public class MerchantKale extends NPC implements Attackable, Listenable {
     private static final int BROADSWORD_PRICE = 150;
     private static final int DRAGONSLAYER_PRICE = 1700;
+    private static final int WANDER_BEHAVIOUR_PRIORITY = 999;
 
     public MerchantKale() { 
         super("Merchant Kale", 'k', 200);
         this.addCapability(Ability.ATTACKABLE);
-        behaviours.put(999, new WanderBehaviour());
+        behaviours.put(WANDER_BEHAVIOUR_PRIORITY, new WanderBehaviour());
     };
 
     @Override

@@ -77,6 +77,8 @@ public class Application {
         OmenSheep omenSheep = new OmenSheep();
         gameMap.at(25, 14).addActor(omenSheep);
 
+        gameMap.at(10, 10).addActor(new GoldenBeetle());
+
         gameMap.at(25, 13).addActor(new Sellen());
 
         gameMap.at(21, 13).addActor(new MerchantKale());

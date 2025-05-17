@@ -18,41 +18,21 @@ import game.items.Egg;
  */
 public class ConsumeAction extends Action {
 
-    private Actor target = null;
-    private int healAmount = 0;
-    private int runesAmount = 0;
+    private Consumable target;
 
     /**
      * @param target the actor that will be consumed
-     * @param healAmount the amount of health to be healed
-     * @param runesAmount the amount of runes to be added
      */
-    public ConsumeAction(Actor target, int healAmount, int runesAmount) {
+    public ConsumeAction(Consumable target) {
         this.target = target;
-        this.healAmount = healAmount;
-        this.runesAmount = runesAmount;
-    }
-
-    public ConsumeAction(Egg egg) {
-        super();
-        this.target = target;
-        this.healAmount = healAmount;
-        this.runesAmount = runesAmount;
     }
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        // Heal the actor
-        actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, healAmount);
+        target.consume(actor, map);
 
-        // Add runes
-        actor.addBalance(runesAmount);
-
-        // Remove the consumed actor from the map
-        map.removeActor(target);
-
-        return String.format("%s consumes %s and heals %d HP and gains %d runes",
-                actor, target, healAmount, runesAmount);
+        return String.format("%s consumes %s",
+                actor, target);
     }
 
     @Override

@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
@@ -17,17 +18,21 @@ import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.SurroundingProduceCondition;
 import game.effects.RotEffect;
 
+import java.util.ArrayList;
+import java.util.Random;
+
 /**
  * A creature that can be cured by the Talisman, causing Inheritrees to grow around it.
  * The Spirit Goat has a rot timer that counts down each turn, and when it reaches zero,
  * the goat will rot and be removed from the map.
  */
-public class SpiritGoat extends NPC implements Curable, Attackable {
+public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
     private static final int ROT_TURNS = 10;
     private static final int HIT_POINTS = 50;
     private static final char DISPLAY_CHAR = 'y';
     /** The rot effect that manages the goat's rotting state */
     private final RotEffect rotEffect;
+    private final Random random = new Random();
 
     /**
      * Constructor for the Spirit Goat.
@@ -127,5 +132,33 @@ public class SpiritGoat extends NPC implements Curable, Attackable {
             result += "\n" + unconscious(attacker, map);
         }
         return result;
+    }
+
+    /**
+     * Places the baby actor in a random adjacent location that can be entered.
+     *
+     * @param actor the actor producing the baby
+     * @param map   the game map
+     * @return true if the baby was successfully placed, false otherwise
+     */
+    @Override
+    public boolean produce(Actor actor, GameMap map){
+        Location myLocation = map.locationOf(actor);
+        ArrayList<Location> babyLocations = new ArrayList<>();
+
+        for (Exit exit: myLocation.getExits())
+        {
+            if(exit.getDestination().canActorEnter(actor))
+            {
+                babyLocations.add(exit.getDestination());
+            }
+        }
+
+        if(babyLocations.isEmpty()){
+            return false;
+        }
+        Location babyLocation = babyLocations.get(random.nextInt(babyLocations.size()));
+        babyLocation.addActor(this);
+        return true;
     }
 }

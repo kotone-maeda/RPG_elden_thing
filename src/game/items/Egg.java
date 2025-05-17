@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.Consumable;
 import game.actions.ConsumeAction;
+import game.actions.Producible;
 import game.actors.NPC;
 import game.behaviours.conditions.HatchCondition;
 
@@ -21,7 +22,7 @@ import game.behaviours.conditions.HatchCondition;
  * Modified By: Maeda Kotone
  * Modified By:Navjyot Singh
  */
-public class Egg extends Item implements Consumable {
+public class Egg extends Item implements Consumable, Producible {
     private int turnsOnGround;
     private final int healthIncrease;
     private final int staminaRestored;
@@ -138,5 +139,18 @@ public class Egg extends Item implements Consumable {
             }
         }
         return canHatch;
+    }
+
+    /**
+     * Places the egg at the actor's current location on the map.
+     *
+     * @param producer the actor producing the egg
+     * @param map   the game map
+     * @return true if the egg was successfully placed, false otherwise
+     */
+    @Override
+    public boolean produce(Actor producer, GameMap map) {
+        map.locationOf(producer).addItem(this);
+        return true;
     }
 }

@@ -5,9 +5,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ProduceAction;
-import game.actors.NPC;
+import game.actions.Producible;
 import game.behaviours.conditions.ProduceCondition;
-import game.items.Egg;
 
 /**
  * Class representing Producing behaviour.
@@ -15,35 +14,18 @@ import game.items.Egg;
  * @author Maeda Kotone
  */
 public class ProduceBehaviour implements Behaviour {
-    private Egg egg;
-    private NPC baby;
+    private Producible producible;
     private ProduceCondition produceCondition;
-    private final boolean produceEgg;
 
     /**
      * Constructor with an egg product.
      *
-     * @param egg   The egg to be produced.
      * @param produceCondition  The condition that must be met to produce the egg.
      */
-    public ProduceBehaviour(Egg egg, ProduceCondition produceCondition)
+    public ProduceBehaviour(Producible producible, ProduceCondition produceCondition)
     {
-        this.egg = egg;
+        this.producible = producible;
         this.produceCondition = produceCondition;
-        produceEgg = true;
-    }
-
-    /**
-     * Constructor with a baby product.
-     *
-     * @param baby The baby to be produced.
-     * @param produceCondition  The condition that must be met to produce the baby.
-     */
-    public ProduceBehaviour(NPC baby, ProduceCondition produceCondition)
-    {
-        this.baby = baby;
-        this.produceCondition = produceCondition;
-        produceEgg = false;
     }
 
     /**
@@ -59,11 +41,6 @@ public class ProduceBehaviour implements Behaviour {
         {
             return null;
         }
-        if(produceEgg){
-            return new ProduceAction(egg);
-        }
-        else{
-            return new ProduceAction(baby);
-        }
+        return new ProduceAction(producible);
     }
 }

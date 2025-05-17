@@ -17,29 +17,14 @@ import java.util.Random;
  * @author Maeda Kotone
  */
 public class ProduceAction extends Action {
-    private final Random random = new Random();
-    private final boolean produceEgg;
-    private Egg egg;
-    private NPC baby;
+    private Producible producible;
 
     /**
      * Constructor with an egg product.
      *
-     * @param egg   The egg to be placed on the ground.
      */
-    public ProduceAction(Egg egg) {
-        this.egg = egg;
-        produceEgg = true;
-    }
-
-    /**
-     * Constructor with a baby actor.
-     *
-     * @param baby  the baby actor to be placed in an adjacent location
-     */
-    public ProduceAction(NPC baby){
-        this.baby = baby;
-        produceEgg = false;
+    public ProduceAction(Producible producible) {
+        this.producible = producible;
     }
 
     /**
@@ -52,14 +37,9 @@ public class ProduceAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         boolean canProduce = true;
-        if(produceEgg){
-            canProduce = produceEgg(actor, map);
-            if(canProduce)
-                return actor + " produced " + egg + ".";
-        }else{
-            canProduce = produceBaby(actor, map);
-            if(canProduce)
-                return actor + " produced " + baby + ".";
+        canProduce = producible.produce(actor, map);
+        if(canProduce){
+            return actor + " produced " + producible;
         }
         return actor + " could not produce.";
     }
@@ -72,45 +52,6 @@ public class ProduceAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " produces its offspring.";
-    }
-
-    /**
-     * Places the egg at the actor's current location on the map.
-     *
-     * @param actor the actor producing the egg
-     * @param map   the game map
-     * @return true if the egg was successfully placed, false otherwise
-     */
-    private boolean produceEgg(Actor actor, GameMap map){
-        map.locationOf(actor).addItem(egg);
-        return true;
-    }
-
-    /**
-     * Places the baby actor in a random adjacent location that can be entered.
-     *
-     * @param actor the actor producing the baby
-     * @param map   the game map
-     * @return true if the baby was successfully placed, false otherwise
-     */
-    private boolean produceBaby(Actor actor, GameMap map){
-        Location myLocation = map.locationOf(actor);
-        ArrayList<Location> babyLocations = new ArrayList<>();
-
-        for (Exit exit: myLocation.getExits())
-        {
-            if(exit.getDestination().canActorEnter(actor))
-            {
-                babyLocations.add(exit.getDestination());
-            }
-        }
-
-        if(babyLocations.isEmpty()){
-            return false;
-        }
-        Location babyLocation = babyLocations.get(random.nextInt(babyLocations.size()));
-        babyLocation.addActor(baby);
-        return true;
+        return actor + " produces " + producible;
     }
 }

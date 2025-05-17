@@ -46,22 +46,6 @@ public class Player extends Actor implements Attackable {
     }
 
     /**
-     * Add runes to the player's balance
-     * @param amount the amount of runes to add
-     */
-    public void addRunes(int amount) {
-        this.runes += amount;
-    }
-
-    /**
-     * Get the player's current rune balance
-     * @return the number of runes the player has
-     */
-    public int getBalance() {
-        return this.runes;
-    }
-
-    /**
      * Determines what action the Player should take on its turn.
      * <ul>
      *   <li>Handles any multi-turn actions,</li>

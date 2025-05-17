@@ -72,12 +72,12 @@ public class Application {
         player.addBalance(2000);
 
         SpiritGoat spiritGoat = new SpiritGoat();
-        gameMap.at(21, 14).addActor(spiritGoat);
+        gameMap.at(20, 13).addActor(spiritGoat);
 
         OmenSheep omenSheep = new OmenSheep();
-        gameMap.at(25, 14).addActor(omenSheep);
+        gameMap.at(26, 13).addActor(omenSheep);
 
-        gameMap.at(10, 10).addActor(new GoldenBeetle());
+        gameMap.at(34, 14).addActor(new GoldenBeetle());
 
         gameMap.at(25, 13).addActor(new Sellen());
 

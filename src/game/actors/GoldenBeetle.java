@@ -78,10 +78,7 @@ public class GoldenBeetle extends NPC {
             actions.add(new AttackAction(this, direction));
         }
 
-        // Allow consumption if the actor is the Player
-        if (otherActor.hasCapability(Status.PLAYER)) {
-            actions.add(new ConsumeAction(this, 15, 1000)); // Heal 15 HP and grant 1000 runes
-        }
+        actions.add(new ConsumeAction(this, 15, 1000)); // Heal 15 HP and grant 1000 runes
 
         return actions;
     }

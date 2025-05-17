@@ -46,12 +46,9 @@ public class ConsumeAction extends Action {
         actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, healAmount);
 
         // Add runes
-        if (actor instanceof Player) {
-            ((Player) actor).addRunes(runesAmount);
-        }
+        actor.addBalance(runesAmount);
 
         // Remove the consumed actor from the map
-        Location targetLocation = map.locationOf(target);
         map.removeActor(target);
 
         return String.format("%s consumes %s and heals %d HP and gains %d runes",

@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ProduceAction;
+import game.actors.NPC;
 import game.behaviours.conditions.ProduceCondition;
 import game.items.Egg;
 
@@ -15,7 +16,7 @@ import game.items.Egg;
  */
 public class ProduceBehaviour implements Behaviour {
     private Egg egg;
-    private Actor baby;
+    private NPC baby;
     private ProduceCondition produceCondition;
     private final boolean produceEgg;
 
@@ -38,7 +39,7 @@ public class ProduceBehaviour implements Behaviour {
      * @param baby The baby to be produced.
      * @param produceCondition  The condition that must be met to produce the baby.
      */
-    public ProduceBehaviour(Actor baby, ProduceCondition produceCondition)
+    public ProduceBehaviour(NPC baby, ProduceCondition produceCondition)
     {
         this.baby = baby;
         this.produceCondition = produceCondition;

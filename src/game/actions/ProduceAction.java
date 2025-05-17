@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.NPC;
 import game.items.Egg;
 
 import java.util.ArrayList;
@@ -19,7 +20,7 @@ public class ProduceAction extends Action {
     private final Random random = new Random();
     private final boolean produceEgg;
     private Egg egg;
-    private Actor baby;
+    private NPC baby;
 
     /**
      * Constructor with an egg product.
@@ -36,7 +37,7 @@ public class ProduceAction extends Action {
      *
      * @param baby  the baby actor to be placed in an adjacent location
      */
-    public ProduceAction(Actor baby){
+    public ProduceAction(NPC baby){
         this.baby = baby;
         produceEgg = false;
     }

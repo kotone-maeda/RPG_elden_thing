@@ -7,6 +7,7 @@ import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.ConsumeAction;
+import game.behaviours.FollowBehaviour;
 import game.behaviours.WanderBehaviour;
 
 public class GoldenBeetle extends NPC {
@@ -14,12 +15,14 @@ public class GoldenBeetle extends NPC {
     private static final char DISPLAY_CHAR = 'b';
     private static final int EGG_PRODUCTION_INTERVAL = 5;
     private static final int WANDER_BEHAVIOUR_PRIORITY = 999;
+    private static final int FOLLOW_BEHAVIOUR_PRIORITY = 998;
 
     public GoldenBeetle() {
         super("Golden Beetle", DISPLAY_CHAR, HIT_POINTS);
         this.addCapability(Ability.ATTACKABLE);
         this.addCapability(Ability.FOLLOWABLE);
         behaviours.put(WANDER_BEHAVIOUR_PRIORITY, new WanderBehaviour());
+        behaviours.put(FOLLOW_BEHAVIOUR_PRIORITY, new FollowBehaviour());
     }
 
     @Override

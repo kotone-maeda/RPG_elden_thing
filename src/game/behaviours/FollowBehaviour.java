@@ -21,17 +21,53 @@ public class FollowBehaviour implements Behaviour {
      */
     @Override
     public Action getAction(Actor actor, GameMap map) {
-        // Check adjacent locations for actors with FOLLOWABLE capability
-        for (Exit exit : map.locationOf(actor).getExits()) {
+        Location currentLocation = map.locationOf(actor);
+        Actor target = null;
+        Location targetLocation = null;
+
+        // Find the closest actor with FOLLOWABLE capability
+        for (int x = 0; x < map.getXRange().max(); x++) {
+            for (int y = 0; y < map.getYRange().max(); y++) {
+                Location location = map.at(x, y);
+                if (location.containsAnActor()) {
+                    Actor otherActor = location.getActor();
+                    // Don't follow yourself
+                    if (otherActor != actor && otherActor.hasCapability(Ability.FOLLOWABLE)) {
+                        if (target == null || distance(currentLocation, location) < distance(currentLocation, targetLocation)) {
+                            target = otherActor;
+                            targetLocation = location;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (target == null) {
+            return null;
+        }
+
+        int currentDistance = distance(currentLocation, targetLocation);
+        for (Exit exit : currentLocation.getExits()) {
             Location destination = exit.getDestination();
-            if (destination.containsAnActor()) {
-                Actor target = destination.getActor();
-                if (target.hasCapability(Ability.FOLLOWABLE)) {
+            if (destination.canActorEnter(actor)) {
+                int newDistance = distance(destination, targetLocation);
+                if (newDistance < currentDistance) {
                     return new MoveActorAction(destination, exit.getName());
                 }
             }
         }
 
         return null;
+    }
+
+    /**
+     * Compute the Manhattan distance between two locations.
+     * 
+     * @param a the first location
+     * @param b the second location
+     * @return the number of steps between a and b if you only move in the four cardinal directions.
+     */
+    private int distance(Location a, Location b) {
+        return Math.abs(a.x() - b.x()) + Math.abs(a.y() - b.y());
     }
 }

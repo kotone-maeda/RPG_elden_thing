@@ -42,6 +42,7 @@ public class Player extends Actor implements Attackable {
         this.addAttribute(BaseActorAttributes.STAMINA, new BaseActorAttribute(stamina));
         this.addCapability(Status.HOSTILE_TO_ENEMY);
         this.addCapability(Ability.ATTACKABLE);
+        this.addCapability(Ability.FOLLOWABLE);
         this.setIntrinsicWeapon(new BareFist());
     }
 

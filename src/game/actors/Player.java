@@ -26,6 +26,7 @@ import game.weapons.BareFist;
  * </p>
  */
 public class Player extends Actor implements Attackable {
+    private int runes = 0;
 
     /**
      * Constructor.
@@ -42,6 +43,22 @@ public class Player extends Actor implements Attackable {
         this.addCapability(Status.HOSTILE_TO_ENEMY);
         this.addCapability(Ability.ATTACKABLE);
         this.setIntrinsicWeapon(new BareFist());
+    }
+
+    /**
+     * Add runes to the player's balance
+     * @param amount the amount of runes to add
+     */
+    public void addRunes(int amount) {
+        this.runes += amount;
+    }
+
+    /**
+     * Get the player's current rune balance
+     * @return the number of runes the player has
+     */
+    public int getBalance() {
+        return this.runes;
     }
 
     /**

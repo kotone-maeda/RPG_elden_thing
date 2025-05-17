@@ -15,14 +15,9 @@ import java.util.ArrayList;
 import java.util.Random;
 
 /**
- * <p>
- * method on the wrapped producer.  If the producer returns a non-null
- * {@link GameEntity}, this action reports that the actor produced that entity;
- * otherwise it reports that production failed.
- * </p>
+ * Class representing an action to produce.
  *
- * @see GameEntity
- * @author Jun Li
+ * @author Maeda Kotone
  */
 public class ProduceAction extends Action {
     private final Random random = new Random();
@@ -31,13 +26,20 @@ public class ProduceAction extends Action {
     private Actor baby;
 
     /**
-     * Constructs a ProduceAction for the given producer.
+     * Constructor with an egg product.
+     *
+     * @param egg   The egg to be placed on the ground.
      */
     public ProduceAction(Egg egg) {
         this.egg = egg;
         produceEgg = true;
     }
 
+    /**
+     * Constructor with a baby actor.
+     *
+     * @param baby  the baby actor to be placed in an adjacent location
+     */
     public ProduceAction(Actor baby){
         this.baby = baby;
         produceEgg = false;
@@ -76,11 +78,25 @@ public class ProduceAction extends Action {
         return actor + " produces its offspring.";
     }
 
+    /**
+     * Places the egg at the actor's current location on the map.
+     *
+     * @param actor the actor producing the egg
+     * @param map   the game map
+     * @return true if the egg was successfully placed, false otherwise
+     */
     private boolean produceEgg(Actor actor, GameMap map){
         map.locationOf(actor).addItem(egg);
         return true;
     }
 
+    /**
+     * Places the baby actor in a random adjacent location that can be entered.
+     *
+     * @param actor the actor producing the baby
+     * @param map   the game map
+     * @return true if the baby was successfully placed, false otherwise
+     */
     private boolean produceBaby(Actor actor, GameMap map){
         Location myLocation = map.locationOf(actor);
         ArrayList<Location> babyLocations = new ArrayList<>();

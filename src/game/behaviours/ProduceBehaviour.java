@@ -9,7 +9,9 @@ import game.behaviours.conditions.ProduceCondition;
 import game.items.Egg;
 
 /**
+ * Class representing Producing behaviour.
  *
+ * @author Maeda Kotone
  */
 public class ProduceBehaviour implements Behaviour {
     private Egg egg;
@@ -17,6 +19,12 @@ public class ProduceBehaviour implements Behaviour {
     private ProduceCondition produceCondition;
     private boolean produceEgg;
 
+    /**
+     * Constructor with an egg product.
+     *
+     * @param egg   The egg to be produced.
+     * @param produceCondition  The condition that must be met to produce the egg.
+     */
     public ProduceBehaviour(Egg egg, ProduceCondition produceCondition)
     {
         this.egg = egg;
@@ -24,6 +32,12 @@ public class ProduceBehaviour implements Behaviour {
         produceEgg = true;
     }
 
+    /**
+     * Constructor with a baby product.
+     *
+     * @param baby The baby to be produced.
+     * @param produceCondition  The condition that must be met to produce the baby.
+     */
     public ProduceBehaviour(Actor baby, ProduceCondition produceCondition)
     {
         this.baby = baby;
@@ -32,12 +46,11 @@ public class ProduceBehaviour implements Behaviour {
     }
 
     /**
-     * Returns a MoveAction to wander to a random location, if possible.
-     * If no movement is possible, returns null.
+     * Returns a ProduceAction (to produce an egg or a baby) if the condition is met.
      *
-     * @param actor the Actor enacting the behaviour
-     * @param map the map that actor is currently on
-     * @return an ProduceAction, or null if producer cannot produce.
+     * @param actor the Actor acting
+     * @param map the GameMap containing the Actor
+     * @return a new ProduceAction if the condition is valid, null otherwise
      */
     @Override
     public Action getAction(Actor actor, GameMap map) {

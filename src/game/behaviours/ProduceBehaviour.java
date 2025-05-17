@@ -5,17 +5,30 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.ProduceAction;
-import game.actions.Producible;
+import game.behaviours.conditions.ProduceCondition;
+import game.items.Egg;
 
 /**
  *
  */
 public class ProduceBehaviour implements Behaviour {
-    Producible producer;
+    private Egg egg;
+    private Actor baby;
+    private ProduceCondition produceCondition;
+    private boolean produceEgg;
 
-    public ProduceBehaviour(Producible producer)
+    public ProduceBehaviour(Egg egg, ProduceCondition produceCondition)
     {
-        this.producer = producer;
+        this.egg = egg;
+        this.produceCondition = produceCondition;
+        produceEgg = true;
+    }
+
+    public ProduceBehaviour(Actor baby, ProduceCondition produceCondition)
+    {
+        this.baby = baby;
+        this.produceCondition = produceCondition;
+        produceEgg = false;
     }
 
     /**
@@ -28,10 +41,15 @@ public class ProduceBehaviour implements Behaviour {
      */
     @Override
     public Action getAction(Actor actor, GameMap map) {
-        if(!producer.canProduce(map))
+        if(!produceCondition.isValid(actor, map))
         {
             return null;
         }
-        return new ProduceAction(producer);
+        if(produceEgg){
+            return new ProduceAction(egg);
+        }
+        else{
+            return new ProduceAction(baby);
+        }
     }
 }

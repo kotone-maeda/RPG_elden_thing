@@ -16,6 +16,7 @@ import game.Status;
 import game.actions.*;
 import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
+import game.behaviours.conditions.BlessedProduceCondition;
 import game.effects.RotEffect;
 
 import java.util.ArrayList;
@@ -28,7 +29,7 @@ import java.util.Random;
  * The Spirit Goat has a rot timer that counts down each turn, and when it reaches zero,
  * the goat will rot and be removed from the map.
  */
-public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
+public class SpiritGoat extends NPC implements Curable, Attackable {
     private static final int ROT_TURNS = 10;
     private static final int HIT_POINTS = 50;
     private static final char DISPLAY_CHAR = 'y';
@@ -50,8 +51,6 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
         this.addCapability(Ability.CURABLE);
         this.addCapability(Ability.ATTACKABLE);
         behaviours.put(999, new WanderBehaviour());
-
-        behaviours.put(998, new ProduceBehaviour(this));
     }
 
     /**
@@ -76,6 +75,10 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        // updates baby
+        SpiritGoat baby = new SpiritGoat();
+        behaviours.put(998, new ProduceBehaviour(baby, new BlessedProduceCondition()));
+
         return super.playTurn(actions, lastAction, map, display);
     }
 
@@ -132,63 +135,5 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
             result += "\n" + unconscious(attacker, map);
         }
         return result;
-    }
-
-    /**
-     * Returns true if this spirit goat can produce, false otherwise.
-     * @param map   the map the entity is on
-     * @return  True if this spirit goat can produce, false otherwise
-     */
-    @Override
-    public boolean canProduce(GameMap map) {
-        boolean canProduce = false;
-        Location myLocation = map.locationOf(this);
-        if(myLocation.getGround().hasCapability(Status.BLESSED))
-        {
-            canProduce = true;
-        }
-        for(Exit exit: myLocation.getExits())
-        {
-            Location destination = exit.getDestination();
-            if(destination.getGround().hasCapability(Status.BLESSED))
-            {
-                canProduce = true;
-            }
-            if(map.isAnActorAt(destination))
-            {
-                if(map.getActorAt(destination).hasCapability(Status.BLESSED))
-                {
-                    canProduce = true;
-                }
-            }
-        }
-        return canProduce;
-    }
-
-    /**
-     * Called when this spirit goat produce its baby.
-     * @param map   the map the entity is on
-     * @return  The baby produced from this. null if this did not produce any babies.
-     */
-    @Override
-    public GameEntity produce(GameMap map) {
-        Location myLocation = map.locationOf(this);
-        ArrayList<Location> babyLocations = new ArrayList<>();
-
-        for (Exit exit: myLocation.getExits())
-        {
-            if(exit.getDestination().canActorEnter(this))
-            {
-                babyLocations.add(exit.getDestination());
-            }
-        }
-
-        if(babyLocations.isEmpty()){
-            return null;
-        }
-        Location babyLocation = babyLocations.get(random.nextInt(babyLocations.size()));
-        SpiritGoat baby = new SpiritGoat();
-        babyLocation.addActor(baby);
-        return baby;
     }
 }

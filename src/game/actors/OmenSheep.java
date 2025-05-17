@@ -1,9 +1,10 @@
 package game.actors;
 
-import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
@@ -13,13 +14,11 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Ability;
 import game.Status;
-import game.actions.AttackAction;
-import game.actions.Curable;
-import game.actions.CureAction;
-import game.actions.Producible;
+import game.actions.*;
 import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.TurnsHatchCondition;
+import game.behaviours.conditions.TurnsProduceCondition;
 import game.effects.RotEffect;
 import game.grounds.InheritreeCrop;
 import game.items.Egg;
@@ -31,7 +30,7 @@ import game.items.Egg;
  *  3. Lays an {@link Egg} every seven turns,
  */
 public class OmenSheep extends NPC
-        implements Curable, Attackable, Producible{
+        implements Curable, Attackable{
 
     private static final int ROT_TURNS     = 15;
     private static final int HIT_POINTS    = 75;
@@ -47,8 +46,8 @@ public class OmenSheep extends NPC
         this.addStatusEffect(rotEffect);
         this.addCapability(Ability.CURABLE);
         this.addCapability(Ability.ATTACKABLE);
-
-        behaviours.put(998, new ProduceBehaviour(this));
+        this.addAttribute(Attributes.TURNS, new BaseActorAttribute(999));
+        this.modifyAttribute(Attributes.TURNS, ActorAttributeOperations.UPDATE, 0);
         behaviours.put(999, new WanderBehaviour());
     }
 
@@ -68,6 +67,12 @@ public class OmenSheep extends NPC
     public Action playTurn(ActionList actions, Action lastAction,
                            GameMap map, Display display) {
         turnCounter++;
+        this.modifyAttribute(Attributes.TURNS, ActorAttributeOperations.INCREASE, 1);
+
+        // Need egg updates.
+        Egg egg = new Egg("Omen Sheep Egg", new OmenSheep(), new TurnsHatchCondition(3), 10, 0);
+        behaviours.put(998, new ProduceBehaviour(egg, new TurnsProduceCondition(7)));
+
         return super.playTurn(actions, lastAction, map, display);
     }
 
@@ -96,20 +101,6 @@ public class OmenSheep extends NPC
             }
         }
         return String.format("%s cures %s, causing Inheritrees to grow!", actor, this);
-    }
-
-    /** Producible: ready exactly once every 7 turns. */
-    @Override
-    public boolean canProduce(GameMap map) {
-        return (turnCounter % 7) == 0;
-    }
-
-    /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
-    @Override
-    public GameEntity produce(GameMap map) {
-        Egg egg = new Egg("Omen Sheep Egg", new OmenSheep(), new TurnsHatchCondition(3), 10, 0);
-        map.locationOf(this).addItem(egg);
-        return egg;
     }
 
 

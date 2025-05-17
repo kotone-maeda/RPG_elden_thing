@@ -3,33 +3,44 @@ package game.actions;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actors.OmenSheep;
+import game.actors.SpiritGoat;
+import game.behaviours.conditions.TurnsHatchCondition;
+import game.items.Egg;
+
+import java.util.ArrayList;
+import java.util.Random;
 
 /**
- * An {@link Action} that causes a {@link Producible} to produce its product.
  * <p>
- * When executed, this action invokes the {@link Producible#produce(GameMap)}
  * method on the wrapped producer.  If the producer returns a non-null
  * {@link GameEntity}, this action reports that the actor produced that entity;
  * otherwise it reports that production failed.
  * </p>
  *
- * @see Producible
  * @see GameEntity
  * @author Jun Li
  */
 public class ProduceAction extends Action {
-
-    /** The object responsible for producing a new entity. */
-    private final Producible producer;
+    private final Random random = new Random();
+    private boolean produceEgg;
+    private Egg egg;
+    private Actor baby;
 
     /**
      * Constructs a ProduceAction for the given producer.
-     *
-     * @param producer the {@link Producible} that will generate a new entity
      */
-    public ProduceAction(Producible producer) {
-        this.producer = producer;
+    public ProduceAction(Egg egg) {
+        this.egg = egg;
+        produceEgg = true;
+    }
+
+    public ProduceAction(Actor baby){
+        this.baby = baby;
+        produceEgg = false;
     }
 
     /**
@@ -41,11 +52,17 @@ public class ProduceAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        GameEntity baby = producer.produce(map);
-        if (baby == null) {
-            return actor + " could not produce.";
+        boolean canProduce = true;
+        if(produceEgg){
+            canProduce = produceEgg(actor, map);
+            if(canProduce)
+                return actor + " produced " + egg + ".";
+        }else{
+            canProduce = produceBaby(actor, map);
+            if(canProduce)
+                return actor + " produced " + baby + ".";
         }
-        return actor + " produced " + baby + ".";
+        return actor + " could not produce.";
     }
 
     /**
@@ -57,5 +74,30 @@ public class ProduceAction extends Action {
     @Override
     public String menuDescription(Actor actor) {
         return actor + " produces its offspring.";
+    }
+
+    private boolean produceEgg(Actor actor, GameMap map){
+        map.locationOf(actor).addItem(egg);
+        return true;
+    }
+
+    private boolean produceBaby(Actor actor, GameMap map){
+        Location myLocation = map.locationOf(actor);
+        ArrayList<Location> babyLocations = new ArrayList<>();
+
+        for (Exit exit: myLocation.getExits())
+        {
+            if(exit.getDestination().canActorEnter(actor))
+            {
+                babyLocations.add(exit.getDestination());
+            }
+        }
+
+        if(babyLocations.isEmpty()){
+            return false;
+        }
+        Location babyLocation = babyLocations.get(random.nextInt(babyLocations.size()));
+        babyLocation.addActor(baby);
+        return true;
     }
 }

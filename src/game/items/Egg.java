@@ -1,21 +1,17 @@
 package game.items;
 
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.Consumable;
 import game.actions.ConsumeAction;
-import game.actors.EggBased;
-import game.actors.GoldenBeetle;
-import game.actors.OmenSheep;
-
-import java.util.HashMap;
-import java.util.Map;
+import game.actors.NPC;
+import game.behaviours.conditions.HatchCondition;
 
 /**
  * Class representing Egg.
@@ -29,20 +25,19 @@ public class Egg extends Item implements Consumable {
     private int turnsOnGround;
     private final int healthIncrease;
     private final int staminaRestored;
-    /**
-     *
-     */
-    protected Map<Integer, EggBased> babies = new HashMap<>();
+    private NPC baby;
+    private HatchCondition hatchCondition;
 
     /**
      * Constructor for Egg
      * @param name display name (e.g. "Golden Egg")
-     * @param displayChar character to display the egg
      * @param healthIncrease amount of maximum health increased when consumed
      * @param staminaRestored amount of stamina restored when consumed
      */
-    public Egg(String name, char displayChar, int healthIncrease, int staminaRestored) {
-        super(name, displayChar, true);
+    public Egg(String name, NPC baby, HatchCondition hatchCondition, int healthIncrease, int staminaRestored) {
+        super(name, '0', true);
+        this.baby = baby;
+        this.hatchCondition = hatchCondition;
         this.healthIncrease = healthIncrease;
         this.staminaRestored = staminaRestored;
     }
@@ -111,22 +106,37 @@ public class Egg extends Item implements Consumable {
      * @param currentLocation the current location of the egg
      */
     private void tryHatch(Location currentLocation) {
-        for(EggBased baby: babies.values()) {
-            if(baby.canHatch(currentLocation, turnsOnGround)) {
-                if(baby.hatch(currentLocation)) {
-                    currentLocation.removeItem(this);
-                    break;
-                }
+        if(hatchCondition.isValid(currentLocation, turnsOnGround)) {
+            if(hatch(currentLocation)) {
+                currentLocation.removeItem(this);
             }
         }
     }
 
     /**
-     * Add a possible baby that can hatch from this egg
-     * @param priority the priority of this baby (lower number = higher priority)
-     * @param baby the baby that can hatch
+     * Called when hatching this egg into the baby.
+     * @param location  The location where this egg is placed.
+     * @return  true if the baby was successfully placed, false otherwise.
      */
-    public void addPossibleBaby(int priority, EggBased baby) {
-        babies.put(priority, baby);
+    public boolean hatch(Location location) {
+        boolean canHatch = false;
+        if(location.canActorEnter(baby)){
+            location.addActor(baby);
+            canHatch = true;
+        }
+        else
+        {
+            for(Exit exit: location.getExits())
+            {
+                Location destination = exit.getDestination();
+                if(destination.canActorEnter(baby))
+                {
+                    destination.addActor(baby);
+                    canHatch = true;
+                    break;
+                }
+            }
+        }
+        return canHatch;
     }
 }

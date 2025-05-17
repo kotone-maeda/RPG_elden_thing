@@ -12,12 +12,13 @@ import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.ConsumeAction;
+import game.behaviours.conditions.CursedHatchCondition;
 import game.items.Egg;
 
 import java.util.Random;
 import java.util.List;
 
-public class GoldenBeetle extends NPC implements EggBased {
+public class GoldenBeetle extends NPC {
     private static final int HIT_POINTS = 25;
     private static final char DISPLAY_CHAR = 'b';
     private static final int EGG_PRODUCTION_INTERVAL = 5;
@@ -32,27 +33,6 @@ public class GoldenBeetle extends NPC implements EggBased {
     }
 
     @Override
-    public boolean canHatch(Location currentLocation, int turnsOnGround) {
-        // Check if there are any cursed entities (like Blight) in the surroundings
-        for (Exit exit : currentLocation.getExits()) {
-            Location adjacent = exit.getDestination();
-            if (adjacent.getGround().hasCapability(Status.CURSED)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public boolean hatch(Location currentLocation) {
-        if (canHatch(currentLocation, 0)) {
-            currentLocation.addActor(new GoldenBeetle());
-            return true;
-        }
-        return false;
-    }
-
-    @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         Location currentLocation = map.locationOf(this);
 
@@ -60,8 +40,7 @@ public class GoldenBeetle extends NPC implements EggBased {
         turnsSinceLastEgg++;
         if (turnsSinceLastEgg >= EGG_PRODUCTION_INTERVAL) {
             turnsSinceLastEgg = 0;
-            Egg egg = new Egg("Golden Egg", 'e', 0, 20); // 0 health increase, 20 stamina
-            egg.addPossibleBaby(1, this);
+            Egg egg = new Egg("Golden Egg", new GoldenBeetle(), new CursedHatchCondition(), 0, 20); // 0 health increase, 20 stamina
             currentLocation.addItem(egg);
             return new DoNothingAction();
         }

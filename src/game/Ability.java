@@ -9,5 +9,5 @@ public enum Ability {
     CURABLE,
     CAN_CURE,
     ATTACKABLE,
-    FOLLOWABLE
+    FOLLOWABLE,
 }

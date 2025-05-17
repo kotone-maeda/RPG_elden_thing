@@ -36,8 +36,7 @@ public class ProduceAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        boolean canProduce = true;
-        canProduce = producible.produce(actor, map);
+        boolean canProduce = producible.produce(actor, map);
         if(canProduce){
             return actor + " produced " + producible;
         }

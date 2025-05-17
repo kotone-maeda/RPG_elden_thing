@@ -106,7 +106,8 @@ public class OmenSheep extends NPC
     /** Producible: lay a new Egg on this tile, passing `this` as spawner. */
     @Override
     public GameEntity produce(GameMap map) {
-        Egg egg = new Egg("Egg");
+        Egg egg = new Egg("Omen Sheep Egg", 'e', 10, 0);
+        egg.addPossibleBaby(1, this);
         map.locationOf(this).addItem(egg);
         return egg;
     }

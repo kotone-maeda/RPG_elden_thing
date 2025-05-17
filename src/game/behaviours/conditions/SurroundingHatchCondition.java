@@ -6,13 +6,18 @@ import game.Status;
 
 /**
  * Represents a condition that determines whether an egg can hatch.
- * The egg can hatch only if the current location or any adjacent location is cursed.
+ * The egg can hatch only if the current location or any adjacent location has specified status.
  *
  */
-public class CursedHatchCondition implements HatchCondition{
+public class SurroundingHatchCondition implements HatchCondition{
+    private Status status;
+
+    public SurroundingHatchCondition(Status status){
+        this.status = status;
+    }
 
     /**
-     * Check if there are any cursed entities (like Blight) in the surroundings
+     * Check if there are any entities that have the specified status in the surroundings
      * @param location  The location where the egg is currently placed.
      * @param turnsOnGround The number of turns the egg has remained on the ground.
      * @return  true if the egg can hatch, false otherwise
@@ -20,13 +25,20 @@ public class CursedHatchCondition implements HatchCondition{
     @Override
     public boolean isValid(Location location, int turnsOnGround) {
         boolean isValid = false;
-        if(location.getGround().hasCapability(Status.CURSED)){
+        if(location.getGround().hasCapability(status)){
             isValid = true;
         }
         for (Exit exit : location.getExits()) {
             Location destination = exit.getDestination();
-            if (destination.getGround().hasCapability(Status.CURSED)) {
+            if (destination.getGround().hasCapability(status)) {
                 isValid = true;
+            }
+            if(destination.containsAnActor())
+            {
+                if(destination.getActor().hasCapability(status))
+                {
+                    isValid = true;
+                }
             }
         }
         return isValid;

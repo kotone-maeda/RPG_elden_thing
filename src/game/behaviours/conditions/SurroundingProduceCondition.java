@@ -8,41 +8,46 @@ import game.Status;
 
 /**
  * A produce condition that allows production if the current location,
- * or any adjacent location or actor, is blessed.
+ * or any adjacent location or actor has the specified status.
  */
-public class BlessedProduceCondition implements ProduceCondition{
+public class SurroundingProduceCondition implements ProduceCondition{
+    private Status status;
+
+    public SurroundingProduceCondition(Status status){
+        this.status = status;
+    }
 
     /**
-     * Determines whether the producer can produce based on the presence of a
-     * blessed ground or actor in the current or adjacent locations.
+     * Determines whether the producer can produce based on whether the specified status
+     * is present on the current ground, adjacent grounds, or adjacent actors.
      *
      * @param producer the actor attempting to produce
      * @param map      the game map where the actor is located
-     * @return true if the current ground, adjacent ground, or nearby actor has the BLESSED status
+     * @return true if the current ground, adjacent ground, or nearby actor has the specified status
      */
     @Override
     public boolean isValid(Actor producer, GameMap map) {
-        boolean canProduce = false;
+        boolean isValid = false;
         Location myLocation = map.locationOf(producer);
-        if(myLocation.getGround().hasCapability(Status.BLESSED))
+        if(myLocation.getGround().hasCapability(status))
         {
-            canProduce = true;
+            isValid = true;
         }
         for(Exit exit: myLocation.getExits())
         {
             Location destination = exit.getDestination();
-            if(destination.getGround().hasCapability(Status.BLESSED))
+            if(destination.getGround().hasCapability(status))
             {
-                canProduce = true;
+                isValid = true;
             }
             if(map.isAnActorAt(destination))
             {
-                if(map.getActorAt(destination).hasCapability(Status.BLESSED))
+                if(map.getActorAt(destination).hasCapability(status))
                 {
-                    canProduce = true;
+                    isValid = true;
                 }
             }
         }
-        return canProduce;
+        return isValid;
     }
 }

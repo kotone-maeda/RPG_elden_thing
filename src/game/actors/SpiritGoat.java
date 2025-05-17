@@ -14,7 +14,7 @@ import game.Status;
 import game.actions.*;
 import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
-import game.behaviours.conditions.BlessedProduceCondition;
+import game.behaviours.conditions.SurroundingProduceCondition;
 import game.effects.RotEffect;
 
 /**
@@ -69,7 +69,7 @@ public class SpiritGoat extends NPC implements Curable, Attackable {
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         // updates baby
         SpiritGoat baby = new SpiritGoat();
-        behaviours.put(998, new ProduceBehaviour(baby, new BlessedProduceCondition()));
+        behaviours.put(998, new ProduceBehaviour(baby, new SurroundingProduceCondition(Status.BLESSED)));
 
         return super.playTurn(actions, lastAction, map, display);
     }

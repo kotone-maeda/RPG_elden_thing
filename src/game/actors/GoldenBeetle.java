@@ -12,7 +12,7 @@ import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.ConsumeAction;
-import game.behaviours.conditions.CursedHatchCondition;
+import game.behaviours.conditions.SurroundingHatchCondition;
 import game.items.Egg;
 
 import java.util.Random;
@@ -40,7 +40,7 @@ public class GoldenBeetle extends NPC {
         turnsSinceLastEgg++;
         if (turnsSinceLastEgg >= EGG_PRODUCTION_INTERVAL) {
             turnsSinceLastEgg = 0;
-            Egg egg = new Egg("Golden Egg", new GoldenBeetle(), new CursedHatchCondition(), 0, 20); // 0 health increase, 20 stamina
+            Egg egg = new Egg("Golden Egg", new GoldenBeetle(), new SurroundingHatchCondition(Status.CURSED), 0, 20); // 0 health increase, 20 stamina
             currentLocation.addItem(egg);
             return new DoNothingAction();
         }

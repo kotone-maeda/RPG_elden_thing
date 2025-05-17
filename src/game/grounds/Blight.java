@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Ability;
+import game.Status;
 import game.actions.Curable;
 import game.actions.CureAction;
 
@@ -30,6 +31,7 @@ public class Blight extends Ground implements Curable {
     public Blight() {
         super('x', "Blight");
         this.addCapability(Ability.CURABLE);
+        this.addCapability(Status.CURSED);
     }
 
     /**

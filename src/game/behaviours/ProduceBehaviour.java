@@ -17,7 +17,7 @@ public class ProduceBehaviour implements Behaviour {
     private Egg egg;
     private Actor baby;
     private ProduceCondition produceCondition;
-    private boolean produceEgg;
+    private final boolean produceEgg;
 
     /**
      * Constructor with an egg product.

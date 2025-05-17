@@ -1,14 +1,10 @@
 package game.actions;
 
-import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actors.OmenSheep;
-import game.actors.SpiritGoat;
-import game.behaviours.conditions.TurnsHatchCondition;
 import game.items.Egg;
 
 import java.util.ArrayList;
@@ -21,7 +17,7 @@ import java.util.Random;
  */
 public class ProduceAction extends Action {
     private final Random random = new Random();
-    private boolean produceEgg;
+    private final boolean produceEgg;
     private Egg egg;
     private Actor baby;
 

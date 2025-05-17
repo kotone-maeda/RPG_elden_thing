@@ -37,7 +37,6 @@ public class OmenSheep extends NPC
     private static final char DISPLAY_CHAR = 'm';
 
     private final RotEffect rotEffect;
-    private int turnCounter = 0;
 
     public OmenSheep() {
         super("Omen Sheep", DISPLAY_CHAR, HIT_POINTS);
@@ -66,7 +65,6 @@ public class OmenSheep extends NPC
     @Override
     public Action playTurn(ActionList actions, Action lastAction,
                            GameMap map, Display display) {
-        turnCounter++;
         this.modifyAttribute(Attributes.TURNS, ActorAttributeOperations.INCREASE, 1);
 
         // Need egg updates.

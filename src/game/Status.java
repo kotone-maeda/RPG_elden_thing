@@ -10,5 +10,5 @@ public enum Status {
     ROTTING,
     ALIVE,
     BLESSED,
-    CURSED
+    PLAYER, CURSED
 }

@@ -8,5 +8,6 @@ public enum Ability {
     PLANTABLE,
     CURABLE,
     CAN_CURE,
-    ATTACKABLE
+    ATTACKABLE,
+    FOLLOWABLE
 }

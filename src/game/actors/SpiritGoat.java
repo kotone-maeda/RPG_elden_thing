@@ -17,8 +17,6 @@ import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.BlessedProduceCondition;
 import game.effects.RotEffect;
 
-import java.util.Random;
-
 /**
  * A creature that can be cured by the Talisman, causing Inheritrees to grow around it.
  * The Spirit Goat has a rot timer that counts down each turn, and when it reaches zero,
@@ -28,7 +26,6 @@ public class SpiritGoat extends NPC implements Curable, Attackable {
     private static final int ROT_TURNS = 10;
     private static final int HIT_POINTS = 50;
     private static final char DISPLAY_CHAR = 'y';
-    private final Random random = new Random();
     /** The rot effect that manages the goat's rotting state */
     private final RotEffect rotEffect;
 

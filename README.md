@@ -9,3 +9,6 @@
   MM     ,M   MM     ,M   MM    ,dP' MM     ,M   M     YMM           MM        MM      MM    MM    M     YMM `Mb.     MM  
 .JMMmmmmMMM .JMMmmmmMMM .JMMmmmdP' .JMMmmmmMMM .JML.    YM         .JMML.    .JMML.  .JMML..JMML..JML.    YM   `"bmmmdPY  
 ```
+
+CONTRIBUTIONS LOG:
+https://docs.google.com/spreadsheets/d/1UOikAYQ3pEr28ol-rW8eSP5oKR5BI__7ismVFWIW9x4/edit?gid=0#gid=0 

@@ -81,7 +81,7 @@ public class Application {
 
         gameMap.at(25, 13).addActor(new Sellen());
 
-        gameMap.at(21, 13).addActor(new MerchantKale());
+        gameMap.at(17, 13).addActor(new MerchantKale());
 
         gameMap.at(22, 13).addActor(new Guts());
 

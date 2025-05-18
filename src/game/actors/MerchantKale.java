@@ -3,6 +3,7 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
@@ -16,6 +17,8 @@ import game.effects.instants.AddStaminaEffect;
 import game.effects.instants.MaxStaminaEffect;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
+
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -39,9 +42,9 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
     private static final int WANDER_BEHAVIOUR_PRIORITY = 999;
 
     /** List of default monologues the merchant can say */
-    private static final List<String> monologues = Arrays.asList(
+    private static final List<String> monologues = new ArrayList<>(Arrays.asList(
             "A merchant’s life is a lonely one. But the roads… they whisper secrets to those who listen."
-    );
+    ));
 
     /** Random number generator for selecting monologues */
     private Random randomMonologue = new Random();
@@ -118,14 +121,29 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
      */
     @Override
     public String sayMonologue(Actor actor, Location location) {
+
+        // check if surrounding is cursed
+        for (Exit exit : location.getExits()) {
+            Location adjacent = exit.getDestination();
+
+            boolean groundIsCursed = adjacent.getGround().hasCapability(Ability.CURABLE);
+            boolean actorIsCursed = adjacent.containsAnActor() && adjacent.getActor().hasCapability(Ability.CURABLE);
+
+            if (groundIsCursed || actorIsCursed) {
+                monologues.add("Rest by the flame when you can, friend. These lands will wear you thin.");
+                break;
+            }
+        }
+
+        // check if balance is < 500
         if (actor.getBalance() < 500) {
             monologues.add("Ah, hard times, I see. Keep your head low and your blade sharp.");
         }
+        // check if inventory is empty
         else if (actor.getItemInventory().isEmpty()){
             monologues.add("Not a scrap to your name? Even a farmer should carry a trinket or two.");
-        } else if (location.getGround().hasCapability(Ability.CURABLE)){
-            monologues.add("Rest by the flame when you can, friend. These lands will wear you thin.");
         }
+        // choose random monologue from pool
         return monologues.get(randomMonologue.nextInt(monologues.size()));
     }
 }

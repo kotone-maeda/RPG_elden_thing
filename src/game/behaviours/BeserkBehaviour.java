@@ -31,6 +31,6 @@ public class BeserkBehaviour implements Behaviour {
             }
 
         }
-        return new DoNothingAction();
+        return null;
     }
 }

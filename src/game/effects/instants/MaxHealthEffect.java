@@ -8,6 +8,8 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * An instant effect that increases an actor's maximum health points.
+ * 
+ * @author Brian Wu
  */
 public class MaxHealthEffect implements InstantEffect {
     private final int health;

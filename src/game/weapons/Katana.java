@@ -9,6 +9,8 @@ import game.effects.instants.LoseHealthEffect;
 
 /**
  * A class representing a Katana weapon.
+ * 
+ * @author Brian Wu
  */
 public class Katana extends WeaponItem implements Buyable {
     /** The price of the Katana in Runes */

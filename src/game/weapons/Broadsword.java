@@ -9,6 +9,8 @@ import game.effects.instants.AddHealthEffect;
 
 /**
  * A class representing a Broadsword weapon.
+ * 
+ * @author Brian Wu
  */
 public class Broadsword extends WeaponItem implements Buyable {
     /** The price of the Broadsword in Runes */

@@ -8,6 +8,8 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * An instant effect that increases an actor's maximum stamina points.
+ * 
+ * @author Brian Wu
  */
 public class MaxStaminaEffect implements InstantEffect {
     private final int stamina;
@@ -15,6 +17,7 @@ public class MaxStaminaEffect implements InstantEffect {
     /**
      * Constructor.
      * @param stamina the amount to increase the maximum stamina points by
+     * 
      */
     public MaxStaminaEffect(int stamina) {
         this.stamina = stamina;

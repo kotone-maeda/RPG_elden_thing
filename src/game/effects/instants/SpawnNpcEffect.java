@@ -11,6 +11,8 @@ import java.util.Random;
 
 /**
  * An instant effect that spawns an NPC in a random valid adjacent location.
+ * 
+ * @author Brian Wu
  */
 public class SpawnNpcEffect implements InstantEffect {
     private final Random random = new Random();

@@ -1,7 +1,6 @@
 package game.actors;
 
 import edu.monash.fit2099.engine.actions.ActionList;
-
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -15,7 +14,6 @@ import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.Compare;
 import game.behaviours.conditions.HPcondition;
 import game.weapons.BareFist;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -35,6 +33,7 @@ public class Guts extends NPC implements Attackable, Listenable{
         /**
          * Constructor for NPCs without stamina
          *
+         * @author Adrian B.
          */
         public Guts() {
             super("Guts", 'g', 500);

@@ -23,6 +23,8 @@ public class DragonslayerGreatsword extends WeaponItem implements Buyable {
     /**
      * Constructor for the DragonslayerGreatsword.
      * Initializes the weapon with its name, display character, damage, verb, and hit rate.
+     * 
+     * @author Brian Wu
      */
     public DragonslayerGreatsword(int price) {
         super("Dragonslayer Greatsword", 'D', DAMAGE, VERB, HIT_RATE);

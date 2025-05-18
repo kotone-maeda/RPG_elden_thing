@@ -7,6 +7,8 @@ import edu.monash.fit2099.engine.positions.Location;
 /**
  * Interface for effects that are applied instantly to an actor.
  * These effects are applied once and then removed, unlike status effects which persist over time.
+ * 
+ * @author Brian Wu
  */
 public interface InstantEffect {
     /**

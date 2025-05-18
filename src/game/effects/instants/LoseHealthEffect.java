@@ -8,6 +8,8 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * An instant effect that reduces an actor's health points.
+ * 
+ * @author Brian Wu
  */
 public class LoseHealthEffect implements InstantEffect {
     private final int health;

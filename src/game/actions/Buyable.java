@@ -6,6 +6,8 @@ import edu.monash.fit2099.engine.positions.Location;
 
 /**
  * Interface for items that can be bought by actors.
+ * 
+ * @author Brian Wu
  */
 public interface Buyable {
     /**

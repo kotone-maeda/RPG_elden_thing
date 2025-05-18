@@ -9,6 +9,8 @@ import java.util.List;
 
 /**
  * Action for buying items from a vendor.
+ * 
+ * @author Brian Wu
  */
 public class BuyAction extends Action {
     private final Buyable buyable;

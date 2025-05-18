@@ -3,18 +3,14 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
-import game.actors.Player;
-import game.items.Egg;
 
 /**
  * Generic action for consuming any {@link Consumable} item.
  *
  * @author Jun Li
  * Modified By: Navjyot Singh
+ * Modified By: Brian Wu
  */
 public class ConsumeAction extends Action {
 

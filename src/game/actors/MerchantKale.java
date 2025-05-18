@@ -10,36 +10,62 @@ import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.BuyAction;
+import game.actions.ListenAction;
 import game.behaviours.WanderBehaviour;
 import game.effects.instants.AddStaminaEffect;
 import game.effects.instants.MaxStaminaEffect;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-import game.actions.ListenAction;
-
-
+/**
+ * A merchant NPC that:
+ * 1. Wanders around the map
+ * 2. Sells weapons to players who can afford them
+ * 3. Can be listened to for monologues that change based on player state
+ * 4. Can be attacked by hostile actors
+ *
+ * @author Adrian Budiyuwono
+ * Modified by Brian Wu
+ */
 public class MerchantKale extends NPC implements Attackable, Listenable {
+    /** The price of the Broadsword */
     private static final int BROADSWORD_PRICE = 150;
+    /** The price of the Dragonslayer Greatsword */
     private static final int DRAGONSLAYER_PRICE = 1700;
+    /** The priority for the wander behaviour */
     private static final int WANDER_BEHAVIOUR_PRIORITY = 999;
 
+    /** List of default monologues the merchant can say */
     private static final List<String> monologues = Arrays.asList(
             "A merchant’s life is a lonely one. But the roads… they whisper secrets to those who listen."
     );
 
+    /** Random number generator for selecting monologues */
     private Random randomMonologue = new Random();
 
+    /**
+     * Constructor for Merchant Kale.
+     * Initializes the merchant with its name, display character, and hit points.
+     * Sets up basic behaviours (wander) and makes the merchant attackable.
+     */
     public MerchantKale() { 
         super("Merchant Kale", 'k', 200);
         this.addCapability(Ability.ATTACKABLE);
         behaviours.put(WANDER_BEHAVIOUR_PRIORITY, new WanderBehaviour());
-    };
+    }
 
+    /**
+     * Handles what happens when the merchant is attacked.
+     * Applies weapon damage and handles unconsciousness if health reaches 0.
+     *
+     * @param attacker the Actor performing the attack
+     * @param weapon the Weapon used in the attack
+     * @param map the GameMap containing the merchant
+     * @return a string describing the result of the attack
+     */
     @Override
     public String onAttacked(Actor attacker, Weapon weapon, GameMap map) {
         String result = weapon.attack(attacker, this, map);
@@ -49,6 +75,18 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
         return result;
     }
 
+    /**
+     * Returns a collection of actions that can be performed on the merchant.
+     * Allows players to:
+     * - Listen to the merchant
+     * - Attack if hostile
+     * - Buy weapons if they can afford them
+     *
+     * @param otherActor the Actor that might be performing an action
+     * @param direction String representing the direction of the other Actor
+     * @param map current GameMap
+     * @return A collection of Actions
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
@@ -66,6 +104,19 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
         }
         return actions;
     }
+
+    /**
+     * Returns a monologue based on the player's current state.
+     * Monologues change based on:
+     * - Player's balance
+     * - Player's inventory
+     * - Current location's ground type
+     *
+     * @param actor the Actor listening to the merchant
+     * @param location the Location where the merchant is
+     * @return a string containing the merchant's monologue
+     */
+    @Override
     public String sayMonologue(Actor actor, Location location) {
         if (actor.getBalance() < 500) {
             monologues.add("Ah, hard times, I see. Keep your head low and your blade sharp.");
@@ -76,6 +127,5 @@ public class MerchantKale extends NPC implements Attackable, Listenable {
             monologues.add("Rest by the flame when you can, friend. These lands will wear you thin.");
         }
         return monologues.get(randomMonologue.nextInt(monologues.size()));
-
     }
 }

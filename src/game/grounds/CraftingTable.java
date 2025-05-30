@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actions.CraftAction;
 import game.crafting.Craftable;
 import game.crafting.IronSwordRecipe;
 import game.crafting.StoneSwordRecipe;

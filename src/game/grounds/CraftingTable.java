@@ -13,6 +13,7 @@ import game.crafting.WoodSwordRecipe;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.ListIterator;
 
 public class CraftingTable extends Ground {
     /**
@@ -21,7 +22,7 @@ public class CraftingTable extends Ground {
      * @param displayChar character to display for this type of terrain
      * @param name
      */
-    public CraftingTable(char displayChar, String name) {
+    public CraftingTable() {
         super('%', "Crafting Table");
     }
 
@@ -37,17 +38,23 @@ public class CraftingTable extends Ground {
 
         for (Craftable craftable : allCraftables) {
             List<Item> materials = new ArrayList<>(craftable.getRecipe());
+            ListIterator<Item> materialsIter = materials.listIterator();
 
-            for (Item itemsNeeded : materials) {
-                for (Item inventoryItem : actor.getItemInventory()) {
-                    //materials.removeIf(material -> material == inventoryItem);  OP WAY OF DOING THIS
-                    if (itemsNeeded.getClass() == inventoryItem.getClass()) {
-                        materials.remove(itemsNeeded);
+            List<Item> inventory = new ArrayList<>(actor.getItemInventory());
+            ListIterator<Item> inventoryIter = inventory.listIterator();
+
+            while (materialsIter.hasNext()) {
+                Item materialItem = materialsIter.next();
+                while (inventoryIter.hasNext()) {
+                    Item inventoryItem = inventoryIter.next();
+                    if (materialItem.getClass().equals(inventoryItem.getClass())){
+                        materialsIter.remove();
+                        inventoryIter.remove();
+                        break;
                     }
                 }
             }
-
-            if (materials.isEmpty()) {
+            if (materials.isEmpty()){
                 list.add(new CraftAction(craftable));
             }
         }

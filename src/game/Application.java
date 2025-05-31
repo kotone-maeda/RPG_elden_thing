@@ -5,13 +5,8 @@ import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.*;
-import game.grounds.Blight;
-import game.grounds.Floor;
-import game.grounds.Soil;
-import game.grounds.Wall;
-import game.items.BloodroseSeed;
-import game.items.InheritreeSeed;
-import game.items.Talisman;
+import game.grounds.*;
+import game.items.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -70,6 +65,13 @@ public class Application {
         player.addItemToInventory(new InheritreeSeed());
         player.addItemToInventory(new BloodroseSeed());
         player.addBalance(2000);
+
+
+        // for crafting testing purposes
+        player.addItemToInventory(new Stone());
+        player.addItemToInventory(new Stone());
+        player.addItemToInventory(new Wood());
+        gameMap.at(24,10).setGround(new CraftingTable());
 
         SpiritGoat spiritGoat = new SpiritGoat();
         gameMap.at(20, 13).addActor(spiritGoat);

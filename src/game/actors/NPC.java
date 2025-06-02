@@ -2,7 +2,6 @@ package game.actors;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
@@ -10,7 +9,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Status;
 import game.behaviours.strategies.BehaviourStrategy;
-import game.behaviours.strategies.BehaviourStrategyType;
+import game.behaviours.strategies.StandardBehaviourStrategy;
 import game.effects.HealthEffect;
 
 import java.util.HashMap;
@@ -26,11 +25,10 @@ public abstract class NPC extends Actor {
      * Higher priority behaviors are checked first during turn execution.
      */
     protected Map<Integer, Behaviour> behaviours = new HashMap<>();
-    private BehaviourStrategyType strategy;
+    private BehaviourStrategy strategy;
 
     /**
-     * Constructor for NPCs without stamina
-     * STANDARD behaviour strategy type
+     * Constructor for NPCs without stamina with STANDARD behaviour strategy
      * @param name Name to call the NPC in the UI
      * @param displayChar Character to represent the NPC in the UI
      * @param hitPoints NPC's starting number of hitpoints
@@ -39,17 +37,16 @@ public abstract class NPC extends Actor {
         super(name, displayChar, hitPoints);
         this.addCapability(Status.ALIVE);
         this.addStatusEffect(new HealthEffect());
-        this.strategy = BehaviourStrategyType.STANDARD;
+        this.strategy = new StandardBehaviourStrategy();
     }
 
     /**
-     * Constructor for NPCs without stamina
-     * CUSTOM behaviour strategy type.
+     * Constructor for NPCs without stamina with CUSTOM behaviour strategy.
      * @param name Name to call the NPC in the UI
      * @param displayChar Character to represent the NPC in the UI
      * @param hitPoints NPC's starting number of hitpoints
      */
-    public NPC(String name, char displayChar, int hitPoints, BehaviourStrategyType strategy) {
+    public NPC(String name, char displayChar, int hitPoints, BehaviourStrategy strategy) {
         super(name, displayChar, hitPoints);
         this.addCapability(Status.ALIVE);
         this.addStatusEffect(new HealthEffect());
@@ -67,12 +64,7 @@ public abstract class NPC extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        for (Behaviour behaviour : behaviours.values()) {
-            Action action = behaviour.getAction(this, map);
-            if(action != null)
-                return action;
-        }
-        return new DoNothingAction();
+        return strategy.decideAction(behaviours, this, map);
     }
 
     /**

@@ -47,9 +47,7 @@ public abstract class NPC extends Actor {
      * @param hitPoints NPC's starting number of hitpoints
      */
     public NPC(String name, char displayChar, int hitPoints, BehaviourStrategy strategy) {
-        super(name, displayChar, hitPoints);
-        this.addCapability(Status.ALIVE);
-        this.addStatusEffect(new HealthEffect());
+        this(name, displayChar, hitPoints);
         this.strategy = strategy;
     }
 

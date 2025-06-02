@@ -18,6 +18,8 @@ import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.SurroundingHatchCondition;
 import game.behaviours.conditions.TurnsProduceCondition;
+import game.behaviours.strategies.BehaviourStrategy;
+import game.behaviours.strategies.StandardBehaviourStrategy;
 import game.items.Egg;
 
 /**
@@ -43,18 +45,22 @@ public class GoldenBeetle extends NPC implements Consumable {
     /** The priority for the produce behaviour */
     private static final int PRODUCE_BEHAVIOUR_PRIORITY = 997;
 
-    /**
-     * Constructor for the Golden Beetle.
-     * Initializes the beetle with its name, display character, and hit points.
-     * Sets up basic behaviours (wander and follow) and initializes the turn counter.
-     */
-    public GoldenBeetle() {
-        super("Golden Beetle", DISPLAY_CHAR, HIT_POINTS);
+    public GoldenBeetle(BehaviourStrategy strategy) {
+        super("Golden Beetle", DISPLAY_CHAR, HIT_POINTS, strategy);
         this.addCapability(Ability.ATTACKABLE);
         this.addAttribute(Attributes.TURNS, new BaseActorAttribute(999));
         this.modifyAttribute(Attributes.TURNS, ActorAttributeOperations.UPDATE, 0);
         behaviours.put(WANDER_BEHAVIOUR_PRIORITY, new WanderBehaviour());
         behaviours.put(FOLLOW_BEHAVIOUR_PRIORITY, new FollowBehaviour());
+    }
+
+    /**
+     * Constructor for the Golden Beetle.
+     * Initializes the beetle with its name, display character, and hit points.
+     * Sets up basic behaviours (wander and follow) and initializes the turn counter.
+     */
+    public GoldenBeetle(){
+        this(new StandardBehaviourStrategy());
     }
 
     /**

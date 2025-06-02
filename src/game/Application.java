@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.*;
+import game.behaviours.strategies.RandomBehaviourStrategy;
 import game.grounds.*;
 import game.items.*;
 
@@ -95,7 +96,7 @@ public class Application {
         SpiritGoat spiritGoat = new SpiritGoat();
         gameMap.at(20, 13).addActor(spiritGoat);
 
-        OmenSheep omenSheep = new OmenSheep();
+        OmenSheep omenSheep = new OmenSheep(new RandomBehaviourStrategy());
         gameMap.at(26, 13).addActor(omenSheep);
 
         gameMap.at(34, 14).addActor(new GoldenBeetle());

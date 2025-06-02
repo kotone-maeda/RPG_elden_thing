@@ -16,6 +16,8 @@ import game.actions.*;
 import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.SurroundingProduceCondition;
+import game.behaviours.strategies.BehaviourStrategy;
+import game.behaviours.strategies.StandardBehaviourStrategy;
 import game.effects.RotEffect;
 
 import java.util.ArrayList;
@@ -40,14 +42,18 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
      * Adds the HOSTILE_TO_ENEMY and CURABLE capabilities.
      * Sets up the rot timer and effect.
      */
-    public SpiritGoat() {
-        super("Spirit Goat", DISPLAY_CHAR, HIT_POINTS);
+    public SpiritGoat(BehaviourStrategy strategy) {
+        super("Spirit Goat", DISPLAY_CHAR, HIT_POINTS, strategy);
         this.rotEffect = new RotEffect(ROT_TURNS, this);
         this.addCapability(Status.ROTTING);
         this.addStatusEffect(rotEffect);
         this.addCapability(Ability.CURABLE);
         this.addCapability(Ability.ATTACKABLE);
         behaviours.put(999, new WanderBehaviour());
+    }
+
+    public SpiritGoat(){
+        this(new StandardBehaviourStrategy());
     }
 
     /**

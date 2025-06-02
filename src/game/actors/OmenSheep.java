@@ -19,6 +19,8 @@ import game.behaviours.ProduceBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.TurnsHatchCondition;
 import game.behaviours.conditions.TurnsProduceCondition;
+import game.behaviours.strategies.BehaviourStrategy;
+import game.behaviours.strategies.StandardBehaviourStrategy;
 import game.effects.RotEffect;
 import game.grounds.InheritreeCrop;
 import game.items.Egg;
@@ -38,8 +40,8 @@ public class OmenSheep extends NPC
 
     private final RotEffect rotEffect;
 
-    public OmenSheep() {
-        super("Omen Sheep", DISPLAY_CHAR, HIT_POINTS);
+    public OmenSheep(BehaviourStrategy strategy) {
+        super("Omen Sheep", DISPLAY_CHAR, HIT_POINTS, strategy);
         this.rotEffect = new RotEffect(ROT_TURNS, this);
         this.addCapability(Status.ROTTING);
         this.addStatusEffect(rotEffect);
@@ -48,6 +50,10 @@ public class OmenSheep extends NPC
         this.addAttribute(Attributes.TURNS, new BaseActorAttribute(999));
         this.modifyAttribute(Attributes.TURNS, ActorAttributeOperations.UPDATE, 0);
         behaviours.put(999, new WanderBehaviour());
+    }
+
+    public OmenSheep(){
+        this(new StandardBehaviourStrategy());
     }
 
     @Override

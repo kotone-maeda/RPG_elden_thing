@@ -74,7 +74,7 @@ public class OmenSheep extends NPC
         this.modifyAttribute(Attributes.TURNS, ActorAttributeOperations.INCREASE, 1);
 
         // Need egg updates.
-        Egg egg = new Egg("Omen Sheep Egg", new OmenSheep(), new TurnsHatchCondition(3), 10, 0);
+        Egg egg = new Egg("Omen Sheep Egg", new OmenSheep(getStrategy()), new TurnsHatchCondition(3), 10, 0);
         behaviours.put(998, new ProduceBehaviour(egg, new TurnsProduceCondition(7)));
 
         return super.playTurn(actions, lastAction, map, display);

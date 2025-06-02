@@ -79,7 +79,7 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         // updates baby
-        SpiritGoat baby = new SpiritGoat();
+        SpiritGoat baby = new SpiritGoat(getStrategy());
         behaviours.put(998, new ProduceBehaviour(baby, new SurroundingProduceCondition(Status.BLESSED)));
 
         return super.playTurn(actions, lastAction, map, display);

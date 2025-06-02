@@ -76,7 +76,7 @@ public class GoldenBeetle extends NPC implements Consumable {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         this.modifyAttribute(Attributes.TURNS, ActorAttributeOperations.INCREASE, 1);
-        Egg egg = new Egg("Golden Beetle Egg", new GoldenBeetle(), new SurroundingHatchCondition(Status.CURSED), 0, 20);
+        Egg egg = new Egg("Golden Beetle Egg", new GoldenBeetle(getStrategy()), new SurroundingHatchCondition(Status.CURSED), 0, 20);
         behaviours.put(PRODUCE_BEHAVIOUR_PRIORITY, new ProduceBehaviour(egg, new TurnsProduceCondition(EGG_PRODUCTION_INTERVAL)));
         return super.playTurn(actions, lastAction, map, display);
     }

@@ -51,6 +51,10 @@ public abstract class NPC extends Actor {
         this.strategy = strategy;
     }
 
+    public BehaviourStrategy getStrategy(){
+        return this.strategy;
+    }
+
     /**
      * Determines what action the NPC should take on its turn.
      * Checks if the NPC is conscious and executes behaviors in priority order.

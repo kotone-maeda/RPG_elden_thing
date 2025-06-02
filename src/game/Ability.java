@@ -10,4 +10,5 @@ public enum Ability {
     CAN_CURE,
     ATTACKABLE,
     FOLLOWABLE,
+    TELEPORTABLE,
 }

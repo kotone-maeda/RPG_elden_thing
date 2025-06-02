@@ -96,7 +96,7 @@ public class Application {
         SpiritGoat spiritGoat = new SpiritGoat();
         gameMap.at(20, 13).addActor(spiritGoat);
 
-        OmenSheep omenSheep = new OmenSheep(new RandomBehaviourStrategy());
+        OmenSheep omenSheep = new OmenSheep();
         gameMap.at(26, 13).addActor(omenSheep);
 
         gameMap.at(34, 14).addActor(new GoldenBeetle());
@@ -107,7 +107,9 @@ public class Application {
 
         gameMap.at(22, 13).addActor(new Guts());
 
-        // Teleportation test on the same map
+        limveldGameMap.at(4, 4).addActor(new OmenSheep(new RandomBehaviourStrategy()));
+
+        // Teleportation
         Location teleportL1 = gameMap.at(23, 14);
         teleportL1.setGround(new TeleportationCircle());
         TeleportationCircle.RegisterTargetLocation(teleportL1);

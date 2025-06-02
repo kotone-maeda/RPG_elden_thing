@@ -3,6 +3,7 @@ package game;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.*;
 import game.grounds.*;
@@ -50,6 +51,24 @@ public class Application {
         GameMap gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
         world.addGameMap(gameMap);
 
+        List<String> limveldMap = Arrays.asList(
+                ".............xxxx",
+                "..............xxx",
+                "................x",
+                ".................",
+                "................x",
+                "...............xx",
+                "..............xxx",
+                "..............xxx",
+                "..............xxx",
+                ".............xxxx",
+                ".............xxxx",
+                "....xxx.....xxxxx",
+                "....xxxx...xxxxxx");
+
+        GameMap limveldGameMap = new GameMap("Limveld", groundFactory, limveldMap);
+        world.addGameMap(limveldGameMap);
+
         // BEHOLD, ELDEN THING!
         for (String line : FancyMessage.TITLE.split("\n")) {
             new Display().println(line);
@@ -86,6 +105,19 @@ public class Application {
         gameMap.at(17, 13).addActor(new MerchantKale());
 
         gameMap.at(22, 13).addActor(new Guts());
+
+        // Teleportation test on the same map
+        Location teleportL1 = gameMap.at(23, 14);
+        teleportL1.setGround(new TeleportationCircle());
+        TeleportationCircle.RegisterTargetLocation(teleportL1);
+
+        Location teleportL2 = gameMap.at(1, 1);
+        teleportL2.setGround(new TeleportationCircle());
+        TeleportationCircle.RegisterTargetLocation(teleportL2);
+
+        Location teleportLimveldL1 = limveldGameMap.at(1, 1);
+        teleportLimveldL1.setGround(new TeleportationCircle());
+        TeleportationCircle.RegisterTargetLocation(teleportLimveldL1);
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());

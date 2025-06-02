@@ -9,6 +9,8 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Status;
+import game.behaviours.strategies.BehaviourStrategy;
+import game.behaviours.strategies.BehaviourStrategyType;
 import game.effects.HealthEffect;
 
 import java.util.HashMap;
@@ -24,9 +26,11 @@ public abstract class NPC extends Actor {
      * Higher priority behaviors are checked first during turn execution.
      */
     protected Map<Integer, Behaviour> behaviours = new HashMap<>();
+    private BehaviourStrategyType strategy;
 
     /**
      * Constructor for NPCs without stamina
+     * STANDARD behaviour strategy type
      * @param name Name to call the NPC in the UI
      * @param displayChar Character to represent the NPC in the UI
      * @param hitPoints NPC's starting number of hitpoints
@@ -35,6 +39,21 @@ public abstract class NPC extends Actor {
         super(name, displayChar, hitPoints);
         this.addCapability(Status.ALIVE);
         this.addStatusEffect(new HealthEffect());
+        this.strategy = BehaviourStrategyType.STANDARD;
+    }
+
+    /**
+     * Constructor for NPCs without stamina
+     * CUSTOM behaviour strategy type.
+     * @param name Name to call the NPC in the UI
+     * @param displayChar Character to represent the NPC in the UI
+     * @param hitPoints NPC's starting number of hitpoints
+     */
+    public NPC(String name, char displayChar, int hitPoints, BehaviourStrategyType strategy) {
+        super(name, displayChar, hitPoints);
+        this.addCapability(Status.ALIVE);
+        this.addStatusEffect(new HealthEffect());
+        this.strategy = strategy;
     }
 
     /**

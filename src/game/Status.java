@@ -10,5 +10,6 @@ public enum Status {
     ROTTING,
     ALIVE,
     BLESSED,
-    CURSED
+    CURSED,
+    ACCEPT_TELEPORTS,
 }

@@ -4,13 +4,12 @@ package game.weapons;
  * Class representing StoneSword weapon.
  */
 public class WoodSword extends WeaponItem{
-    /** The price of the Broadsword in Runes */
-//    private final int price;
-    /** The damage dealt by the Broadsword */
+
+    /** The damage dealt by the WoodSword */
     private static final int DAMAGE = 20;
-    /** The hit rate of the Broadsword */
+    /** The hit rate of the WoodSword */
     private static final int HIT_RATE = 50;
-    /** The verb used when attacking with the Broadsword */
+    /** The verb used when attacking with the WoodSword */
     private static final String VERB = "slashes";
 
     /**

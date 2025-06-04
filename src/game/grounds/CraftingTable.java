@@ -15,12 +15,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
+/**
+ * A special type of ground that allows actors to craft weapons using available recipes.
+ *
+ * The CraftingTable enables players to convert materials in their inventory into
+ * crafted weapons such as IronSword, StoneSword, or WoodSword, provided they meet
+ * the required recipe defined by Craftable implementations.
+ *
+ * Each instance of the crafting table is represented by the '%' character on the map.
+ */
 public class CraftingTable extends Ground {
+
     /**
-     * Constructor.
-     *
-     * @param displayChar character to display for this type of terrain
-     * @param name
+     * Constructs a CraftingTable ground tile with a display character '%' and the name "Crafting Table".
      */
     public CraftingTable() {
         super('%', "Crafting Table");

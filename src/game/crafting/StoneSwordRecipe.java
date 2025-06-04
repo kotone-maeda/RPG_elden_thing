@@ -8,6 +8,15 @@ import game.weapons.WeaponItem;
 
 import java.util.List;
 
+/**
+ * Represents the crafting recipe for a StoneSword.
+ *
+ * This class implements the Craftable interface and defines a fixed recipe
+ * consisting of two Stone and one Wood to produce a StoneSword.
+ *
+ * @author Adrian Budiyuwono
+ */
+
 public class StoneSwordRecipe implements Craftable{
 
     @Override

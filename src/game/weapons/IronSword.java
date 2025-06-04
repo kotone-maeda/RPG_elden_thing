@@ -1,5 +1,8 @@
 package game.weapons;
 
+/**
+ * Class representing IronSword weapon.
+ */
 public class IronSword extends WeaponItem{
     /** The price of the Broadsword in Runes */
 //    private final int price;
@@ -11,13 +14,11 @@ public class IronSword extends WeaponItem{
     private static final String VERB = "slashes";
 
     /**
-     * Constructor.
+     * Constructor for the IronSword.
+     * Initializes the weapon with its name, display character, damage, verb, and hit rate.
      *
-     * @param name        name of the item
-     * @param displayChar character to use for display when item is on the ground
-     * @param damage      amount of damage this weapon does
-     * @param verb        verb to use for this weapon, e.g. "hits", "zaps"
-     * @param hitRate     the probability/chance to hit the target.
+     * @author Brian Wu
+     * Modified by: Adrian Budiyuwono
      */
     public IronSword() {
 

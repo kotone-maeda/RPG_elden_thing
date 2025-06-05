@@ -1,9 +1,14 @@
 package game.weapons;
 
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.Sellable;
+
 /**
  * Class representing StoneSword weapon.
  */
-public class StoneSword extends WeaponItem{
+public class StoneSword extends WeaponItem implements Sellable {
 
     /** The damage dealt by the StoneSword */
     private static final int DAMAGE = 30;
@@ -20,7 +25,12 @@ public class StoneSword extends WeaponItem{
      * Modified by: Adrian Budiyuwono
      */
     public StoneSword() {
-
         super("Stone Sword", 'R', DAMAGE, VERB, HIT_RATE);
+    }
+
+    @Override
+    public String sell(Actor actor, GameMap map, Location location) {
+        actor.removeItemFromInventory(this);
+        return actor + "sold" + this;
     }
 }

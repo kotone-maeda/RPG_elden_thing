@@ -112,15 +112,15 @@ public class Application {
         // Teleportation
         Location teleportL1 = gameMap.at(23, 14);
         teleportL1.setGround(new TeleportationCircle());
-        TeleportationCircle.RegisterTargetLocation(teleportL1);
+        TeleportationRegistry.register(teleportL1);
 
         Location teleportL2 = gameMap.at(1, 1);
         teleportL2.setGround(new TeleportationCircle());
-        TeleportationCircle.RegisterTargetLocation(teleportL2);
+        TeleportationRegistry.register(teleportL2);
 
         Location teleportLimveldL1 = limveldGameMap.at(1, 1);
         teleportLimveldL1.setGround(new TeleportationCircle());
-        TeleportationCircle.RegisterTargetLocation(teleportLimveldL1);
+        TeleportationRegistry.register(teleportLimveldL1);
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());

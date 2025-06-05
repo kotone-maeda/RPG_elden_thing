@@ -8,20 +8,13 @@ import game.Ability;
 import game.Status;
 import game.actions.TeleportAction;
 
-import java.util.ArrayList;
-
 public class TeleportationCircle extends Ground {
-    private static ArrayList<Location> TARGET_LOCATIONS = new ArrayList<>();
     /**
      * Constructor.
      */
     public TeleportationCircle() {
         super('A', "Teleportation Circle");
         this.addCapability(Status.ACCEPT_TELEPORTS);
-    }
-
-    public static void RegisterTargetLocation(Location location){
-        TARGET_LOCATIONS.add(location);
     }
 
     /**
@@ -35,13 +28,8 @@ public class TeleportationCircle extends Ground {
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = super.allowableActions(actor, location, direction);
         if(actor != null && actor.hasCapability(Ability.TELEPORTABLE)){
-            for (int i = 0; i< TARGET_LOCATIONS.size(); i++){
-                // actor cannot teleport to the location where the actor is at.
-                if(!TARGET_LOCATIONS.get(i).equals(location)){
-                    if(TARGET_LOCATIONS.get(i).getGround().hasCapability(Status.ACCEPT_TELEPORTS)){
-                        actions.add(new TeleportAction(TARGET_LOCATIONS.get(i)));
-                    }
-                }
+            for (Location dest : TeleportationRegistry.getDestinations(location)) {
+                actions.add(new TeleportAction(dest));
             }
         }
         return actions;

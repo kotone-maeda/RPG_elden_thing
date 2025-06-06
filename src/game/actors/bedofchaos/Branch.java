@@ -3,9 +3,14 @@ package game.actors.bedofchaos;
 import java.util.Random;
 
 /**
- * Branch node:
- *  - Base attack bonus = 3
- *  - grow(...) first lets existing children grow, then with 50% chance attaches a new Branch or Leaf
+ * A Branch node in the Bed of Chaos tree.
+ *
+ * - Base attack bonus = 3.
+ * - When grow() is called:
+ *     1. Print “Branch is growing...”
+ *     2. Let existing children grow().
+ *     3. With 50% probability, add either a new Branch or a new Leaf as a child,
+ *        then print “it grows a Branch...” or “it grows a Leaf...”.
  */
 public class Branch extends AbstractTreePart {
 
@@ -18,18 +23,22 @@ public class Branch extends AbstractTreePart {
 
     @Override
     public void grow(Random rng) {
+        // (1) Print growth message
         System.out.println("Branch is growing...");
 
+        // (2) Let existing children grow
         super.grow(rng);
 
+        // (3) 50% chance to attach a new child
         if (rng.nextBoolean()) {
             TreePart newChild = rng.nextBoolean() ? new Branch() : new Leaf();
             this.addChild(newChild);
-            if (newChild instanceof Branch) {
-                System.out.println("it grows a Branch...");
-            } else {
-                System.out.println("it grows a Leaf...");
-            }
+            System.out.println("it grows a " + newChild.getGrowType() + "...");
         }
+    }
+
+    @Override
+    public String getGrowType() {
+        return "Branch";
     }
 }

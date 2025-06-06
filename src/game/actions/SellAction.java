@@ -3,7 +3,6 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
 
 public class SellAction extends Action {
     private final Sellable sellable;
@@ -16,8 +15,9 @@ public class SellAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        Location actorLocation = map.locationOf(actor);
-        return sellable.sell(actor, map, actorLocation);
+        actor.deductBalance(sellPrice);
+        return sellable.sell(actor);
+        // Note MAKE NPC HAVE CAN_SELL ABILITY THEN CHECK FOR THAT WHEN ADDING SELLACTION IN THE SWORDS
     }
 
     @Override

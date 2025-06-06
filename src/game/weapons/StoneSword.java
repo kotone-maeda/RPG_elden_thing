@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.Ability;
 import game.actions.SellAction;
 import game.actions.Sellable;
+import game.utils.GeminiAPI;
 
 /**
  * Class representing StoneSword weapon.
@@ -18,8 +19,8 @@ public class StoneSword extends WeaponItem implements Sellable {
     private static final int HIT_RATE = 50;
     /** The verb used when attacking with the StoneSword */
     private static final String VERB = "slashes";
-    /** The sell price of the StoneSword */
-    private static final int SELL_PRICE = 100;
+    /** The sell price of the StoneSword, determined by Gemini API */
+    private static final int SELL_PRICE = GeminiAPI.getItemPrice("stone sword");
 
     /**
      * Constructor for the StoneSword.

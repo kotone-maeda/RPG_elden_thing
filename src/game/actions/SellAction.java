@@ -15,9 +15,8 @@ public class SellAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        actor.deductBalance(sellPrice);
+        actor.addBalance(sellPrice);
         return sellable.sell(actor);
-        // Note MAKE NPC HAVE CAN_SELL ABILITY THEN CHECK FOR THAT WHEN ADDING SELLACTION IN THE SWORDS
     }
 
     @Override

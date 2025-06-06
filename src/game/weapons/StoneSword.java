@@ -19,8 +19,6 @@ public class StoneSword extends WeaponItem implements Sellable {
     private static final int HIT_RATE = 50;
     /** The verb used when attacking with the StoneSword */
     private static final String VERB = "slashes";
-    /** The sell price of the StoneSword, determined by Gemini API */
-    private static final int SELL_PRICE = GeminiAPI.getItemPrice("stone sword");
 
     /**
      * Constructor for the StoneSword.
@@ -44,7 +42,9 @@ public class StoneSword extends WeaponItem implements Sellable {
         ActionList actions = super.allowableActions(otherActor, location);
         
         if (otherActor.hasCapability(Ability.CAN_SELL)) {
-            actions.add(new SellAction(this, SELL_PRICE));
+            // Get a new price each time the SellAction is created
+            int currentPrice = GeminiAPI.getItemPrice("stone sword");
+            actions.add(new SellAction(this, currentPrice));
         }
         
         return actions;

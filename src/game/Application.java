@@ -31,7 +31,6 @@ public class Application {
         Display display = new Display();
         World world = new World(display);
 
-        // ===== 构造一个专门用于测试 BedOfChaos 的 Limveld 地图 =====
         FancyGroundFactory groundFactory = new FancyGroundFactory(
                 new Floor(), new Wall(), new Soil(), new Blight(), new CraftingTable(), new TeleportationCircle());
 

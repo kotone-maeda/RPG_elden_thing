@@ -70,9 +70,7 @@ public class GeminiAPI {
 
     public static int getItemPrice(String itemName) {
         String prompt = "What is the price of a " + itemName + " in a fantasy game? Base your answer solely on the makeup of the materials. Respond with just a number.";
-        System.out.println(prompt);
         String response = call(prompt);
-        System.out.println(response);
         try {
             // Extract the first number from the response
             String numberStr = response.replaceAll("[^0-9]", "");

@@ -29,8 +29,7 @@ public class BeserkBehaviour implements Behaviour {
                     return new AttackAction(target, exit.getName());
                 }
             }
-
         }
-        return null;
+        return new DoNothingAction();
     }
 }

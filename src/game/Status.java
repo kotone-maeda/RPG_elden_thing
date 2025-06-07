@@ -12,4 +12,6 @@ public enum Status {
     BLESSED,
     CURSED,
     ACCEPT_TELEPORTS,
+    BERSERK,
+    UNCONTROLLABLE,
 }

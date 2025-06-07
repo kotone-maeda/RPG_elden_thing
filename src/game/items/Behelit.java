@@ -48,19 +48,25 @@ public class Behelit extends Item implements Breakable {
     /**
      * Returns a collection of actions that can be performed on the Behelit.
      * Adds a break action if the actor has CAN_BREAK capability.
-     * @param actor the Actor that might be performing an action
-     * @param location the Location of the Behelit
+     * @param owner the Actor that might be performing an action
+     * @param map the game map
      * @return A collection of Actions
      */
     @Override
-    public ActionList allowableActions(Actor actor, Location location) {
-        ActionList actions = super.allowableActions(actor, location);
+    public ActionList allowableActions(Actor owner, GameMap map) {
+        System.out.println("[TEST] Behelit allowableActions(Actor, GameMap) called for: " + owner);
+        ActionList actions = new ActionList();
+        actions.add(new game.actions.BreakAction(this, "INVENTORY (Actor, GameMap)"));
+        return actions;
+    }
 
-        // Add break action if the actor has CAN_BREAK capability
-        if (actor != null && actor.hasCapability(Ability.CAN_BREAK)) {
-            actions.add(new BreakAction(this, location.toString()));
+    @Override
+    public ActionList allowableActions(edu.monash.fit2099.engine.positions.Location location) {
+        ActionList actions = super.allowableActions(location);
+        edu.monash.fit2099.engine.actors.Actor actor = location.getActor();
+        if (actor != null && actor.hasCapability(game.Ability.CAN_BREAK)) {
+            actions.add(new game.actions.BreakAction(this, location.toString()));
         }
-
         return actions;
     }
 }

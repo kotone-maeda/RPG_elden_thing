@@ -60,7 +60,8 @@ public class Sellen extends NPC implements Attackable, Listenable {
      */
     public Sellen() {
         super("Sellen", 's', 150);
-        this.addCapability(Ability.ATTACKABLE); 
+        this.addCapability(Ability.ATTACKABLE);
+        this.addCapability(Ability.CAN_SELL);
         behaviours.put(WANDER_BEHAVIOUR_PRIORITY, new WanderBehaviour());
     }
 

@@ -11,5 +11,6 @@ public enum Ability {
     ATTACKABLE,
     FOLLOWABLE,
     TELEPORTABLE,
-    CAN_BREAK,
+    CAN_SELL,
+    CAN_BREAK
 }

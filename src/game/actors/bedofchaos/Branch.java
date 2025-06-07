@@ -3,18 +3,17 @@ package game.actors.bedofchaos;
 import java.util.Random;
 
 /**
- * A Branch node in the Bed of Chaos tree.
- *
- * - Base attack bonus = 3.
- * - When grow() is called:
- *     1. Print “Branch is growing...”
- *     2. Let existing children grow().
- *     3. With 50% probability, add either a new Branch or a new Leaf as a child,
- *        then print “it grows a Branch...” or “it grows a Leaf...”.
+ * Branch node:
+ *  - Base attack bonus = 3
+ *  - grow(...) first lets existing children grow, then with 50% chance attaches a new Branch or Leaf
+ *  - Uses a static indentLevel to visually nest successive grow() calls.
  */
 public class Branch extends AbstractTreePart {
 
     private static final int BRANCH_BONUS = 3;
+
+    /** track how deep we are in recursive grow() calls */
+    private static int indentLevel = 0;
 
     @Override
     protected int selfAttackBonus() {
@@ -23,20 +22,39 @@ public class Branch extends AbstractTreePart {
 
     @Override
     public void grow(Random rng) {
-        // (1) Print growth message
+        // (1) print with current indent
+        printIndent();
         System.out.println("Branch is growing...");
 
-        // (2) Let existing children grow
+        // (2) recurse: bump indent, grow children, then un-bump
+        indentLevel++;
         super.grow(rng);
+        indentLevel--;
 
         // (3) 50% chance to attach a new child
         if (rng.nextBoolean()) {
             TreePart newChild = rng.nextBoolean() ? new Branch() : new Leaf();
             this.addChild(newChild);
-            System.out.println("it grows a " + newChild.getGrowType() + "...");
+            printIndent();
+            if (newChild instanceof Branch) {
+                System.out.println("it grows a Branch...");
+            } else {
+                System.out.println("it grows a Leaf...");
+            }
         }
     }
 
+    /** helper to print two spaces per indent level */
+    private void printIndent() {
+        for (int i = 0; i < indentLevel; i++) {
+            System.out.print("  ");
+        }
+    }
+
+    /**
+     * Satisfy the TreePart interface:
+     * returns the type of growth this node represents.
+     */
     @Override
     public String getGrowType() {
         return "Branch";

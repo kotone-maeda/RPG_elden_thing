@@ -128,6 +128,13 @@ public class Application {
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
 
+        // Add Dwayne to the map
+        gameMap.at(30, 10).setGround(new Dwayne());
+
+        // Add Behelit and RottenStatue
+        gameMap.at(25, 11).addItem(new Behelit());
+        gameMap.at(26, 11).addItem(new RottenStatue());
+
         world.run();
 
         // Display You Died message

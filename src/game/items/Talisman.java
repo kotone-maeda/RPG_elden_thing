@@ -26,22 +26,36 @@ public class Talisman extends Item implements Sellable {
         this.addCapability(Ability.CAN_CURE);
     }
 
+    /**
+     * Sells the Talisman from the actor's inventory.
+     * 
+     * @param actor the actor selling the talisman
+     * @return a string describing the result of selling the talisman
+     */
     @Override
     public String sell(Actor actor) {
         actor.removeItemFromInventory(this);
         return actor + " sold " + this;
     }
 
+    /**
+     * Returns a list of actions that can be performed on this talisman.
+     * If the actor has the CAN_SELL capability, adds a SellAction with a dynamically determined price.
+     * 
+     * @param otherActor the actor that might be performing an action
+     * @param location the location of the talisman
+     * @return a list of actions that can be performed
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = super.allowableActions(otherActor, location);
-
+        
         if (otherActor.hasCapability(Ability.CAN_SELL)) {
             // Get a new price each time the SellAction is created
             int currentPrice = GeminiAPI.getItemPrice(this.toString());
             actions.add(new SellAction(this, currentPrice));
         }
-
+        
         return actions;
     }
 }

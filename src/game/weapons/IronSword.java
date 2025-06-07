@@ -9,7 +9,11 @@ import game.actions.Sellable;
 import game.utils.GeminiAPI;
 
 /**
- * Class representing IronSword weapon.
+ * Class representing an Iron Sword weapon.
+ * A higher quality weapon made of iron that can be sold to merchants.
+ * 
+ * @author Brian Wu
+ * Modified by: Adrian Budiyuwono
  */
 public class IronSword extends WeaponItem implements Sellable {
 
@@ -23,30 +27,41 @@ public class IronSword extends WeaponItem implements Sellable {
     /**
      * Constructor for the IronSword.
      * Initializes the weapon with its name, display character, damage, verb, and hit rate.
-     *
-     * @author Brian Wu
-     * Modified by: Adrian Budiyuwono
      */
     public IronSword() {
         super("Iron Sword", 'F', DAMAGE, VERB, HIT_RATE);
     }
 
+    /**
+     * Sells the Iron Sword from the actor's inventory.
+     * 
+     * @param actor the actor selling the sword
+     * @return a string describing the result of selling the sword
+     */
     @Override
     public String sell(Actor actor) {
         actor.removeItemFromInventory(this);
         return actor + " sold " + this;
     }
 
+    /**
+     * Returns a list of actions that can be performed on this sword.
+     * If the actor has the CAN_SELL capability, adds a SellAction with a dynamically determined price.
+     * 
+     * @param otherActor the actor that might be performing an action
+     * @param location the location of the sword
+     * @return a list of actions that can be performed
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = super.allowableActions(otherActor, location);
-
+        
         if (otherActor.hasCapability(Ability.CAN_SELL)) {
             // Get a new price each time the SellAction is created
             int currentPrice = GeminiAPI.getItemPrice(this.toString());
             actions.add(new SellAction(this, currentPrice));
         }
-
+        
         return actions;
     }
 }

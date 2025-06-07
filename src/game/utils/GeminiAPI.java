@@ -9,6 +9,12 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
+/**
+ * Utility class for interacting with the Gemini API.
+ * Provides methods for making API calls and getting item prices.
+ * 
+ * @author Brian Wu
+ */
 public class GeminiAPI {
     private static String REQUEST_URL;
 
@@ -27,6 +33,12 @@ public class GeminiAPI {
         }
     }
 
+    /**
+     * Makes a call to the Gemini API with the given prompt.
+     * 
+     * @param prompt the prompt to send to the API
+     * @return the response from the API
+     */
     public static String call(String prompt) {
         String result;
         try {
@@ -68,6 +80,13 @@ public class GeminiAPI {
         return result;
     }
 
+    /**
+     * Gets the price for an item using the Gemini API.
+     * The price is determined based on the item's name and materials.
+     * 
+     * @param itemName the name of the item to get the price for
+     * @return the price of the item, or 100 if the API call fails
+     */
     public static int getItemPrice(String itemName) {
         String prompt = "What is the price of a " + itemName + " in a fantasy game? Base your answer solely on the makeup of the materials. Respond with just a number.";
         String response = call(prompt);

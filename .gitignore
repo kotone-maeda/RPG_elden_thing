@@ -2,3 +2,4 @@
 *.iml
 out
 .DS_Store
+src/game/utils/api_config.properties

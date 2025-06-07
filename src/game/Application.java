@@ -90,6 +90,9 @@ public class Application {
         // for crafting testing purposes
         player.addItemToInventory(new Stone());
         player.addItemToInventory(new Stone());
+        player.addItemToInventory(new Iron());
+        player.addItemToInventory(new Iron());
+        player.addItemToInventory(new Wood());
         player.addItemToInventory(new Wood());
         gameMap.at(24,10).setGround(new CraftingTable());
 

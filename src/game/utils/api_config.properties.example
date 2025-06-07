@@ -1,0 +1,5 @@
+gemini.api.key=YOUR_API_KEY_HERE
+gemini.api.url=https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=
+
+# Copy this file into the same directory and remove the .example part.
+# Add in your gemini API key in YOUR_API_KEY_HERE

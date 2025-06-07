@@ -16,10 +16,13 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Ability;
 import game.Status;
+import game.behaviours.BeserkBehaviour;
+import game.behaviours.conditions.HPcondition;
+import game.behaviours.conditions.Compare;
 import game.weapons.BareFist;
 
 /**
- * Class representing the Player (“Farmer”).
+ * Class representing the Player ("Farmer").
  * <p>
  * The Farmer no longer loses stamina automatically each turn.
  * Stamina changes only via specific actions (e.g., eating an egg).
@@ -27,6 +30,14 @@ import game.weapons.BareFist;
  */
 public class Player extends Actor implements Attackable {
     private int runes = 0;
+    /** The duration of the berserk status in turns */
+    private static final int BERSERK_DURATION = 5;
+    /** The current duration of the berserk status */
+    private int berserkTurns = 0;
+    /** The berserk behavior for when the player is berserk */
+    private final BeserkBehaviour berserkBehaviour;
+    /** Whether the player just entered berserk state */
+    private boolean justEnteredBerserk = false;
 
     /**
      * Constructor.
@@ -44,7 +55,19 @@ public class Player extends Actor implements Attackable {
         this.addCapability(Ability.ATTACKABLE);
         this.addCapability(Ability.FOLLOWABLE);
         this.addCapability(Ability.TELEPORTABLE);
+        this.addCapability(Ability.CAN_BREAK);
         this.setIntrinsicWeapon(new BareFist());
+        this.berserkBehaviour = new BeserkBehaviour(new HPcondition(0, Compare.MORE_THAN)); // Always berserk when status is active
+    }
+
+    /**
+     * Makes the player enter berserk state.
+     * This should be called when the player breaks a Behelit.
+     */
+    public void enterBerserkState() {
+        this.addCapability(Status.BERSERK);
+        this.addCapability(Status.UNCONTROLLABLE);
+        this.justEnteredBerserk = true;
     }
 
     /**
@@ -62,10 +85,35 @@ public class Player extends Actor implements Attackable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        // Handle berserk status
+        if (this.hasCapability(Status.BERSERK)) {
+            if (justEnteredBerserk) {
+                display.println("RAAAAGH! YOU'VE GONE BERSERK!");
+                justEnteredBerserk = false;
+            }
+
+            berserkTurns++;
+            if (berserkTurns >= BERSERK_DURATION) {
+                this.removeCapability(Status.BERSERK);
+                this.removeCapability(Status.UNCONTROLLABLE);
+                berserkTurns = 0;
+                display.println("The berserk status has worn off!");
+            }
+        }
+
         // Handle multi-turn actions
         if (lastAction != null && lastAction.getNextAction() != null) {
             return lastAction.getNextAction();
         }
+
+        // If uncontrollable, use berserk behavior
+        if (this.hasCapability(Status.UNCONTROLLABLE)) {
+            Action berserkAction = berserkBehaviour.getAction(this, map);
+            if (berserkAction != null) {
+                return berserkAction;
+            }
+        }
+
         // Show the menu for this turn
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);

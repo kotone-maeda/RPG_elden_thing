@@ -7,6 +7,9 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.*;
 import game.behaviours.strategies.RandomBehaviourStrategy;
+import game.crafting.IronSwordRecipe;
+import game.crafting.StoneSwordRecipe;
+import game.crafting.WoodSwordRecipe;
 import game.grounds.*;
 import game.items.*;
 
@@ -94,7 +97,11 @@ public class Application {
         player.addItemToInventory(new Iron());
         player.addItemToInventory(new Wood());
         player.addItemToInventory(new Wood());
-        gameMap.at(24,10).setGround(new CraftingTable());
+        gameMap.at(24,10).setGround(new CraftingTable(List.of(
+                new IronSwordRecipe(),
+                new StoneSwordRecipe(),
+                new WoodSwordRecipe()
+        )));
 
         SpiritGoat spiritGoat = new SpiritGoat();
         gameMap.at(20, 13).addActor(spiritGoat);

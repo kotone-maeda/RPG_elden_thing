@@ -25,25 +25,21 @@ import java.util.ListIterator;
  * Each instance of the crafting table is represented by the '%' character on the map.
  */
 public class CraftingTable extends Ground {
+    List<Craftable> recipes;
 
     /**
      * Constructs a CraftingTable ground tile with a display character '%' and the name "Crafting Table".
      */
-    public CraftingTable() {
+    public CraftingTable(List<Craftable> recipes) {
         super('%', "Crafting Table");
+        this.recipes = recipes;
     }
 
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList list = new ActionList();
 
-        List<Craftable> allCraftables = List.of(
-                new IronSwordRecipe(),
-                new StoneSwordRecipe(),
-                new WoodSwordRecipe()
-        );
-
-        for (Craftable craftable : allCraftables) {
+        for (Craftable craftable : recipes) {
             List<Item> materials = new ArrayList<>(craftable.getRecipe());
             ListIterator<Item> materialsIter = materials.listIterator();
 

@@ -12,8 +12,8 @@ import game.behaviours.strategies.BehaviourStrategy;
 import game.behaviours.strategies.StandardBehaviourStrategy;
 import game.effects.HealthEffect;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * Abstract base class for non-player characters in the game.
@@ -24,7 +24,7 @@ public abstract class NPC extends Actor {
      * Map of behaviors for this NPC, keyed by priority.
      * Higher priority behaviors are checked first during turn execution.
      */
-    protected Map<Integer, Behaviour> behaviours = new HashMap<>();
+    protected Map<Integer, Behaviour> behaviours = new TreeMap<>();
     private BehaviourStrategy strategy;
 
     /**

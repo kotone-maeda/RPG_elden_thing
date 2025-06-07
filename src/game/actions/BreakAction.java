@@ -49,6 +49,10 @@ public class BreakAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
+        // If direction is empty or looks like a location (contains parentheses), show a simpler message
+        if (direction == null || direction.isEmpty() || direction.matches(".*\\(.*\\).*")) {
+            return String.format("%s breaks %s", actor, target);
+        }
         return String.format("%s breaks %s at %s", actor, target, direction);
     }
 }

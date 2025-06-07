@@ -40,13 +40,13 @@ public class StoneSword extends WeaponItem implements Sellable {
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = super.allowableActions(otherActor, location);
-        
+
         if (otherActor.hasCapability(Ability.CAN_SELL)) {
             // Get a new price each time the SellAction is created
-            int currentPrice = GeminiAPI.getItemPrice("stone sword");
+            int currentPrice = GeminiAPI.getItemPrice(this.toString());
             actions.add(new SellAction(this, currentPrice));
         }
-        
+
         return actions;
     }
 }

@@ -38,14 +38,14 @@ public class GeminiAPI {
             connection.setRequestProperty("Accept", "application/json");
             connection.setDoOutput(true);
 
-            String jsonInputString = "{\"contents\": [{\"parts\": [{\"text\": \"" + prompt + "\"}]}]}";
+            String jsonInputString = "{\"contents\": [{\"parts\": [{\"text\": \"" + prompt + "\"}]}], \"generationConfig\": {\"temperature\": 1}}";
 
             try (OutputStream os = connection.getOutputStream()) {
                 byte[] input = jsonInputString.getBytes(StandardCharsets.UTF_8);
                 os.write(input, 0, input.length);
             }
 
-            // Uncomment this code to check if connection is successful
+            // Uncomment this code to check if connection is successful (return code 200 if successful)
 //            int code = connection.getResponseCode();
 //            System.out.println("Response Code: " + code);
 
@@ -69,15 +69,15 @@ public class GeminiAPI {
     }
 
     public static int getItemPrice(String itemName) {
-        String prompt = "What would be a reasonable price in Runes for a " + itemName + " in a fantasy game? Please respond with just a number between 50 and 200.";
+        String prompt = "What is the price of a " + itemName + " in a fantasy game? Base your answer solely on the makeup of the materials. Respond with just a number.";
+        System.out.println(prompt);
         String response = call(prompt);
+        System.out.println(response);
         try {
             // Extract the first number from the response
             String numberStr = response.replaceAll("[^0-9]", "");
             if (!numberStr.isEmpty()) {
-                int price = Integer.parseInt(numberStr);
-                // Ensure price is within reasonable bounds
-                return Math.min(Math.max(price, 50), 200);
+                return Integer.parseInt(numberStr);
             }
         } catch (NumberFormatException e) {
             System.err.println("Error parsing price from Gemini response: " + e.getMessage());

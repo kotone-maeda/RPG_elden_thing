@@ -65,8 +65,6 @@ public class Player extends Actor implements Attackable {
      * This should be called when the player breaks a Behelit.
      */
     public void enterBerserkState() {
-        this.addCapability(Status.BERSERK);
-        this.addCapability(Status.UNCONTROLLABLE);
         this.justEnteredBerserk = true;
     }
 
@@ -171,5 +169,13 @@ public class Player extends Actor implements Attackable {
             result += "\n" + unconscious(attacker, map);
         }
         return result;
+    }
+
+    /**
+     * Returns the current balance of runes.
+     * @return the number of runes
+     */
+    public int getBalance() {
+        return runes;
     }
 }

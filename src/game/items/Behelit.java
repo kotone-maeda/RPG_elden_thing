@@ -1,6 +1,5 @@
 package game.items;
 
-import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -39,11 +38,6 @@ public class Behelit extends Item implements Breakable {
         // Add berserk status to the breaker
         breaker.addCapability(Status.BERSERK);
         breaker.addCapability(Status.UNCONTROLLABLE);
-
-        // If breaker has CAN_BREAK capability, they can enter berserk state
-        if (breaker.hasCapability(Ability.CAN_BREAK)) {
-            ((Player) breaker).enterBerserkState();
-        }
 
         location.addItem(new Wood());
         return String.format("%s breaks the Behelit and goes berserk for %d turns!", breaker, BERSERK_DURATION);

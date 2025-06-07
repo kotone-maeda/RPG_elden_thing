@@ -37,10 +37,8 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
     private final Random random = new Random();
 
     /**
-     * Constructor for the Spirit Goat.
-     * Initializes the goat with its name, display character, and hit points.
-     * Adds the HOSTILE_TO_ENEMY and CURABLE capabilities.
-     * Sets up the rot timer and effect.
+     * Constructor with a behaviour strategy.
+     * @param strategy The behaviour strategy.
      */
     public SpiritGoat(BehaviourStrategy strategy) {
         super("Spirit Goat", DISPLAY_CHAR, HIT_POINTS, strategy);
@@ -52,6 +50,9 @@ public class SpiritGoat extends NPC implements Curable, Attackable, Producible {
         behaviours.put(999, new WanderBehaviour());
     }
 
+    /**
+     * Constructor without behaviour strategy.
+     */
     public SpiritGoat(){
         this(new StandardBehaviourStrategy());
     }

@@ -28,7 +28,7 @@ public abstract class NPC extends Actor {
     private BehaviourStrategy strategy;
 
     /**
-     * Constructor for NPCs without stamina with STANDARD behaviour strategy
+     * Constructor for NPCs without stamina without specific strategy
      * @param name Name to call the NPC in the UI
      * @param displayChar Character to represent the NPC in the UI
      * @param hitPoints NPC's starting number of hitpoints
@@ -51,6 +51,11 @@ public abstract class NPC extends Actor {
         this.strategy = strategy;
     }
 
+    /**
+     * Returns the current BehaviourStrategy used by this NPC.
+     *
+     * @return the current behaviour strategy
+     */
     public BehaviourStrategy getStrategy(){
         return this.strategy;
     }

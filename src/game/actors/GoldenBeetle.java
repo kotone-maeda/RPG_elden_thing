@@ -45,6 +45,12 @@ public class GoldenBeetle extends NPC implements Consumable {
     /** The priority for the produce behaviour */
     private static final int PRODUCE_BEHAVIOUR_PRIORITY = 997;
 
+    /**
+     * Constructor for the Golden Beetle with a behaviour strategy.
+     * Initializes the beetle with its name, display character, and hit points.
+     * Sets up basic behaviours (wander and follow) and initializes the turn counter.
+     * @param strategy  The behaviour strategy.
+     */
     public GoldenBeetle(BehaviourStrategy strategy) {
         super("Golden Beetle", DISPLAY_CHAR, HIT_POINTS, strategy);
         this.addCapability(Ability.ATTACKABLE);
@@ -55,9 +61,7 @@ public class GoldenBeetle extends NPC implements Consumable {
     }
 
     /**
-     * Constructor for the Golden Beetle.
-     * Initializes the beetle with its name, display character, and hit points.
-     * Sets up basic behaviours (wander and follow) and initializes the turn counter.
+     * Constructor without a behaviour strategy.
      */
     public GoldenBeetle(){
         this(new StandardBehaviourStrategy());

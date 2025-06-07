@@ -1,6 +1,8 @@
 package game.items;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Ability;
@@ -48,16 +50,15 @@ public class Behelit extends Item implements Breakable {
      * Adds a break action if the actor has CAN_BREAK capability.
      * @param actor the Actor that might be performing an action
      * @param location the Location of the Behelit
-     * @param direction String representing the direction of the actor
      * @return A collection of Actions
      */
     @Override
-    public ActionList allowableActions(Actor actor, Location location, String direction) {
-        ActionList actions = super.allowableActions(actor, location, direction);
+    public ActionList allowableActions(Actor actor, Location location) {
+        ActionList actions = super.allowableActions(actor, location);
 
         // Add break action if the actor has CAN_BREAK capability
         if (actor != null && actor.hasCapability(Ability.CAN_BREAK)) {
-            actions.add(new BreakAction(this, direction));
+            actions.add(new BreakAction(this, location.toString()));
         }
 
         return actions;

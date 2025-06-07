@@ -11,6 +11,11 @@ import game.Status;
 import game.actions.TeleportAction;
 import game.actions.Teleporter;
 
+/**
+ * Class representing a teleportation circle.
+ *
+ * @author Maeda Kotone
+ */
 public class TeleportationCircle extends Ground implements Teleporter {
     /**
      * Constructor.
@@ -38,6 +43,14 @@ public class TeleportationCircle extends Ground implements Teleporter {
         return actions;
     }
 
+    /**
+     * Teleports the specified actor to a valid location based on the given targetLocation.
+     *
+     * @param actor the actor to be teleported
+     * @param map the game map the actor is in
+     * @param targetLocation the intended destination location
+     * @return the location the actor was teleported to, or {@code null} if teleportation failed
+     */
     @Override
     public Location teleport(Actor actor, GameMap map, Location targetLocation) {
         Location spawnLocation = null;

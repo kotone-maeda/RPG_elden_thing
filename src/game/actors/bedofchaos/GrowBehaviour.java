@@ -1,4 +1,3 @@
-// src/game/actors/bedofchaos/GrowBehaviour.java
 package game.actors.bedofchaos;
 
 import edu.monash.fit2099.engine.actors.Actor;
@@ -23,7 +22,6 @@ public class GrowBehaviour implements Behaviour {
 
     @Override
     public Action getAction(Actor actor, GameMap map) {
-        // We expect 'actor' to be the BedOfChaos instance
         if (!(actor instanceof BedOfChaos)) {
             return null;
         }
@@ -31,10 +29,8 @@ public class GrowBehaviour implements Behaviour {
         Random rng = boss.rng;
         Display display = new Display();
 
-        // (1) Print “growing” message
         display.println(String.format("Bed of Chaos (%d/%d) is growing...", boss.hitPoints, BedOfChaos.MAX_HP));
 
-        // (2) First‐time growth: rootPart == null
         if (boss.rootPart == null) {
             if (rng.nextBoolean()) {
                 boss.rootPart = new Branch();
@@ -43,22 +39,19 @@ public class GrowBehaviour implements Behaviour {
             }
             display.println("it grows a " + boss.rootPart.getGrowType() + "...");
         }
-        // (3) Otherwise, let existing tree grow, then 50% chance to attach a new child
         else {
-            // 3a) Existing tree grows
             boss.rootPart.grow(rng);
 
-            // 3b) 50% chance to attach a new child
             if (rng.nextBoolean()) {
                 TreePart newChild = (rng.nextBoolean() ? (TreePart) new Branch() : (TreePart) new Leaf());
                 if (boss.rootPart.canHaveChildren()) {
                     boss.rootPart.addChild(newChild);
                     display.println("it grows a " + newChild.getGrowType() + "...");
                 } else {
-                    // rootPart was a Leaf → create virtual Branch root
+
                     Branch virtRoot = new Branch();
-                    virtRoot.addChild(boss.rootPart);   // old Leaf becomes child
-                    virtRoot.addChild(newChild);        // attach newChild
+                    virtRoot.addChild(boss.rootPart);
+                    virtRoot.addChild(newChild);
                     boss.rootPart = virtRoot;
                     display.println("it grows a Branch...");
                     display.println("it grows a " + newChild.getGrowType() + "...");
@@ -66,7 +59,6 @@ public class GrowBehaviour implements Behaviour {
             }
         }
 
-        // (4) Heal from all Leaf nodes
         int totalHeal = computeTotalHeal(boss.rootPart);
         int beforeHP = boss.hitPoints;
         boss.hitPoints = Math.min(boss.hitPoints + totalHeal, BedOfChaos.MAX_HP);
@@ -77,7 +69,6 @@ public class GrowBehaviour implements Behaviour {
             display.println(String.format("HEALED: +%d", healedAmt));
         }
 
-        // (5) Return DoNothingAction
         return new DoNothingAction();
     }
 

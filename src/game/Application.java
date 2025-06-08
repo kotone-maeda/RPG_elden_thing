@@ -1,5 +1,3 @@
-// src/game/Application.java
-
 package game;
 
 import edu.monash.fit2099.engine.displays.Display;

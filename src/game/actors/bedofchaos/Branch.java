@@ -22,16 +22,13 @@ public class Branch extends AbstractTreePart {
 
     @Override
     public void grow(Random rng) {
-        // (1) print with current indent
         printIndent();
         System.out.println("Branch is growing...");
 
-        // (2) recurse: bump indent, grow children, then un-bump
         indentLevel++;
         super.grow(rng);
         indentLevel--;
 
-        // (3) 50% chance to attach a new child
         if (rng.nextBoolean()) {
             TreePart newChild = rng.nextBoolean() ? new Branch() : new Leaf();
             this.addChild(newChild);

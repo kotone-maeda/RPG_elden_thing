@@ -31,16 +31,13 @@ public abstract class AbstractTreePart implements TreePart {
 
     @Override
     public void grow(Random rng) {
-        // First, let each existing child grow recursively
         for (TreePart child : new ArrayList<>(children)) {
             child.grow(rng);
         }
-        // Subclasses (Branch) decide whether to add new children afterward
     }
 
     @Override
     public int healAmount() {
-        // Branch itself does not heal
         return 0;
     }
 
@@ -58,6 +55,4 @@ public abstract class AbstractTreePart implements TreePart {
     public List<TreePart> getChildren() {
         return children;
     }
-
-    // getGrowType() must be implemented by subclasses
 }

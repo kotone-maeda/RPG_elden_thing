@@ -1,4 +1,3 @@
-// src/game/actors/bedofchaos/BedOfChaos.java
 package game.actors.bedofchaos;
 
 import java.util.ArrayList;
@@ -21,14 +20,11 @@ public class BedOfChaos extends Actor {
 
     static final int MAX_HP = 1000;
 
-    // package‐private so behaviours in the same package can read/write them
     int hitPoints;
     TreePart rootPart;
 
-    // random source for both behaviours
     final Random rng = new Random();
 
-    // List of behaviours in priority order: attack first, then grow
     private final List<edu.monash.fit2099.engine.actors.Behaviour> behaviours = new ArrayList<>();
 
     /** Constructor registers the two behaviours. */
@@ -37,7 +33,6 @@ public class BedOfChaos extends Actor {
         this.hitPoints = MAX_HP;
         this.rootPart = null;
 
-        // register AttackBehaviour first, then GrowBehaviour
         behaviours.add(new AttackBehaviour());
         behaviours.add(new GrowBehaviour());
     }

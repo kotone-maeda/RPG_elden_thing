@@ -7,7 +7,6 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.HealAction;
-import game.actors.GameCapabilities;
 import game.actors.bedofchaos.BedOfChaos;
 import game.actors.bedofchaos.Branch;
 import game.actors.bedofchaos.Leaf;
@@ -41,9 +40,6 @@ public class GrowBehaviour implements Behaviour {
      */
     @Override
     public Action getAction(Actor actor, GameMap map) {
-        if (!actor.hasCapability(GameCapabilities.BED_OF_CHAOS)) {
-            return null;
-        }
         BedOfChaos boss = (BedOfChaos) actor;
         Random rng = boss.getRng();
         Display display = new Display();

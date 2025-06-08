@@ -6,7 +6,6 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Status;
 import game.actions.AttackAction;
-import game.actors.GameCapabilities;
 import game.actors.NPC;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.GrowBehaviour;
@@ -29,7 +28,6 @@ public class BedOfChaos extends NPC {
         super(name, 'T', 1000);
         this.rootPart = null;
         this.rng = new Random();
-        this.addCapability(GameCapabilities.BED_OF_CHAOS);
         this.behaviours.put(1, new AttackBehaviour());
         this.behaviours.put(2, new GrowBehaviour());
     }

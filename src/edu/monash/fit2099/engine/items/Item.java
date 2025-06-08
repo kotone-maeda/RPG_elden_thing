@@ -101,7 +101,7 @@ public abstract class Item extends GameEntity implements Printable {
 	/**
 	 * List of allowable actions that can be performed on the item when it is on the ground
 	 * Example #1: a trap can return an action to disarm the trap.
-	 * 
+	 *
 	 * @param location the location of the ground on which the item lies
 	 * @return an unmodifiable list of Actions
 	 */

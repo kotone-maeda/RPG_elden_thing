@@ -1,0 +1,57 @@
+package game.items;
+
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+import game.Ability;
+import game.actions.BreakAction;
+import game.actors.Breakable;
+import game.items.Iron;
+
+/**
+ * A rotting statue that can be broken to get iron.
+ */
+public class RottenStatue extends Item implements Breakable {
+    /** The damage dealt when breaking the statue */
+    private static final int BREAK_DAMAGE = 20;
+
+    /**
+     * Constructor for the RottenStatue.
+     */
+    public RottenStatue() {
+        super("Rotten Statue", 'S', true);
+    }
+
+    /**
+     * Called when this statue is broken.
+     * Damages the breaker and drops iron.
+     * @param breaker the actor performing the break action
+     * @param map the game map
+     * @return a description of what happened
+     */
+    @Override
+    public String onBroken(Actor breaker, GameMap map) {
+        Location location = map.locationOf(breaker);
+        breaker.hurt(BREAK_DAMAGE);
+        location.addItem(new Iron());
+        return String.format("%s breaks the rotten statue and takes %d damage. Iron is dropped.", breaker, BREAK_DAMAGE);
+    }
+
+    /**
+     * Returns a collection of actions that can be performed on the statue.
+     * Adds a break action if the actor has CAN_BREAK capability.
+     * @param location the location of the statue
+     * @return A collection of Actions
+     */
+    @Override
+    public ActionList allowableActions(edu.monash.fit2099.engine.positions.Location location) {
+        ActionList actions = super.allowableActions(location);
+        edu.monash.fit2099.engine.actors.Actor actor = location.getActor();
+        if (actor != null && actor.hasCapability(game.Ability.CAN_BREAK)) {
+            actions.add(new game.actions.BreakAction(this, location.toString()));
+        }
+        return actions;
+    }
+}

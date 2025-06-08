@@ -40,6 +40,10 @@ public class OmenSheep extends NPC
 
     private final RotEffect rotEffect;
 
+    /**
+     * Constructor with Behaviour Strategy
+     * @param strategy  The behaviour strategy.
+     */
     public OmenSheep(BehaviourStrategy strategy) {
         super("Omen Sheep", DISPLAY_CHAR, HIT_POINTS, strategy);
         this.rotEffect = new RotEffect(ROT_TURNS, this);
@@ -52,6 +56,10 @@ public class OmenSheep extends NPC
         behaviours.put(999, new WanderBehaviour());
     }
 
+    /**
+     * Constructor without Behaviour Strategy.
+     * StandardBehaviourStrategy will be used for the behaviour strategy.
+     */
     public OmenSheep(){
         this(new StandardBehaviourStrategy());
     }

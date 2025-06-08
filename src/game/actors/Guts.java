@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
 import game.actions.ListenAction;
@@ -38,6 +39,7 @@ public class Guts extends NPC implements Attackable, Listenable{
         public Guts() {
             super("Guts", 'g', 500);
             this.addCapability(Status.HOSTILE_TO_ENEMY);
+            this.addCapability(Ability.ATTACKABLE);
             behaviours.put(WANDER_BEHAVIOUR_PRIORITY, new WanderBehaviour());
             behaviours.put(BESERK_BEHAVIOUR_PRIORITY, new BeserkBehaviour(new HPcondition(50, Compare.MORE_THAN)));
             this.setIntrinsicWeapon(new BareFist());

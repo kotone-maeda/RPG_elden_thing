@@ -7,6 +7,15 @@ import game.weapons.WoodSword;
 
 import java.util.List;
 
+/**
+ * Represents the crafting recipe for a WoodSword.
+ * <p>
+ * This class implements the Craftable interface and defines a fixed recipe
+ * consisting of three Wood items to produce a WoodSword.
+ *
+ * @author Adrian Budiyuwono
+ */
+
 public class WoodSwordRecipe implements Craftable{
     @Override
     public List<Item> getRecipe() {

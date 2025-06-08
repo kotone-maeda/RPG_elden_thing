@@ -5,45 +5,45 @@ import java.util.List;
 import java.util.Random;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.actions.Action;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 
+import game.actors.GameCapabilities;
+import game.behaviours.AttackBehaviour;
+import game.behaviours.GrowBehaviour;
+
 /**
  * BedOfChaos boss.  Holds HP and a tree of parts (Branch/Leaf).
- * playTurn(...) simply iterates through a List<Behaviour> in priority order.
- * No attack/grow logic here—those live in AttackBehaviour and GrowBehaviour.
+ * Delegates all attack/grow logic to two Behaviours.
  */
 public class BedOfChaos extends Actor {
 
-    static final int MAX_HP = 1000;
+    public static final int MAX_HP = 1000;
 
-    int hitPoints;
-    TreePart rootPart;
+    private int hitPoints;
+    private TreePart rootPart;
+    private final Random rng = new Random();
 
-    final Random rng = new Random();
+    private final List<Behaviour> behaviours = new ArrayList<>();
 
-    private final List<edu.monash.fit2099.engine.actors.Behaviour> behaviours = new ArrayList<>();
-
-    /** Constructor registers the two behaviours. */
+    /** Constructor: tag self, init state, register behaviours. */
     public BedOfChaos(String name) {
         super(name, 'T', MAX_HP);
+        // tag as the boss so behaviours can identify us without instanceof
+        this.addCapability(GameCapabilities.BED_OF_CHAOS);
         this.hitPoints = MAX_HP;
         this.rootPart = null;
-
         behaviours.add(new AttackBehaviour());
         behaviours.add(new GrowBehaviour());
     }
 
-    /**
-     * playTurn simply iterates through behaviours and returns the first non-null Action.
-     * If all behaviours return null, returns DoNothingAction.
-     */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        for (edu.monash.fit2099.engine.actors.Behaviour b : behaviours) {
+        for (Behaviour b : behaviours) {
             Action a = b.getAction(this, map);
             if (a != null) {
                 return a;
@@ -52,25 +52,48 @@ public class BedOfChaos extends Actor {
         return new DoNothingAction();
     }
 
-    /** menuDescription shows name, HP, and node count. */
-
     public String menuDescription(Actor other) {
-        return name + " (HP: " + hitPoints + ", Nodes: " + countNodes(rootPart) + ")";
+        return name + " (HP: " + hitPoints + ", Nodes: " + countNodes() + ")";
     }
 
-    private int countNodes(TreePart part) {
-        if (part == null) {
+    private int countNodes() {
+        if (rootPart == null) {
             return 0;
         }
-        int count = 1;
+        return 1 + countSubtree(rootPart);
+    }
+    private int countSubtree(TreePart part) {
+        int sum = 0;
         for (TreePart child : part.getChildren()) {
-            count += countNodes(child);
+            sum += 1 + countSubtree(child);
         }
-        return count;
+        return sum;
     }
 
-    /** Allows external code (e.g. status prints) to read current HP. */
+    // ─── Public API for behaviours ────────────────────────────────────────
+
+    /** @return the boss’s RNG */
+    public Random getRng() {
+        return rng;
+    }
+
+    /** @return the root of the boss’s tree (may be null) */
+    public TreePart getRootPart() {
+        return rootPart;
+    }
+
+    /** Replace the root (used when wrapping a Leaf under a virtual Branch) */
+    public void setRootPart(TreePart rootPart) {
+        this.rootPart = rootPart;
+    }
+
+    /** @return current hit points */
     public int getHitPoints() {
         return hitPoints;
+    }
+
+    /** Heal up to `amount`, capping at MAX_HP */
+    public void heal(int amount) {
+        this.hitPoints = Math.min(this.hitPoints + amount, MAX_HP);
     }
 }

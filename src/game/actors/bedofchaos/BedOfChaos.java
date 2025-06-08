@@ -1,136 +1,94 @@
 package game.actors.bedofchaos;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-
-import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
-import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-
+import game.Status;
+import game.actions.AttackAction;
 import game.actors.GameCapabilities;
+import game.actors.NPC;
 import game.behaviours.AttackBehaviour;
 import game.behaviours.GrowBehaviour;
+import java.util.Random;
 
 /**
- * The BedOfChaos boss actor.
- * Maintains current HP and a dynamic tree of Branch/Leaf parts.
- * Delegates attack logic to AttackBehaviour and growth logic to GrowBehaviour.
- *
+ * The Bed of Chaos boss. It grows a tree and attacks the player.
  * @author Jun Li
  */
-public class BedOfChaos extends Actor {
-
-    public static final int MAX_HP = 1000;
-
-    private int hitPoints;
+public class BedOfChaos extends NPC {
     private TreePart rootPart;
-    private final Random rng = new Random();
+    private final Random rng;
 
-    private final List<Behaviour> behaviours = new ArrayList<>();
     /**
-     * Constructs a new BedOfChaos.
-     * Tags itself with BED_OF_CHAOS capability and registers behaviours.
+     * Constructor.
      *
      * @param name display name of the boss
      */
-
     public BedOfChaos(String name) {
-        super(name, 'T', MAX_HP);
-        // tag as the boss so behaviours can identify us without instanceof
-        this.addCapability(GameCapabilities.BED_OF_CHAOS);
-        this.hitPoints = MAX_HP;
+        super(name, 'T', 1000);
         this.rootPart = null;
-        behaviours.add(new AttackBehaviour());
-        behaviours.add(new GrowBehaviour());
+        this.rng = new Random();
+        this.addCapability(GameCapabilities.BED_OF_CHAOS);
+        this.behaviours.put(1, new AttackBehaviour());
+        this.behaviours.put(2, new GrowBehaviour());
     }
-    /**
-     * Each turn, asks each registered Behaviour for an Action.
-     * Returns the first non-null Action, or DoNothingAction if none.
-     *
-     * @param actions    unused
-     * @param lastAction the last action performed
-     * @param map        the current GameMap
-     * @param display    the Display for printing messages
-     * @return the Action to perform this turn, never null
-     */
 
+    /**
+     * Returns a collection of actions that can be performed on the Bed of Chaos.
+     * Allows players to attack the Bed of Chaos.
+     *
+     * @param otherActor the Actor that might be performing an action
+     * @param direction String representing the direction of the other Actor
+     * @param map current GameMap
+     * @return A collection of Actions
+     */
     @Override
-    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        for (Behaviour b : behaviours) {
-            Action a = b.getAction(this, map);
-            if (a != null) {
-                return a;
-            }
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
+            actions.add(new AttackAction(this, direction));
         }
-        return new DoNothingAction();
+        return actions;
     }
+
     /**
-     * Returns a menu description showing the boss’s name, HP, and node count.
+     * Returns a string representation of the Bed of Chaos.
      *
-     * @param other ignored
-     * @return formatted status string
+     * @return a string in the format "Bed of Chaos (current/max)"
      */
-
-    public String menuDescription(Actor other) {
-        return name + " (HP: " + hitPoints + ", Nodes: " + countNodes() + ")";
+    @Override
+    public String toString() {
+        return String.format("%s (%d/%d)", 
+            this.name, 
+            this.getAttribute(BaseActorAttributes.HEALTH),
+            this.getAttributeMaximum(BaseActorAttributes.HEALTH));
     }
+
     /**
-     * @return the boss’s random source for all behaviour decisions
+     * Returns the root part of the tree.
+     *
+     * @return the root part
      */
-
-    private int countNodes() {
-        if (rootPart == null) {
-            return 0;
-        }
-        return 1 + countSubtree(rootPart);
-    }
-    private int countSubtree(TreePart part) {
-        int sum = 0;
-        for (TreePart child : part.getChildren()) {
-            sum += 1 + countSubtree(child);
-        }
-        return sum;
-    }
-
-    // ─── Public API for behaviours ────────────────────────────────────────
-
-    /** @return the boss’s RNG */
-    public Random getRng() {
-        return rng;
-    }
-
-    /** @return the root of the boss’s tree (may be null) */
     public TreePart getRootPart() {
-        return rootPart;
+        return this.rootPart;
     }
+
     /**
-     * Replaces the root part, used when wrapping a Leaf under a virtual Branch.
+     * Sets the root part of the tree.
      *
      * @param rootPart the new root part
      */
-
-    /** Replace the root (used when wrapping a Leaf under a virtual Branch) */
     public void setRootPart(TreePart rootPart) {
         this.rootPart = rootPart;
     }
 
-    /** @return current hit points */
-    public int getHitPoints() {
-        return hitPoints;
-    }
     /**
-     * Heals the boss by up to the specified amount, capping at MAX_HP.
+     * Returns the random number generator.
      *
-     * @param amount maximum heal amount to apply
+     * @return the RNG
      */
-
-    /** Heal up to `amount`, capping at MAX_HP */
-    public void heal(int amount) {
-        this.hitPoints = Math.min(this.hitPoints + amount, MAX_HP);
+    public Random getRng() {
+        return this.rng;
     }
 }

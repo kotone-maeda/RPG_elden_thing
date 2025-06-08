@@ -139,7 +139,7 @@ public class Application {
         gameMap.at(30, 10).setGround(new Dwayne());
 
         // Add Behelit and RottenStatue
-        gameMap.at(25, 11).addItem(new Behelit());
+        gameMap.at(27, 11).addItem(new Behelit());
         gameMap.at(26, 11).addItem(new RottenStatue());
 
         world.run();

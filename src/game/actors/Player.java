@@ -29,7 +29,6 @@ import game.weapons.BareFist;
  * </p>
  */
 public class Player extends Actor implements Attackable {
-    private int runes = 0;
     /** The duration of the berserk status in turns */
     private static final int BERSERK_DURATION = 5;
     /** The current duration of the berserk status */
@@ -169,13 +168,5 @@ public class Player extends Actor implements Attackable {
             result += "\n" + unconscious(attacker, map);
         }
         return result;
-    }
-
-    /**
-     * Returns the current balance of runes.
-     * @return the number of runes
-     */
-    public int getBalance() {
-        return runes;
     }
 }

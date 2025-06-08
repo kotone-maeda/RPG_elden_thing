@@ -34,11 +34,7 @@ public class Branch extends AbstractTreePart {
             TreePart newChild = rng.nextBoolean() ? new Branch() : new Leaf();
             this.addChild(newChild);
             printIndent();
-            if (newChild instanceof Branch) {
-                System.out.println("it grows a Branch...");
-            } else {
-                System.out.println("it grows a Leaf...");
-            }
+            System.out.println("it grows a " + newChild.getGrowType() + "...");
         }
     }
 

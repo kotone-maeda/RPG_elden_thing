@@ -4,10 +4,9 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.Behaviour;
-import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
-import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.actions.HealAction;
 import game.actors.GameCapabilities;
 import game.actors.bedofchaos.BedOfChaos;
 import game.actors.bedofchaos.Branch;
@@ -28,7 +27,8 @@ import java.util.Random;
  *   </li>
  *   <li>After growth, sum all leaves' healAmount() and heal the boss (capped).</li>
  * </ol>
- * Always returns DoNothingAction. Boss is detected via BED_OF_CHAOS capability.
+ * Returns HealAction when healing occurs, otherwise returns DoNothingAction.
+ * Boss is detected via BED_OF_CHAOS capability.
  *  @author Jun Li
  */
 public class GrowBehaviour implements Behaviour {
@@ -37,7 +37,7 @@ public class GrowBehaviour implements Behaviour {
      *
      * @param actor the acting BedOfChaos instance
      * @param map   the GameMap containing the actor
-     * @return a DoNothingAction (growth is not a move or attack)
+     * @return a HealAction if healing occurs, otherwise a DoNothingAction
      */
     @Override
     public Action getAction(Actor actor, GameMap map) {
@@ -78,14 +78,9 @@ public class GrowBehaviour implements Behaviour {
         }
 
         int totalHeal = computeHeal(boss.getRootPart());
-        int before = actor.getAttribute(BaseActorAttributes.HEALTH);
-        actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, totalHeal);
-        int healed = actor.getAttribute(BaseActorAttributes.HEALTH) - before;
-        if (healed > 0) {
-            display.println(actor.toString());
-            display.println(String.format("HEALED: +%d", healed));
+        if (totalHeal > 0) {
+            return new HealAction(totalHeal);
         }
-
         return new DoNothingAction();
     }
 

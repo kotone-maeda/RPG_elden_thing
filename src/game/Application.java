@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.*;
+import game.actors.bedofchaos.BedOfChaos;
 import game.behaviours.strategies.RandomBehaviourStrategy;
 import game.crafting.IronSwordRecipe;
 import game.crafting.StoneSwordRecipe;
@@ -141,6 +142,9 @@ public class Application {
         // Add Behelit and RottenStatue
         gameMap.at(27, 11).addItem(new Behelit());
         gameMap.at(26, 11).addItem(new RottenStatue());
+
+        BedOfChaos boss = new BedOfChaos("BedOfChaos");
+        limveldGameMap.at(5, 6).addActor(boss);
 
         world.run();
 

@@ -16,12 +16,24 @@ import game.actors.bedofchaos.BedOfChaos;
 import game.actors.bedofchaos.TreePart;
 
 /**
- * AttackBehaviour:
- * • If a Player is in an adjacent square, return an AttackAction.
- * • Damage = 25 + tree bonus, 75% hit chance.
- * • Identifies BedOfChaos via BED_OF_CHAOS capability, not instanceof.
+ * Behaviour that causes the boss to attack any adjacent player.
+ * If a Player is found in an adjacent cell:
+ * <ul>
+ *   <li>damage = 25 + tree attack bonus,</li>
+ *   <li>75% chance to hit.</li>
+ * </ul>
+ * Identifies the boss via BED_OF_CHAOS capability.
+ *
+ * @author Jun Li
  */
 public class AttackBehaviour implements Behaviour {
+    /**
+     * Checks the four adjacent locations for a player.
+     *
+     * @param actor the acting BedOfChaos instance
+     * @param map   the GameMap containing the actor
+     * @return an AttackAction if a hit occurs, null to allow other behaviours
+     */
 
     @Override
     public Action getAction(Actor actor, GameMap map) {

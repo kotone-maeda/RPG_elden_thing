@@ -5,12 +5,15 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Abstract base class for tree parts that can have children (i.e., Branch).
- * Implements:
- *  - recursive accumulation of attack bonus via getAttackBonus()
- *  - default grow behavior for existing children
- *  - default healAmount() of 0
- *  - child management (addChild, getChildren, canHaveChildren).
+ * Base class for all TreePart implementations that support children (i.e., branches).
+ * Provides common logic for:
+ * <ul>
+ *   <li>recursively accumulating attack bonus,</li>
+ *   <li>propagating growth to existing children,</li>
+ *   <li>managing a children list.</li>
+ * </ul>
+ *
+ *  @author Jun Li
  */
 public abstract class AbstractTreePart implements TreePart {
 

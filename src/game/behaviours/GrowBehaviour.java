@@ -16,16 +16,29 @@ import game.actors.bedofchaos.Leaf;
 import game.actors.bedofchaos.TreePart;
 
 /**
- * GrowBehaviour:
- * 1. Print “Bed of Chaos (HP/MAX) is growing…”
- * 2. If first turn (rootPart==null), pick Branch/Leaf.
- * 3. Else if rootPart.canHaveChildren(), grow() + maybe addChild().
- *    Otherwise wrap lone Leaf under a virtual Branch.
- * 4. Sum all leaves’ healAmount(), heal boss, and print “HEALED: +X”.
- * 5. Always returns DoNothingAction.
- * Boss detection via BED_OF_CHAOS capability.
+ * Behaviour that causes the boss to grow its tree and heal itself each turn.
+ * Growth steps:
+ * <ol>
+ *   <li>First turn (rootPart == null): create random Branch or Leaf.</li>
+ *   <li>Subsequent turns:
+ *     <ul>
+ *       <li>If rootPart.canHaveChildren(): call grow(), then 50% chance to add a child.</li>
+ *       <li>Else: wrap lone Leaf under a virtual Branch.</li>
+ *     </ul>
+ *   </li>
+ *   <li>After growth, sum all leaves’ healAmount() and heal the boss (capped).</li>
+ * </ol>
+ * Always returns DoNothingAction. Boss is detected via BED_OF_CHAOS capability.
+ *  @author Jun Li
  */
 public class GrowBehaviour implements Behaviour {
+    /**
+     * Performs one growth turn for the boss.
+     *
+     * @param actor the acting BedOfChaos instance
+     * @param map   the GameMap containing the actor
+     * @return a DoNothingAction (growth is not a move or attack)
+     */
 
     @Override
     public Action getAction(Actor actor, GameMap map) {
@@ -82,6 +95,12 @@ public class GrowBehaviour implements Behaviour {
 
         return new DoNothingAction();
     }
+    /**
+     * Recursively sums healAmount() for this part and all descendants.
+     *
+     * @param part the root of the subtree to sum
+     * @return total heal amount from all leaves
+     */
 
     /** Depth‐first sum of all leaves’ healAmount(). */
     private int computeHeal(TreePart part) {

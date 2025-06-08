@@ -3,10 +3,11 @@ package game.actors.bedofchaos;
 import java.util.Random;
 
 /**
- * Branch node:
- *  - Base attack bonus = 3
- *  - grow(...) first lets existing children grow, then with 50% chance attaches a new Branch or Leaf
- *  - Uses a static indentLevel to visually nest successive grow() calls.
+ * A Branch node in the Bed of Chaos tree.
+ * Each branch provides a base attack bonus of 3, and on grow()
+ * has a 50% chance to attach a new Branch or Leaf child.
+ *
+ * @author Jun Li
  */
 public class Branch extends AbstractTreePart {
 

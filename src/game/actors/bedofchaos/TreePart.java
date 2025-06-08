@@ -13,10 +13,16 @@ import java.util.Random;
  * - canHaveChildren(): true if this node type supports children (Branch), false otherwise (Leaf).
  * - getChildren(): returns a list of children (empty for Leaf).
  * - getGrowType(): returns a string (“Branch” or “Leaf”) for printing.
+ * @author Jun Li
  */
 public interface TreePart {
 
-    /** Returns this node’s attack bonus plus all of its descendants' bonuses. */
+    /**
+     * Computes the total attack bonus contributed by this node
+     * and all of its descendants recursively.
+     *
+     * @return the summed attack bonus of this node and its descendants
+     */
     int getAttackBonus();
 
     /**
@@ -30,12 +36,18 @@ public interface TreePart {
     int healAmount();
 
     /**
-     * Attaches a child node.
-     * Branch supports children; Leaf throws UnsupportedOperationException.
+     * Causes this node to perform one growth step.
+     * Branch implementations will first let existing children grow,
+     * then may attach a new Branch or Leaf.
+     * Leaf implementations do nothing.
      */
     void addChild(TreePart child);
 
-    /** Returns true if this node type supports children (Branch), false otherwise (Leaf). */
+    /**
+     * Tests whether this part supports attaching child nodes.
+     *
+     * @return true if children can be added (Branch), false otherwise (Leaf)
+     */
     boolean canHaveChildren();
 
     /**

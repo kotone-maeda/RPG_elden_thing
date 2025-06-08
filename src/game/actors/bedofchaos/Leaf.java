@@ -6,12 +6,10 @@ import java.util.Random;
 
 /**
  * A Leaf node in the Bed of Chaos tree.
+ * Provides a small attack bonus of 1 and heals the boss by 5
+ * each time the tree grows. Does not support child attachment.
  *
- * - Base attack bonus = 1.
- * - healAmount() returns 5.
- * - grow() does nothing.
- * - canHaveChildren() returns false.
- * - getChildren() returns an empty list.
+ * @author Jun Li
  */
 public class Leaf implements TreePart {
 
@@ -25,13 +23,14 @@ public class Leaf implements TreePart {
 
     @Override
     public void grow(Random rng) {
-        // Leaf does not expand or add children
+
     }
 
     @Override
     public int healAmount() {
         return HEAL_VALUE;
     }
+
 
     @Override
     public void addChild(TreePart child) {

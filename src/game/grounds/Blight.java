@@ -13,7 +13,7 @@ import game.Status;
 import game.actions.BreakAction;
 import game.actions.Curable;
 import game.actions.CureAction;
-import game.actors.Breakable;
+import game.actions.Breakable;
 import game.items.Wood;
 
 /**

@@ -9,7 +9,9 @@ import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Ability;
 import game.Status;
 import game.actions.AttackAction;
+import game.actions.Attackable;
 import game.actions.ListenAction;
+import game.actions.Listenable;
 import game.behaviours.BeserkBehaviour;
 import game.behaviours.WanderBehaviour;
 import game.behaviours.conditions.Compare;
@@ -19,7 +21,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-public class Guts extends NPC implements Attackable, Listenable{
+public class Guts extends NPC implements Attackable, Listenable {
 
         private static List<String> monologues = Arrays.asList(
                 "RAAAAGH!",

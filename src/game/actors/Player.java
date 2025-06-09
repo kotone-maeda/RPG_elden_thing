@@ -15,6 +15,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.Ability;
 import game.Status;
+import game.actions.Attackable;
 import game.behaviours.BeserkBehaviour;
 import game.behaviours.conditions.HPcondition;
 import game.behaviours.conditions.Compare;

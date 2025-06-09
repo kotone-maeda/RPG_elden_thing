@@ -5,10 +5,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.Ability;
-import game.actions.BreakAction;
-import game.actors.Breakable;
-import game.items.Iron;
+import game.actions.Breakable;
 
 /**
  * A rotting statue that can be broken to get iron.

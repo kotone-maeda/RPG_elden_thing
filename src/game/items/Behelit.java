@@ -5,12 +5,8 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.Ability;
 import game.Status;
-import game.actions.BreakAction;
-import game.actors.Breakable;
-import game.actors.Player;
-import game.items.Wood;
+import game.actions.Breakable;
 
 /**
  * A mysterious face-like red object that can be broken to go berserk.

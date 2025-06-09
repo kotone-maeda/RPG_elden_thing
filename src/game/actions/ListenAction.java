@@ -3,8 +3,6 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.actors.Listenable;
-import game.actors.Player;
 
 public class ListenAction extends Action {
     private Listenable target;

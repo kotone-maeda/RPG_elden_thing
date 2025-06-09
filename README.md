@@ -10,7 +10,7 @@
 .JMMmmmmMMM .JMMmmmmMMM .JMMmmmdP' .JMMmmmmMMM .JML.    YM         .JMML.    .JMML.  .JMML..JMML..JML.    YM   `"bmmmdPY  
 ```
 
-CONTRIBUTIONS LOG (A2):
+CONTRIBUTIONS LOG:
 https://docs.google.com/spreadsheets/d/1UOikAYQ3pEr28ol-rW8eSP5oKR5BI__7ismVFWIW9x4/edit?gid=0#gid=0 
 
 REQ3: Using 4. Realistic farming system. For instance, plants need to be watered, grounds can be shovelled, etc. as our inspiration.
